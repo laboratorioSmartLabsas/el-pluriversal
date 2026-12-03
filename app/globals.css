@@ -826,8 +826,28 @@
 }
 
 .hold p {
-  margin: 0 0 1.4rem;
+  margin: 0 0 0.4rem;
   max-width: 36rem;
+}
+
+.hold .energy-gate {
+  align-items: flex-start;
+  margin: 0.2rem 0 1.5rem;
+}
+
+.hold-back {
+  color: var(--ink);
+  font-family: var(--font-plex), monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid var(--blood);
+  padding-bottom: 0.15rem;
+}
+
+.hold-back:hover {
+  color: var(--blood);
 }
 
 .hold-link,
