@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { Bodoni_Moda, IBM_Plex_Mono, Newsreader } from "next/font/google";
 import { CropMarks } from "@/components/crop-marks";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader, SiteHeaderFallback } from "@/components/site-header";
+import { VisitTracker } from "@/components/visit-tracker";
 import "./globals.css";
 
 const display = Bodoni_Moda({
@@ -64,7 +66,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </main>
           <SiteFooter />
+          <div className="maestro-gate">
+            <Link href="/maestro">maestro</Link>
+          </div>
         </div>
+        <Suspense fallback={null}>
+          <VisitTracker />
+        </Suspense>
       </body>
     </html>
   );

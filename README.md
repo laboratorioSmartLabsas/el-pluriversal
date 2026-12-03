@@ -29,4 +29,12 @@ El despliegue automático queda así: cada cambio que se sube a `main` en GitHub
 3. En Railway, crea un proyecto vacío y un token en Account → Tokens.
 4. Pasa ambos tokens en el chat (no se guardan en el repositorio) para conectar el remoto, subir `main` y enganchar el servicio.
 
-`railway.toml` ya indica a Railway que construya con Nixpacks y arranque con `npm run start`. El pago de Wompi y el Instagram son enlaces públicos; no hace falta ninguna variable de entorno.
+`railway.toml` ya indica a Railway que construya con Nixpacks y arranque con `npm run start`. El pago de Wompi y el Instagram son enlaces públicos.
+
+## Maestro
+
+Debajo del pie de página hay un enlace `maestro`. Ahí se entra con usuario y contraseña para ver el número de visitantes, el tiempo promedio de visita y el historial de retención. La contraseña no está en el repositorio.
+
+El historial se guarda en `data/visitas.json`, que no se versiona. En Railway ese disco se borra en cada despliegue, salvo que se monte un volumen en `/app/data`.
+
+Si se definen las dos variables `MAESTRO_USER` y `MAESTRO_PASSWORD`, esas credenciales reemplazan las de fábrica. `MAESTRO_SECRET` fija la firma de la sesión.

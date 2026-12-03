@@ -1,0 +1,85 @@
+import { cookies } from "next/headers";
+import { MaestroActions, MaestroLogin } from "@/components/maestro-login";
+import { openSession, sessionCookie } from "@/lib/maestro";
+import { readStats, type Visit } from "@/lib/visitas";
+
+const clock = new Intl.DateTimeFormat("es-CO", {
+  timeZone: "America/Bogota",
+  dateStyle: "medium",
+  timeStyle: "short",
+});
+
+function formatDuration(ms: number) {
+  const total = Math.max(0, Math.round(ms / 1000));
+  const hours = Math.floor(total / 3600);
+  const minutes = Math.floor((total % 3600) / 60);
+  const seconds = total % 60;
+  if (hours > 0) return `${hours} h ${minutes} min`;
+  if (minutes > 0) return `${minutes} min ${seconds} s`;
+  return `${seconds} s`;
+}
+
+function pageName(path: string) {
+  if (path === "/") return "Inicio";
+  if (path === "/el-pluriversal") return "El Pluriversal";
+  if (path === "/menu") return "Menú";
+  if (path === "/wunderkammer") return "Wunderkammer";
+  return path;
+}
+
+export async function MaestroDesk() {
+  const token = (await cookies()).get(sessionCookie.name)?.value;
+  const open = await openSession(token);
+  if (!open) return <MaestroLogin />;
+
+  const stats = await readStats();
+
+  return (
+    <section className="maestro-desk">
+      <p className="eyebrow">Maestro</p>
+      <h1>Estadísticas</h1>
+      <MaestroActions />
+      <div className="stat-grid">
+        <article>
+          <p>Visitantes</p>
+          <strong>{stats.visitors}</strong>
+        </article>
+        <article>
+          <p>Tiempo promedio de visita</p>
+          <strong>{stats.visitors === 0 ? "—" : formatDuration(stats.average)}</strong>
+        </article>
+      </div>
+      <h2>Historial de retención</h2>
+      {stats.history.length === 0 ? (
+        <p className="maestro-empty">Todavía no hay visitas medidas.</p>
+      ) : (
+        <div className="retention-wrap">
+          <table className="retention">
+            <thead>
+              <tr>
+                <th>Cuándo</th>
+                <th>Retención</th>
+                <th>Página</th>
+              </tr>
+            </thead>
+            <tbody>
+              {stats.history.map((visit, index) => (
+                <HistoryRow key={`${visit.id}-${index}`} visit={visit} />
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function HistoryRow({ visit }: { visit: Visit }) {
+  return (
+    <tr>
+      <td>{clock.format(visit.startedAt)}</td>
+      <td>{formatDuration(visit.durationMs)}</td>
+      <td>{pageName(visit.path)}</td>
+    </tr>
+  );
+}
