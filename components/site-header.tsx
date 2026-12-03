@@ -1,0 +1,58 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Mark } from "@/components/mark";
+import { SECTIONS } from "@/lib/paper";
+
+export function SiteHeader() {
+  const pathname = usePathname();
+
+  return (
+    <header className="site-header">
+      <Link href="/" className="brand" aria-label="Inicio, Periódico El Pluriversal">
+        <Mark />
+        <span className="brand-name">
+          <span>Periódico</span>
+          El Pluriversal
+        </span>
+      </Link>
+      <nav className="site-nav" aria-label="Secciones">
+        {SECTIONS.map((section) => {
+          const active = pathname === section.href;
+          return (
+            <Link
+              key={section.href}
+              href={section.href}
+              aria-current={active ? "page" : undefined}
+              className={active ? "nav-link is-active" : "nav-link"}
+            >
+              {section.label}
+            </Link>
+          );
+        })}
+      </nav>
+    </header>
+  );
+}
+
+export function SiteHeaderFallback() {
+  return (
+    <header className="site-header">
+      <Link href="/" className="brand" aria-label="Inicio, Periódico El Pluriversal">
+        <Mark />
+        <span className="brand-name">
+          <span>Periódico</span>
+          El Pluriversal
+        </span>
+      </Link>
+      <nav className="site-nav" aria-label="Secciones">
+        {SECTIONS.map((section) => (
+          <Link key={section.href} href={section.href} className="nav-link">
+            {section.label}
+          </Link>
+        ))}
+      </nav>
+    </header>
+  );
+}

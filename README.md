@@ -1,0 +1,32 @@
+# Periódico El Pluriversal
+
+Periódico digital irreverente. Esta edición abre con la página de aterrizaje: el manifiesto del 03/12/2026, el llamado a poner energía y el enlace a Instagram. Las secciones El Pluriversal, Menú y Wunderkammer están en el encabezado y todavía no circulan.
+
+La línea gráfica usa solo letras, líneas, puntos y figuras en rojo y negro sobre papel. No hay ilustraciones.
+
+## Correrlo en local
+
+```bash
+npm install
+npm run dev
+```
+
+El servidor de desarrollo queda en [http://127.0.0.1:3947](http://127.0.0.1:3947).
+
+```bash
+npm run build
+npm start
+```
+
+En un servicio que define `PORT`, el arranque usa ese puerto.
+
+## GitHub y Railway
+
+El despliegue automático queda así: cada cambio que se sube a `main` en GitHub lo construye Railway.
+
+1. Crea un repositorio vacío llamado `el-pluriversal` en la cuenta `laboratorioSmartLabsas`, sin README ni licencia.
+2. Crea un token clásico de GitHub con alcance `repo` en [github.com/settings/tokens](https://github.com/settings/tokens).
+3. En Railway, crea un proyecto vacío y un token en Account → Tokens.
+4. Pasa ambos tokens en el chat (no se guardan en el repositorio) para conectar el remoto, subir `main` y enganchar el servicio.
+
+`railway.toml` ya indica a Railway que construya con Nixpacks y arranque con `npm run start`. El pago de Wompi y el Instagram son enlaces públicos; no hace falta ninguna variable de entorno.
