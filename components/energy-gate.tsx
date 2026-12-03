@@ -46,7 +46,7 @@ export function EnergyGate() {
       </svg>
 
       <Button type="button" className="energy-button" onClick={openGate}>
-        Ponga su energía Aquí
+        Ponga su energía haciendo clic aquí
       </Button>
 
       <Dialog
