@@ -886,6 +886,14 @@
 
   .site-nav {
     justify-content: flex-start;
+    gap: 0.85rem 0.8rem;
+    padding-bottom: 0.15rem;
+  }
+
+  .nav-link {
+    border-color: var(--ink);
+    background: var(--cream);
+    box-shadow: 3px 3px 0 var(--blood);
   }
 
   .subtitle {
@@ -920,6 +928,14 @@
 
   .warning {
     box-shadow: 5px 5px 0 #ff2a1a;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .nav-link {
+    border-color: var(--ink);
+    background: var(--cream);
+    box-shadow: 3px 3px 0 var(--blood);
   }
 }
 
