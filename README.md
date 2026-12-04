@@ -33,7 +33,7 @@ El despliegue automático queda así: cada cambio que se sube a `main` en GitHub
 
 ## Maestro
 
-Debajo del pie de página hay un enlace `maestro`. Ahí se entra con usuario y contraseña para ver el número de visitantes, el tiempo promedio de visita y el historial de retención. La contraseña no está en el repositorio.
+Debajo del pie de página hay un enlace `maestro`. El acceso directo es `/maestro`: ahí se escribe el usuario y la contraseña, y desde las estadísticas se abren el inicio y las tres secciones como las ve un visitante. Esa revisión no se anota en el conteo. La contraseña no está en el repositorio.
 
 El historial se guarda en `data/visitas.json`, que no se versiona. En Railway ese disco se borra en cada despliegue, salvo que se monte un volumen en `/app/data`.
 

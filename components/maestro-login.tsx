@@ -32,6 +32,17 @@ export function MaestroLogin() {
       );
       return;
     }
+    const visitId = sessionStorage.getItem("pv_visita");
+    sessionStorage.removeItem("pv_visita");
+    sessionStorage.removeItem("pv_inicio");
+    sessionStorage.removeItem("pv_oculto");
+    if (visitId) {
+      await fetch("/api/visitas/olvidar", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ visitId }),
+      });
+    }
     router.refresh();
   }
 
@@ -39,6 +50,9 @@ export function MaestroLogin() {
     <form className="maestro-form" onSubmit={onSubmit}>
       <p className="eyebrow">Cuarto cerrado</p>
       <h1>Maestro</h1>
+      <p className="maestro-note">
+        Entra por esta página. La revisión del maestro no se anota como visita.
+      </p>
       <label htmlFor="maestro-user">Usuario</label>
       <Input
         id="maestro-user"

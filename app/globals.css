@@ -1001,6 +1001,50 @@
   color: var(--cream);
 }
 
+.maestro-bar {
+  width: min(1080px, calc(100% - 1.5rem));
+  max-width: calc(100% - 1.5rem);
+  min-width: 0;
+  margin: 0.75rem auto 0;
+  padding: 0.55rem 0.7rem 0.7rem;
+  border: 1px solid var(--ink);
+  background: var(--cream);
+  box-shadow: 4px 4px 0 var(--blood);
+}
+
+.maestro-bar p,
+.maestro-note {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-plex), monospace;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+}
+
+.maestro-bar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.maestro-bar a {
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--font-plex), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 3px 3px 0 var(--blood);
+}
+
+.maestro-bar a:hover {
+  background: var(--ink);
+  color: var(--cream);
+}
+
 .maestro-form,
 .maestro-desk {
   max-width: 46rem;
@@ -1152,7 +1196,8 @@
   .energy-gate,
   .site-nav,
   .social,
-  .maestro-gate {
+  .maestro-gate,
+  .maestro-bar {
     display: none;
   }
 

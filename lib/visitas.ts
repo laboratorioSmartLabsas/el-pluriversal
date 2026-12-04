@@ -60,6 +60,15 @@ async function writeStore(store: Store) {
   await writeFile(FILE, JSON.stringify(store), { mode: 0o600 });
 }
 
+export function forgetVisit(visitId: string) {
+  return withLock(async () => {
+    const store = await readStore();
+    const visits = store.visits.filter((visit) => visit.id !== visitId);
+    if (visits.length === store.visits.length) return;
+    await writeStore({ visits });
+  });
+}
+
 export function touchVisit(input: {
   visitorId: string;
   visitId: string;

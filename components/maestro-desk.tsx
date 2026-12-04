@@ -38,6 +38,10 @@ export async function MaestroDesk() {
     <section className="maestro-desk">
       <p className="eyebrow">Maestro</p>
       <h1>Estadísticas</h1>
+      <p className="maestro-note">
+        Arriba están el inicio y las tres secciones, como las ve un visitante.
+        Esta revisión no entra en el conteo.
+      </p>
       <MaestroActions />
       <div className="stat-grid">
         <article>

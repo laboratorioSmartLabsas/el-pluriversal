@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { Bodoni_Moda, IBM_Plex_Mono, Newsreader } from "next/font/google";
 import { CropMarks } from "@/components/crop-marks";
 import { SiteFooter } from "@/components/site-footer";
+import { MaestroBar } from "@/components/maestro-bar";
 import { SiteHeader, SiteHeaderFallback } from "@/components/site-header";
 import { VisitTracker } from "@/components/visit-tracker";
 import "./globals.css";
@@ -61,6 +62,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="paper">
           <Suspense fallback={<SiteHeaderFallback />}>
             <SiteHeader />
+          </Suspense>
+          <Suspense fallback={null}>
+            <MaestroBar />
           </Suspense>
           <main id="contenido" className="sheet">
             {children}
