@@ -119,7 +119,7 @@ export function Manifesto() {
           <li>in.coherencias</li>
           <li>
             Errores ortográficos, que debe constatar muy bien por que puede que
-            no sean errores.
+            no sean errores (o puede que sí).
           </li>
         </ol>
       </section>
