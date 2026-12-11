@@ -22,7 +22,7 @@ function formatDuration(ms: number) {
 function pageName(path: string) {
   if (path === "/") return "Inicio";
   if (path === "/el-pluriversal") return "El Pluriversal";
-  if (path === "/menu") return "Menú";
+  if (path === "/menu") return "Biblioteca";
   if (path === "/wunderkammer") return "Wunderkammer";
   return path;
 }

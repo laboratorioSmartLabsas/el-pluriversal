@@ -7,7 +7,7 @@ export const INSTAGRAM_HANDLE = "@pluriversal";
 
 export const SECTIONS = [
   { href: "/el-pluriversal", label: "El Pluriversal" },
-  { href: "/menu", label: "Menú" },
+  { href: "/menu", label: "Biblioteca" },
   { href: "/wunderkammer", label: "Wunderkammer" },
 ] as const;
 

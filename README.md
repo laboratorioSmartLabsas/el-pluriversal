@@ -1,6 +1,6 @@
 # Periódico El Pluriversal
 
-Periódico digital irreverente. Esta edición abre con la página de aterrizaje: el manifiesto del 03/12/2026, el llamado a poner energía y el enlace a Instagram. Las secciones El Pluriversal, Menú y Wunderkammer están en el encabezado y todavía no circulan.
+Periódico digital irreverente. Esta edición abre con la página de aterrizaje: el manifiesto del 03/12/2026, el llamado a poner energía y el enlace a Instagram. Las secciones El Pluriversal, Biblioteca y Wunderkammer están en el encabezado y todavía no circulan.
 
 La línea gráfica usa solo letras, líneas, puntos y figuras en rojo y negro sobre papel. No hay ilustraciones.
 
