@@ -52,6 +52,10 @@ export async function MaestroDesk() {
           <p>Tiempo promedio de visita</p>
           <strong>{stats.visitors === 0 ? "—" : formatDuration(stats.average)}</strong>
         </article>
+        <article>
+          <p>Tiempo total de las visitas</p>
+          <strong>{stats.visitors === 0 ? "—" : formatDuration(stats.total)}</strong>
+        </article>
       </div>
       <h2>Historial de retención</h2>
       {stats.history.length === 0 ? (

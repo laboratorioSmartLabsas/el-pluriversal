@@ -114,13 +114,13 @@ export async function readStats() {
   const store = await readStore();
   const visitors = new Set(store.visits.map((visit) => visit.visitorId)).size;
   const measured = store.visits.filter((visit) => visit.durationMs > 0);
-  const average = measured.length
-    ? measured.reduce((sum, visit) => sum + visit.durationMs, 0) / measured.length
-    : 0;
+  const total = measured.reduce((sum, visit) => sum + visit.durationMs, 0);
+  const average = measured.length ? total / measured.length : 0;
 
   return {
     visitors,
     average,
+    total,
     history: store.visits.slice(0, 40),
   };
 }
