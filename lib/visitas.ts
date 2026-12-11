@@ -1,5 +1,4 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import path from "node:path";
+import { historialCompartido, historialError, loadHistorial, saveHistorial } from "@/lib/historial";
 
 export type Visit = {
   id: string;
@@ -12,7 +11,6 @@ export type Visit = {
 
 type Store = { visits: Visit[] };
 
-const FILE = path.join(process.cwd(), "data", "visitas.json");
 const MAX_VISITS = 1000;
 const MAX_DURATION = 4 * 60 * 60 * 1000;
 const DAY = 24 * 60 * 60 * 1000;
@@ -29,35 +27,11 @@ function withLock<T>(task: () => Promise<T>) {
 }
 
 async function readStore(): Promise<Store> {
-  try {
-    const parsed = JSON.parse(await readFile(FILE, "utf8")) as Store;
-    if (!Array.isArray(parsed.visits)) return { visits: [] };
-    const seen = new Set<string>();
-    return {
-      visits: parsed.visits.filter((visit) => {
-        if (
-          !visit ||
-          typeof visit.id !== "string" ||
-          typeof visit.visitorId !== "string" ||
-          typeof visit.startedAt !== "number" ||
-          typeof visit.durationMs !== "number" ||
-          typeof visit.path !== "string" ||
-          seen.has(visit.id)
-        ) {
-          return false;
-        }
-        seen.add(visit.id);
-        return true;
-      }),
-    };
-  } catch {
-    return { visits: [] };
-  }
+  return loadHistorial();
 }
 
 async function writeStore(store: Store) {
-  await mkdir(path.dirname(FILE), { recursive: true });
-  await writeFile(FILE, JSON.stringify(store), { mode: 0o600 });
+  await saveHistorial(store);
 }
 
 export function forgetVisit(visitId: string) {
@@ -121,6 +95,8 @@ export async function readStats() {
     visitors,
     average,
     total,
+    shared: historialCompartido(),
+    error: historialError(),
     history: store.visits.slice(0, 40),
   };
 }

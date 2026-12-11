@@ -35,6 +35,8 @@ El despliegue automático queda así: cada cambio que se sube a `main` en GitHub
 
 Debajo del pie de página hay un enlace `maestro`. El acceso directo es `/maestro`: ahí se escribe el usuario y la contraseña, y desde las estadísticas se abren el inicio y las tres secciones como las ve un visitante. Esa revisión no se anota en el conteo. La contraseña no está en el repositorio.
 
-El historial se guarda en `data/visitas.json`, que no se versiona. En Railway ese disco se borra en cada despliegue, salvo que se monte un volumen en `/app/data`.
+El historial de visitas es uno solo para todo el sistema. Railway lo lee y lo escribe en la rama `datos` del repositorio, archivo `visitas.json`. Esa rama no publica el periódico: solo guarda el historial. El celular manda la medición y no se queda con la lista.
+
+Para que Railway pueda escribir ahí, en las variables del servicio crea `VISITAS_GITHUB_TOKEN` con un token clásico de GitHub que tenga permiso de repositorio. Railway debe seguir publicando únicamente la rama `main`.
 
 Si se definen las dos variables `MAESTRO_USER` y `MAESTRO_PASSWORD`, esas credenciales reemplazan las de fábrica. `MAESTRO_SECRET` fija la firma de la sesión.

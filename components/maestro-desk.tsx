@@ -42,6 +42,22 @@ export async function MaestroDesk() {
         Arriba están el inicio y las tres secciones, como las ve un visitante.
         Esta revisión no entra en el conteo.
       </p>
+      {stats.shared ? (
+        <p className="maestro-note">
+          El historial es del sistema: se guarda en GitHub y Railway lo lee de
+          ahí. No queda en el celular ni en el equipo de quien visita.
+        </p>
+      ) : (
+        <p className="maestro-note">
+          Este servidor todavía guarda el historial en su disco. Para que lo
+          comparta todo el sistema, en Railway crea la variable
+          VISITAS_GITHUB_TOKEN con un token de GitHub que pueda escribir en el
+          repositorio.
+        </p>
+      )}
+      {stats.error ? (
+        <p className="maestro-error">No se pudo sincronizar el historial con GitHub.</p>
+      ) : null}
       <MaestroActions />
       <div className="stat-grid">
         <article>
