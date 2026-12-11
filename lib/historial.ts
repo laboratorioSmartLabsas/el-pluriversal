@@ -17,8 +17,13 @@ let dirty = false;
 let flush: Promise<void> | null = null;
 let lastError: string | null = null;
 
+function githubToken() {
+  const env = process.env;
+  return env.VISITAS_GITHUB_TOKEN?.trim() ?? "";
+}
+
 export function historialCompartido() {
-  return Boolean(process.env.VISITAS_GITHUB_TOKEN?.trim());
+  return githubToken().length > 0;
 }
 
 export function historialError() {
@@ -138,7 +143,7 @@ async function pushRemote() {
 }
 
 function token() {
-  const value = process.env.VISITAS_GITHUB_TOKEN?.trim();
+  const value = githubToken();
   if (!value) throw new Error("Falta VISITAS_GITHUB_TOKEN.");
   return value;
 }
