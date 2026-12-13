@@ -28,7 +28,7 @@ export async function SectionFeed({
   return (
     <article className="hold">
       <p className="eyebrow">{note ? "El Pluriversal" : agenda ? "Agenda" : "Sección"}</p>
-      <h1>{title}</h1>
+      <h1 className={title.includes(" ") ? undefined : "one-line"}>{title}</h1>
       {pieces.length === 0 ? (
         <p>
           {note

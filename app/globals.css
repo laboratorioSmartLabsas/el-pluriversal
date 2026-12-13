@@ -829,6 +829,10 @@ button.energy-button:hover {
 }
 
 .hold {
+  container-type: inline-size;
+}
+
+.hold {
   padding: 3.5rem 0 4rem;
 }
 
@@ -845,7 +849,6 @@ button.energy-button:hover {
   color: var(--blood);
 }
 
-.hold h1,
 .piece h1,
 .debate h2,
 .hold h2 {
@@ -860,6 +863,12 @@ button.energy-button:hover {
   font-size: clamp(2.4rem, 8vw, 5.5rem);
   line-height: 0.85;
   letter-spacing: -0.04em;
+}
+
+.hold h1.one-line {
+  white-space: nowrap;
+  font-size: clamp(1.15rem, 11cqi, 4.4rem);
+  letter-spacing: -0.055em;
 }
 
 .hold p {
