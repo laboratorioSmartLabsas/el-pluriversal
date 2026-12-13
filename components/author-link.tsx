@@ -10,3 +10,13 @@ export function AuthorLink({ name, slug = "" }: { name: string; slug?: string })
     </Link>
   );
 }
+
+export function AuthorThumb({ name, slug = "", photo }: { name: string; slug?: string; photo: string }) {
+  const author = (slug && authorBySlug(slug)) || authorByName(name);
+  if (!author) return <img src={photo} alt="" />;
+  return (
+    <Link href={`/autor/${author.slug}`} className="author-thumb" aria-label={author.name}>
+      <img src={author.photo} alt="" />
+    </Link>
+  );
+}

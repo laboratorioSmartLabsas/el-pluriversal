@@ -41,6 +41,128 @@ Informado por: El pluriversal`,
     createdAt: Date.UTC(2026, 11, 13, 14, 23, 0),
     updatedAt: Date.UTC(2026, 11, 13, 14, 23, 0),
   },
+  {
+    id: "poema-anominal-mirada",
+    section: "biblioteca",
+    title: "Poema Anominal",
+    body: `Cada mirada más roja
+inclina
+a quien padece de hermosura.`,
+    authorName: "Florencia Ocampo",
+    authorSlug: "florencia-ocampo",
+    when: "Escrito en 2024 (a la edad de 8 años)",
+    place: "",
+    subsection: "biblioteca-general",
+    createdAt: Date.UTC(2026, 11, 13, 23, 41, 0),
+    updatedAt: Date.UTC(2026, 11, 13, 23, 41, 0),
+  },
+  {
+    id: "poema-anominal-ayer",
+    section: "biblioteca",
+    title: "Poema Anominal",
+    body: `Arranca de mi ayer
+el presente
+que vive atrapado
+en el jamás.`,
+    authorName: "Florencia Ocampo",
+    authorSlug: "florencia-ocampo",
+    when: "Escrito en 2024 (a la edad de 8 años)",
+    place: "",
+    subsection: "biblioteca-general",
+    createdAt: Date.UTC(2026, 11, 13, 23, 42, 0),
+    updatedAt: Date.UTC(2026, 11, 13, 23, 42, 0),
+  },
+  {
+    id: "flor-es-ser",
+    section: "biblioteca",
+    title: "Flor-es(ser).",
+    body: `Sobre un campo de batalla
+reposan mis pies,
+la tierra me abraza
+y la lluvia me canta.
+Descanso con mis hermanas
+entre de(lirios),
+qué son tan tuyos como míos.
+Por mi xilema corre una insólita fuerza,
+huele a insondable miedo
+sabe a libertad.
+La clorofila en mis hojas
+es espejo y vigorosidad,
+¡echa un vistazo a mis secretos!
+seguro en alguno te puedas resguardar.`,
+    authorName: "Amber Correa",
+    authorSlug: "amber-correa",
+    when: "Escrito en noviembre del 2021",
+    place: "",
+    subsection: "biblioteca-general",
+    createdAt: Date.UTC(2026, 11, 13, 23, 44, 0),
+    updatedAt: Date.UTC(2026, 11, 13, 23, 44, 0),
+  },
+  {
+    id: "veintiuno",
+    section: "biblioteca",
+    title: "21",
+    body: `Qué indiferencia me arrastra?
+Siempre libre, nunca bueno.
+¿Dios es nada sin mis errores?
+¿se contiene dentro indiferente?
+¡Me engaño y peco!
+Mundo : Cuestión concebida exterior,
+sin claridad en cuánto de esa naturaleza soy yo`,
+    authorName: "Andrés Ocampo",
+    authorSlug: "andres-ocampo",
+    when: "",
+    place: "",
+    subsection: "biblioteca-general",
+    createdAt: Date.UTC(2026, 11, 13, 23, 46, 0),
+    updatedAt: Date.UTC(2026, 11, 13, 23, 46, 0),
+  },
+  {
+    id: "carpe-diem",
+    section: "wunderkammer",
+    title: "Carpe Diem",
+    body: `Me lo repito una y otra vez,
+hace piruetas en mi cabeza
+y me acompaña en silencio meditabundo.
+Lo siento cuando mis ojos amanecen,
+cuando soy lágrimas hechas mar
+o justo antes de su boca besar.
+Suena un tic tac que retumba,
+hace eco en mi cóncavo corazón
+y va dejando huellas sutiles en mi piel.
+¡Vive!, me dices,
+¿cómo?, te respondo.
+Me enseñas las pistas...
+Aparecen como incógnitas.
+Y al fin lo he comprendido. Soy la respuesta a mi pregunta.`,
+    authorName: "Amber Correa",
+    authorSlug: "amber-correa",
+    when: "Escrito en noviembre del 2021",
+    place: "",
+    subsection: "",
+    createdAt: Date.UTC(2026, 11, 13, 23, 47, 0),
+    updatedAt: Date.UTC(2026, 11, 13, 23, 47, 0),
+  },
+  {
+    id: "uno-cero-uno",
+    section: "wunderkammer",
+    title: "1:01",
+    body: `Cuando abrí los ojos me vi,
+en pleno vigor me sepulte a mí mismo.
+Para hacer guerra al olvido
+riego mi cadáver cada día,
+los retoños sin raíz escapan a lo que está bajo la tierra,
+la incertidumbre ya no es promesa aterradora…
+¡Sorpresa!
+*No saber qué viene es un regalo, no un castigo*`,
+    authorName: "Andrés Ocampo",
+    authorSlug: "andres-ocampo",
+    when: "",
+    place: "",
+    subsection: "",
+    createdAt: Date.UTC(2026, 11, 13, 23, 48, 0),
+    updatedAt: Date.UTC(2026, 11, 13, 23, 48, 0),
+  },
 ] as const;
 
 export function firstWords(text: string, count = 16) {

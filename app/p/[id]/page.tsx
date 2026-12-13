@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cookies } from "next/headers";
 import { Suspense } from "react";
-import { AuthorLink } from "@/components/author-link";
+import { AuthorLink, AuthorThumb } from "@/components/author-link";
 import { Debate } from "@/components/debate";
 import { Geometry } from "@/components/geometry";
 import { PieceTools } from "@/components/piece-tools";
@@ -57,7 +57,7 @@ async function Piece({ params }: { params: Promise<{ id: string }> }) {
       <PieceTools publicationId={piece.id} title={piece.title} favored={saved} loggedIn={Boolean(userId)} />
       <h1>{piece.title}</h1>
       <p className="piece-meta">
-        {author ? <img src={author.photo} alt="" /> : null}
+        {author ? <AuthorThumb name={piece.authorName} slug={piece.authorSlug} photo={author.photo} /> : null}
         <AuthorLink name={piece.authorName} slug={piece.authorSlug} />
         {piece.when ? ` · ${piece.when}` : ""}
         {piece.place ? ` · ${piece.place}` : ""}

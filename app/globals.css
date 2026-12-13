@@ -2064,6 +2064,15 @@ button.energy-button:hover {
   font-size: 0.78rem;
 }
 
+.author-thumb {
+  display: inline-flex;
+  line-height: 0;
+}
+
+.author-thumb:hover img {
+  border-color: var(--blood);
+}
+
 .folio-by img,
 .piece-meta img {
   width: 2.5rem;

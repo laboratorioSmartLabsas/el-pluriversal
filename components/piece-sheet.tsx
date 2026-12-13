@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AuthorLink } from "@/components/author-link";
+import { AuthorLink, AuthorThumb } from "@/components/author-link";
 import { Geometry } from "@/components/geometry";
 import { authorByName, authorBySlug } from "@/lib/autores";
 import type { Publication } from "@/lib/comunidad";
@@ -28,7 +28,7 @@ export function PieceSheet({ piece }: { piece: Publication }) {
         <Link href={`/p/${piece.id}`}>{piece.title}</Link>
       </h2>
       <p className="folio-by">
-        {author ? <img src={author.photo} alt="" /> : null}
+        {author ? <AuthorThumb name={piece.authorName} slug={piece.authorSlug} photo={author.photo} /> : null}
         <AuthorLink name={piece.authorName} slug={piece.authorSlug} />
         {piece.when ? <span>{piece.when}</span> : null}
         {piece.place ? <span>{piece.place}</span> : null}
