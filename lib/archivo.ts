@@ -111,7 +111,11 @@ export function createArchivo<T>(options: {
   }
 
   async function readRemote(): Promise<{ value: T; sha: string | null; raw: string }> {
-    const response = await github(`/repos/${REPO}/contents/${options.remotePath}?ref=${BRANCH}`);
+    const pathName = `/repos/${REPO}/contents/${options.remotePath}?ref=${BRANCH}`;
+    let response = await github(pathName, undefined, false);
+    if (!response.ok && response.status !== 404 && githubToken()) {
+      response = await github(pathName, undefined, true);
+    }
     if (response.status === 404) return { value: options.empty(), sha: null, raw: "" };
     if (!response.ok) throw new Error(`GitHub respondió ${response.status}.`);
     const payload = (await response.json()) as { content?: string; sha?: string };
@@ -155,18 +159,19 @@ function canonical(value: unknown) {
   return JSON.stringify(value);
 }
 
-async function github(pathname: string, init?: RequestInit) {
+async function github(pathname: string, init?: RequestInit, auth = true) {
   const token = githubToken();
-  if (!token) throw new Error("Falta VISITAS_GITHUB_TOKEN.");
+  if (auth && !token) throw new Error("Falta VISITAS_GITHUB_TOKEN.");
+  const headers: Record<string, string> = {
+    accept: "application/vnd.github+json",
+    "user-agent": "el-pluriversal",
+    "x-github-api-version": "2022-11-28",
+  };
+  if (auth && token) headers.authorization = `Bearer ${token}`;
+  if (init?.body) headers["content-type"] = "application/json";
   return fetch(`https://api.github.com${pathname}`, {
     ...init,
-    headers: {
-      accept: "application/vnd.github+json",
-      authorization: `Bearer ${token}`,
-      "user-agent": "el-pluriversal",
-      "x-github-api-version": "2022-11-28",
-      ...(init?.body ? { "content-type": "application/json" } : {}),
-    },
+    headers: { ...headers, ...init?.headers },
     signal: AbortSignal.timeout(8000),
   });
 }

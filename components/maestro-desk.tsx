@@ -62,7 +62,9 @@ export async function MaestroDesk() {
         </p>
       )}
       {stats.error ? (
-        <p className="maestro-error">No se pudo sincronizar el historial con GitHub.</p>
+        <p className="maestro-error">
+          No se pudo sincronizar el historial con GitHub. {stats.error}
+        </p>
       ) : null}
       <MaestroActions />
       <div className="stat-grid">

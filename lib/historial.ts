@@ -10,12 +10,29 @@ const REMOTE_PATH = "visitas.json";
 const LOCAL = path.join(process.cwd(), "data", "visitas.json");
 const MAX_VISITS = 1000;
 
-let memory: Store | null = null;
-let baseIds = new Set<string>();
-let loadedAt = 0;
-let dirty = false;
-let flush: Promise<void> | null = null;
-let lastError: string | null = null;
+type Slot = {
+  memory: Store | null;
+  baseIds: Set<string>;
+  loadedAt: number;
+  dirty: boolean;
+  flush: Promise<void> | null;
+  lastError: string | null;
+};
+
+function slot(): Slot {
+  const holder = globalThis as typeof globalThis & { __pluriversalHistorial?: Slot };
+  if (!holder.__pluriversalHistorial) {
+    holder.__pluriversalHistorial = {
+      memory: null,
+      baseIds: new Set(),
+      loadedAt: 0,
+      dirty: false,
+      flush: null,
+      lastError: null,
+    };
+  }
+  return holder.__pluriversalHistorial;
+}
 
 function githubToken() {
   const env = process.env;
@@ -27,7 +44,7 @@ export function historialCompartido() {
 }
 
 export function historialError() {
-  return lastError;
+  return slot().lastError;
 }
 
 export function mergeStores(left: Store, right: Store): Store {
@@ -56,88 +73,95 @@ export function mergeStores(left: Store, right: Store): Store {
 }
 
 export async function loadHistorial(): Promise<Store> {
-  if (memory && (dirty || Date.now() - loadedAt < 15000)) {
-    return clone(memory);
+  const state = slot();
+  if (state.memory && (state.dirty || Date.now() - state.loadedAt < 15000)) {
+    return clone(state.memory);
   }
   const local = await readLocal();
-  if (!historialCompartido()) {
-    memory = local;
-    baseIds = idsOf(local);
-    loadedAt = Date.now();
-    lastError = null;
-    return clone(memory);
-  }
   try {
     const remote = await readRemote();
-    memory = mergeStores(remote, local);
-    baseIds = idsOf(memory);
-    loadedAt = Date.now();
-    lastError = null;
-    if (canonical(memory) !== canonical(remote)) {
-      dirty = true;
-      await persist();
+    state.memory = mergeStores(remote, local);
+    state.baseIds = idsOf(state.memory);
+    state.loadedAt = Date.now();
+    state.lastError = null;
+    if (historialCompartido() && canonical(state.memory) !== canonical(remote)) {
+      state.dirty = true;
+      try {
+        await persist();
+      } catch (error) {
+        state.lastError = error instanceof Error ? error.message : "No se pudo guardar en GitHub.";
+      }
     }
   } catch (error) {
-    memory = memory ? mergeStores(memory, local) : local;
-    if (baseIds.size === 0) baseIds = idsOf(memory);
-    lastError = error instanceof Error ? error.message : "No se pudo leer GitHub.";
+    state.memory = state.memory ? mergeStores(state.memory, local) : local;
+    if (state.baseIds.size === 0) state.baseIds = idsOf(state.memory);
+    state.lastError = error instanceof Error ? error.message : "No se pudo leer GitHub.";
   }
-  return clone(memory);
+  return clone(state.memory!);
 }
 
 export async function saveHistorial(store: Store) {
-  if (!memory) await loadHistorial();
-  memory = clone(store);
-  dirty = true;
-  await writeLocal(memory);
+  const state = slot();
+  if (!state.memory) await loadHistorial();
+  state.memory = clone(store);
+  state.dirty = true;
+  await writeLocal(state.memory);
   if (!historialCompartido()) {
-    baseIds = idsOf(memory);
-    lastError = null;
-    dirty = false;
+    state.baseIds = idsOf(state.memory);
+    state.lastError = null;
+    state.dirty = false;
     return;
   }
-  await persist();
+  try {
+    await persist();
+  } catch (error) {
+    state.lastError = error instanceof Error ? error.message : "No se pudo guardar en GitHub.";
+  }
 }
 
 async function persist() {
-  if (!flush) {
-    flush = pushRemote().finally(() => {
-      flush = null;
+  const state = slot();
+  if (!state.flush) {
+    state.flush = pushRemote().finally(() => {
+      state.flush = null;
     });
   }
-  await flush;
-  if (dirty) await persist();
+  await state.flush;
+  if (state.dirty) await persist();
 }
 
 async function pushRemote() {
-  if (!dirty || !memory) return;
+  const state = slot();
+  if (!state.dirty || !state.memory) return;
   try {
     for (let attempt = 0; attempt < 3; attempt++) {
-      const snapshot = clone(memory);
-      const removed = new Set([...baseIds].filter((id) => !snapshot.visits.some((visit) => visit.id === id)));
+      const snapshot = clone(state.memory);
+      const removed = new Set(
+        [...state.baseIds].filter((id) => !snapshot.visits.some((visit) => visit.id === id)),
+      );
       const current = await readRemoteFile();
       const merged = mergeStores(current.store, snapshot);
       merged.visits = merged.visits.filter((visit) => !removed.has(visit.id));
-      memory = merged;
-      baseIds = idsOf(merged);
-      const body = canonical(memory);
+      state.memory = merged;
+      state.baseIds = idsOf(merged);
+      const body = canonical(state.memory);
       if (current.raw === body) {
-        dirty = false;
-        lastError = null;
-        loadedAt = Date.now();
+        state.dirty = false;
+        state.lastError = null;
+        state.loadedAt = Date.now();
         return;
       }
       const sha = await writeRemote(body, current.sha);
       if (!sha) continue;
-      dirty = canonical(memory) !== body;
-      lastError = null;
-      loadedAt = Date.now();
+      state.dirty = canonical(state.memory) !== body;
+      state.lastError = null;
+      state.loadedAt = Date.now();
       return;
     }
     throw new Error("GitHub no aceptó el historial.");
   } catch (error) {
-    dirty = true;
-    lastError = error instanceof Error ? error.message : "No se pudo guardar en GitHub.";
+    state.dirty = true;
+    state.lastError = error instanceof Error ? error.message : "No se pudo guardar en GitHub.";
     throw error;
   }
 }
@@ -148,20 +172,19 @@ function token() {
   return value;
 }
 
-async function github(pathname: string, init?: RequestInit) {
-  const response = await fetch(`https://api.github.com${pathname}`, {
+async function github(pathname: string, init?: RequestInit, auth = true) {
+  const headers: Record<string, string> = {
+    accept: "application/vnd.github+json",
+    "user-agent": "el-pluriversal",
+    "x-github-api-version": "2022-11-28",
+  };
+  if (auth) headers.authorization = `Bearer ${token()}`;
+  if (init?.body) headers["content-type"] = "application/json";
+  return fetch(`https://api.github.com${pathname}`, {
     ...init,
-    headers: {
-      accept: "application/vnd.github+json",
-      authorization: `Bearer ${token()}`,
-      "user-agent": "el-pluriversal",
-      "x-github-api-version": "2022-11-28",
-      ...(init?.body ? { "content-type": "application/json" } : {}),
-      ...init?.headers,
-    },
+    headers: { ...headers, ...init?.headers },
     signal: AbortSignal.timeout(8000),
   });
-  return response;
 }
 
 async function readRemote(): Promise<Store> {
@@ -169,9 +192,11 @@ async function readRemote(): Promise<Store> {
 }
 
 async function readRemoteFile(): Promise<{ store: Store; sha: string | null; raw: string }> {
-  const response = await github(
-    `/repos/${REPO}/contents/${REMOTE_PATH}?ref=${BRANCH}`,
-  );
+  const pathName = `/repos/${REPO}/contents/${REMOTE_PATH}?ref=${BRANCH}`;
+  let response = await github(pathName, undefined, false);
+  if (!response.ok && response.status !== 404 && githubToken()) {
+    response = await github(pathName, undefined, true);
+  }
   if (response.status === 404) return { store: { visits: [] }, sha: null, raw: "" };
   if (!response.ok) {
     throw new Error(`GitHub respondió ${response.status} al leer el historial.`);
