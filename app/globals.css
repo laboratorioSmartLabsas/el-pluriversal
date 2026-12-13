@@ -208,7 +208,7 @@
   max-width: calc(100% - 1.5rem);
   min-width: 0;
   margin: 0 auto;
-  padding-bottom: 1rem;
+  padding-bottom: 8.5rem;
   flex: 1;
 }
 
@@ -722,6 +722,71 @@ button.energy-button:hover {
   font-size: 1.8rem;
   font-weight: 700;
   line-height: 1;
+}
+
+.pitch-float {
+  position: fixed;
+  z-index: 40;
+  right: 1.7rem;
+  bottom: 1.7rem;
+  width: min(15.5rem, calc(100% - 3.4rem));
+  margin: 0;
+  padding: 0.7rem 0.8rem;
+  border: 2px solid var(--ink);
+  background: var(--blood);
+  color: var(--cream);
+  box-shadow: 5px 5px 0 var(--ink);
+  font-family: var(--font-news), serif;
+  font-size: 0.95rem;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pitch-float:hover {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.pitch-dialog {
+  width: min(28rem, calc(100% - 1.5rem));
+  max-width: none;
+  border-radius: 0;
+  background: var(--cream);
+  color: var(--ink);
+  padding: 1.35rem 1.2rem 1.25rem;
+  border: 2px solid var(--ink);
+  box-shadow: 10px 10px 0 var(--blood);
+}
+
+.pitch-dialog [data-slot="dialog-title"] {
+  font-family: var(--font-bodoni), serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.pitch-mail {
+  margin: 0.85rem 0 0;
+  font-family: var(--font-plex), monospace;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  color: var(--blood);
+  overflow-wrap: anywhere;
+}
+
+.pitch-accept {
+  justify-self: start;
+  margin-top: 0.95rem;
+  font-family: var(--font-plex), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--cream);
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  padding: 0.45rem 0.7rem;
 }
 
 .wait-close {
@@ -1857,7 +1922,7 @@ button.energy-button:hover {
 .latest-head {
   display: flex;
   align-items: flex-end;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 1rem;
   margin-bottom: 0.8rem;
 }
@@ -2032,7 +2097,8 @@ button.energy-button:hover {
   .site-nav,
   .social,
   .maestro-gate,
-  .maestro-bar {
+  .maestro-bar,
+  .pitch-float {
     display: none;
   }
 

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Bodoni_Moda, IBM_Plex_Mono, Newsreader } from "next/font/google";
 import { CropMarks } from "@/components/crop-marks";
+import { PitchFloat } from "@/components/pitch-float";
 import { SiteFooter } from "@/components/site-footer";
 import { MaestroBar } from "@/components/maestro-bar";
 import { SiteHeader, SiteHeaderFallback } from "@/components/site-header";
@@ -77,6 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense fallback={null}>
           <VisitTracker />
         </Suspense>
+        <PitchFloat />
       </body>
     </html>
   );

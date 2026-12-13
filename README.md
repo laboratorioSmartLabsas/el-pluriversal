@@ -6,6 +6,8 @@ La línea gráfica usa solo letras, líneas, puntos y figuras en rojo y negro so
 
 El Pluriversal abre con cuatro notas adhesivas: Diario, Documentos desclasificados, El evangelio según yo e Informes desde el frente. Biblioteca abre con dos: Biblioteca de autores y Biblioteca general. Cada autor tiene perfil, foto y sus textos, del más reciente al más antiguo. Cada nota dice «ver más» y lleva a sus publicaciones. Las secciones El Pluriversal, Biblioteca, Wunderkammer y Agenda cultural muestran las publicaciones. El maestro las crea desde cada sección después de entrar en `/maestro`. Cada publicación nueva avisa a quienes ya tienen usuario. Debajo va el debate, con comentarios, respuestas, votos y mensajes.
 
+Un botón flotante, en el celular y en el computador, invita a postular textos. Al aceptar, se abre el correo dirigido a Periodicopluriversal@gmail.com.
+
 Desde el icono de perfil se crea un usuario, y la persona elige su contraseña. Eso activa las notificaciones. Si no la recuerda, pide un reinicio con su usuario. El aviso le dice que espere mientras se procesa su solicitud. El maestro la ve en su cuarto y pulsa «Resetear contraseña». Después, la persona vuelve a «No recuerdo mi contraseña», crea una nueva y entra con ella. El aviso se queda hasta que la persona abre esa publicación. En el perfil se llenan el nombre, la foto, la descripción y la contraseña, y hay un cuadro aparte para lo que no va en el perfil público.
 
 ## Correrlo en local

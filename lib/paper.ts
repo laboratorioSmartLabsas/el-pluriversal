@@ -64,6 +64,10 @@ export function placeOf(piece: { section: string; subsection: string }) {
   return SECTIONS.find((section) => section.key === piece.section)?.label ?? "Publicación";
 }
 
+export const SUBMISSION_EMAIL = "Periodicopluriversal@gmail.com";
+
+export const SUBMISSION_MAILTO = `mailto:${SUBMISSION_EMAIL}?subject=${encodeURIComponent("Texto para El Pluriversal")}&body=${encodeURIComponent("Nombre:\nTítulo:\n\nTexto:\n")}`;
+
 export const ENERGY_INVITE =
   "Si considera pertinente y oportuno sumarse al Pluriversal para poner bonito el universo sume algo de su energía.";
 
