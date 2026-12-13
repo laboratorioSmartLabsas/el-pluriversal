@@ -1608,6 +1608,21 @@ button.energy-button:hover {
   white-space: pre-wrap;
 }
 
+.piece-source {
+  margin: 1.15rem 0 0.3rem;
+  max-width: 36rem;
+  font-family: var(--font-news), serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.piece-source cite {
+  font-family: var(--font-bodoni), serif;
+  font-style: italic;
+  font-weight: 700;
+}
+
 .debate {
   margin-top: 2rem;
   padding-top: 1rem;

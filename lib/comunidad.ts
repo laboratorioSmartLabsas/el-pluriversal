@@ -31,6 +31,8 @@ export type Publication = {
   when: string;
   place: string;
   subsection: string;
+  source?: string;
+  sourceYear?: string;
   createdAt: number;
   updatedAt: number;
 };

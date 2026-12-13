@@ -65,6 +65,12 @@ async function Piece({ params }: { params: Promise<{ id: string }> }) {
         {clock.format(piece.createdAt)}
       </p>
       <div className="piece-body">{piece.body}</div>
+      {piece.source ? (
+        <p className="piece-source">
+          Tomado del libro <cite>{piece.source}</cite>
+          {piece.sourceYear ? `, publicado en ${piece.sourceYear}` : ""}.
+        </p>
+      ) : null}
       <PieceTools publicationId={piece.id} title={piece.title} favored={saved} loggedIn={Boolean(userId)} />
       <Debate publicationId={piece.id} comments={comments} loggedIn={Boolean(userId)} />
       <Link href={backHref} className="hold-back">
