@@ -13,6 +13,7 @@ export async function POST(request: Request) {
     title?: unknown;
     text?: unknown;
     authorName?: unknown;
+    authorSlug?: unknown;
     when?: unknown;
     place?: unknown;
     subsection?: unknown;
@@ -28,12 +29,13 @@ export async function POST(request: Request) {
       title: String(body.title ?? ""),
       body: String(body.text ?? ""),
       authorName: String(body.authorName ?? ""),
+      authorSlug: String(body.authorSlug ?? ""),
       when: String(body.when ?? ""),
       place: String(body.place ?? ""),
       subsection: String(body.subsection ?? ""),
     });
     return NextResponse.json({ ok: true, id: piece.id });
   } catch {
-    return NextResponse.json({ ok: false, error: "Falta el título, el texto o la nota." }, { status: 400 });
+    return NextResponse.json({ ok: false, error: "Falta el título, el texto, el autor o la nota." }, { status: 400 });
   }
 }
