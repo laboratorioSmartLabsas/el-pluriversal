@@ -8,13 +8,6 @@ export function Manifesto() {
   return (
     <>
       <header className="masthead">
-        <p className="folio">
-          <span>Año I</span>
-          <span>Nº 001</span>
-          <span>03/12/2026</span>
-          <span>Medellín</span>
-          <span>Brazo de Orión</span>
-        </p>
         <h1>
           <span className="mast-kicker">Periódico</span>
           El Pluriversal
@@ -32,7 +25,17 @@ export function Manifesto() {
 
       <article className="manifesto" id="manifiesto">
         <div className="manifesto-head">
-          <h2>Manifiesto Pluriversal</h2>
+          <h2>
+            Manifiesto Pluriversal
+            <span className="folio">
+              <span>Año I</span>
+              <span>Nº 001</span>
+              <span>03/12/2026</span>
+              <span className="folio-break" />
+              <span>Medellín</span>
+              <span>Brazo de Orión</span>
+            </span>
+          </h2>
           <p className="stamp">03/12/2026</p>
         </div>
 
