@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { talk } from "@/components/talk";
+import { AUTHORS } from "@/lib/autores";
 import { LIBRARY, SUBSECTIONS } from "@/lib/paper";
 
 export function Composer({
@@ -29,6 +30,7 @@ export function Composer({
       title: String(data.get("title") ?? ""),
       text: String(data.get("text") ?? ""),
       authorName: String(data.get("authorName") ?? ""),
+      authorSlug: String(data.get("authorSlug") ?? ""),
       when: String(data.get("when") ?? ""),
       place: String(data.get("place") ?? ""),
       subsection: String(data.get("subsection") ?? subsection),
@@ -79,7 +81,13 @@ export function Composer({
       ) : null}
       <label>
         Autor
-        <input name="authorName" placeholder="El Pluriversal" />
+        <select name="authorSlug" required defaultValue={AUTHORS[0].slug}>
+          {AUTHORS.map((author) => (
+            <option key={author.slug} value={author.slug}>
+              {author.name}
+            </option>
+          ))}
+        </select>
       </label>
       <label>
         Texto

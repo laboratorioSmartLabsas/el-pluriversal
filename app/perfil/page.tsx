@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { cookies } from "next/headers";
 import { Suspense } from "react";
+import { PieceStack } from "@/components/piece-sheet";
 import { ProfileForm } from "@/components/profile-form";
 import { favoritesOf, findReader, openReader, readerCookie } from "@/lib/comunidad";
 
@@ -39,15 +39,7 @@ async function Profile() {
       {favorites.length === 0 ? (
         <p>Todavía no guardas publicaciones.</p>
       ) : (
-        <ul className="piece-list">
-          {favorites.map((piece) => (
-            <li key={piece.id}>
-              <Link href={`/p/${piece.id}`}>
-                <strong>{piece.title}</strong>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <PieceStack pieces={favorites} />
       )}
     </article>
   );

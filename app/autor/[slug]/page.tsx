@@ -1,0 +1,50 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { PieceStack } from "@/components/piece-sheet";
+import { authorBySlug } from "@/lib/autores";
+import { piecesByAuthor } from "@/lib/comunidad";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const author = authorBySlug(slug);
+  return { title: author ? author.name : "Autor" };
+}
+
+export default function AuthorPage({ params }: { params: Promise<{ slug: string }> }) {
+  return (
+    <Suspense fallback={<p className="maestro-empty">Abriendo el autor…</p>}>
+      <Author params={params} />
+    </Suspense>
+  );
+}
+
+async function Author({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const author = authorBySlug(slug);
+  if (!author) notFound();
+  const pieces = await piecesByAuthor(author.slug);
+
+  return (
+    <article className="hold author-page">
+      <p className="eyebrow">Biblioteca de autores</p>
+      <img src={author.photo} alt="" />
+      <h1>{author.name}</h1>
+      <p className="author-bio">{author.bio}</p>
+      <h2>Publicaciones</h2>
+      {pieces.length === 0 ? (
+        <p>Todavía no hay publicaciones de {author.name}.</p>
+      ) : (
+        <PieceStack pieces={pieces} />
+      )}
+      <Link href="/menu/biblioteca-de-autores" className="hold-back">
+        Volver a Biblioteca de autores
+      </Link>
+    </article>
+  );
+}

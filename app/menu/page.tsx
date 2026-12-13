@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { Suspense } from "react";
 import { Composer } from "@/components/composer";
 import { EnergyGate } from "@/components/energy-gate";
+import { PieceStack } from "@/components/piece-sheet";
 import { StickyNotes } from "@/components/sticky-notes";
 import { loosePieces } from "@/lib/comunidad";
 import { openSession, sessionCookie } from "@/lib/maestro";
@@ -12,11 +13,6 @@ import { LIBRARY } from "@/lib/paper";
 export const metadata: Metadata = {
   title: "Biblioteca",
 };
-
-const clock = new Intl.DateTimeFormat("es-CO", {
-  timeZone: "America/Bogota",
-  dateStyle: "medium",
-});
 
 export default function MenuPage() {
   return (
@@ -38,20 +34,7 @@ async function Biblioteca() {
       {earlier.length > 0 ? (
         <>
           <h2>Notas anteriores</h2>
-          <ul className="piece-list">
-            {earlier.map((piece) => (
-              <li key={piece.id}>
-                <Link href={`/p/${piece.id}`}>
-                  <strong>{piece.title}</strong>
-                  <span>
-                    {piece.authorName}
-                    {" · "}
-                    {clock.format(piece.createdAt)}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <PieceStack pieces={earlier} />
         </>
       ) : null}
       {maestro ? <Composer section="biblioteca" agenda={false} /> : null}

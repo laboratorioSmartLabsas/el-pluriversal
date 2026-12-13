@@ -25,6 +25,7 @@ function pageName(path: string) {
   if (path === "/el-pluriversal") return "El Pluriversal";
   if (path.startsWith("/el-pluriversal/")) return "El Pluriversal";
   if (path === "/menu" || path.startsWith("/menu/")) return "Biblioteca";
+  if (path.startsWith("/autor/")) return "Autor";
   if (path === "/wunderkammer") return "Wunderkammer";
   if (path === "/agenda") return "Agenda cultural";
   if (path.startsWith("/p/")) return "Publicación";

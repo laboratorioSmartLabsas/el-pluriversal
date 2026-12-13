@@ -1,5 +1,7 @@
 import { AxisRule } from "@/components/axis-rule";
 import { EnergyGate } from "@/components/energy-gate";
+import { LatestPublications } from "@/components/latest-publications";
+import { SectionStamps } from "@/components/section-stamps";
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/paper";
 
 export function Manifesto() {
@@ -25,6 +27,8 @@ export function Manifesto() {
       </header>
 
       <AxisRule />
+      <SectionStamps />
+      <LatestPublications />
 
       <article className="manifesto" id="manifiesto">
         <div className="manifesto-head">

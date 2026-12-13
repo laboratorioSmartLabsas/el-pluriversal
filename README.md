@@ -4,7 +4,7 @@ Periódico digital irreverente. Esta edición abre con la página de aterrizaje:
 
 La línea gráfica usa solo letras, líneas, puntos y figuras en rojo y negro sobre papel. No hay ilustraciones.
 
-El Pluriversal abre con cuatro notas adhesivas: Diario, Documentos desclasificados, El evangelio según yo e Informes desde el frente. Biblioteca abre con dos: Biblioteca de autores y Biblioteca general. Cada nota dice «ver más» y lleva a sus publicaciones. Las secciones El Pluriversal, Biblioteca, Wunderkammer y Agenda cultural muestran las publicaciones. El maestro las crea desde cada sección después de entrar en `/maestro`. Cada publicación nueva avisa a quienes ya tienen usuario. Debajo va el debate, con comentarios, respuestas, votos y mensajes.
+El Pluriversal abre con cuatro notas adhesivas: Diario, Documentos desclasificados, El evangelio según yo e Informes desde el frente. Biblioteca abre con dos: Biblioteca de autores y Biblioteca general. Cada autor tiene perfil, foto y sus textos, del más reciente al más antiguo. Cada nota dice «ver más» y lleva a sus publicaciones. Las secciones El Pluriversal, Biblioteca, Wunderkammer y Agenda cultural muestran las publicaciones. El maestro las crea desde cada sección después de entrar en `/maestro`. Cada publicación nueva avisa a quienes ya tienen usuario. Debajo va el debate, con comentarios, respuestas, votos y mensajes.
 
 Desde el icono de perfil se crea un usuario con nombre y contraseña. Eso activa las notificaciones. El aviso se queda hasta que la persona abre esa publicación. En el perfil se llenan el nombre, la foto, la descripción y la contraseña, y hay un cuadro aparte para lo que no va en el perfil público.
 

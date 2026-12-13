@@ -2,7 +2,9 @@ import { randomBytes, randomUUID, scryptSync, timingSafeEqual } from "node:crypt
 import { io } from "next/cache";
 import { readToken, signToken } from "@/lib/maestro";
 import { createArchivo } from "@/lib/archivo";
+import { authorByName, authorBySlug } from "@/lib/autores";
 import { SECTIONS, libraryBySlug, subsectionBySlug, type SectionKey } from "@/lib/paper";
+import { SEED_PIECES } from "@/lib/semilla";
 
 const WEEK = 60 * 60 * 24 * 14;
 
@@ -25,6 +27,7 @@ export type Publication = {
   title: string;
   body: string;
   authorName: string;
+  authorSlug?: string;
   when: string;
   place: string;
   subsection: string;
@@ -275,11 +278,24 @@ function sectionKey(value: string): SectionKey | null {
   return SECTIONS.find((section) => section.key === value)?.key ?? null;
 }
 
+function seedPieces(): Publication[] {
+  return SEED_PIECES.map((piece) => ({ ...piece }));
+}
+
+export function withSeeds(pieces: Publication[]) {
+  const byId = new Map(pieces.map((piece) => [piece.id, piece]));
+  for (const piece of seedPieces()) {
+    if (!byId.has(piece.id)) byId.set(piece.id, piece);
+  }
+  return [...byId.values()];
+}
+
 export function publishPiece(input: {
   section: string;
   title: string;
   body: string;
   authorName: string;
+  authorSlug: string;
   when: string;
   place: string;
   subsection: string;
@@ -294,9 +310,11 @@ export function publishPiece(input: {
         ? (libraryBySlug(input.subsection)?.slug ?? "")
         : "";
   if (!section || !title || !body) return Promise.reject(new Error("pieza"));
+  const author = authorBySlug(input.authorSlug) ?? authorByName(input.authorName);
   if ((section === "el-pluriversal" || section === "biblioteca") && !subsection) {
     return Promise.reject(new Error("pieza"));
   }
+  if (!author) return Promise.reject(new Error("autor"));
   return withLock(async () => {
     const doc = await archivo.load();
     const now = Date.now();
@@ -305,7 +323,8 @@ export function publishPiece(input: {
       section,
       title,
       body,
-      authorName: cleanText(input.authorName, 80) || "El Pluriversal",
+      authorName: author.name,
+      authorSlug: author.slug,
       when: section === "agenda" ? cleanText(input.when, 80) : "",
       place: section === "agenda" ? cleanText(input.place, 120) : "",
       subsection,
@@ -329,10 +348,24 @@ export function publishPiece(input: {
   });
 }
 
-export async function piecesIn(section: SectionKey, subsection?: string) {
+export async function everyPiece() {
   const doc = await archivo.load();
-  return doc.publications
+  return withSeeds(doc.publications);
+}
+
+export async function piecesIn(section: SectionKey, subsection?: string) {
+  const pieces = await everyPiece();
+  return pieces
     .filter((piece) => piece.section === section && (!subsection || piece.subsection === subsection))
+    .sort((a, b) => b.createdAt - a.createdAt);
+}
+
+export async function piecesByAuthor(slug: string) {
+  const author = authorBySlug(slug);
+  if (!author) return [];
+  const pieces = await everyPiece();
+  return pieces
+    .filter((piece) => piece.authorSlug === slug || (!piece.authorSlug && piece.authorName === author.name))
     .sort((a, b) => b.createdAt - a.createdAt);
 }
 
@@ -344,8 +377,8 @@ export async function loosePieces(section: SectionKey = "el-pluriversal") {
 }
 
 export async function pieceById(id: string) {
-  const doc = await archivo.load();
-  return doc.publications.find((piece) => piece.id === id) ?? null;
+  const pieces = await everyPiece();
+  return pieces.find((piece) => piece.id === id) ?? null;
 }
 
 export function addComment(userId: string, publicationId: string, parentId: string, body: string) {
@@ -466,8 +499,24 @@ export async function debateOf(publicationId: string, userId: string | null) {
 
 export async function noticesFor(userId: string) {
   const doc = await archivo.load();
-  return doc.notices
-    .filter((notice) => notice.userId === userId && !notice.seenAt)
+  const user = doc.users.find((item) => item.id === userId);
+  const stored = doc.notices.filter((notice) => notice.userId === userId);
+  const known = new Set(stored.map((notice) => notice.publicationId));
+  const pending = user
+    ? seedPieces()
+        .filter((piece) => user.createdAt <= piece.createdAt && !known.has(piece.id))
+        .map((piece) => ({
+          id: `${user.id}:${piece.id}`,
+          userId: user.id,
+          publicationId: piece.id,
+          title: piece.title,
+          createdAt: piece.createdAt,
+          seenAt: 0,
+          updatedAt: piece.createdAt,
+        }))
+    : [];
+  return [...stored, ...pending]
+    .filter((notice) => !notice.seenAt)
     .sort((a, b) => b.createdAt - a.createdAt);
 }
 
@@ -476,12 +525,29 @@ export function seeNotice(userId: string, publicationId: string) {
     const doc = await archivo.load();
     const now = Date.now();
     let changed = false;
+    let found = false;
     for (const notice of doc.notices) {
-      if (notice.userId === userId && notice.publicationId === publicationId && !notice.seenAt) {
-        notice.seenAt = now;
-        notice.updatedAt = now;
-        changed = true;
+      if (notice.userId === userId && notice.publicationId === publicationId) {
+        found = true;
+        if (!notice.seenAt) {
+          notice.seenAt = now;
+          notice.updatedAt = now;
+          changed = true;
+        }
       }
+    }
+    const seed = seedPieces().find((piece) => piece.id === publicationId);
+    if (seed && !found) {
+      doc.notices.push({
+        id: `${userId}:${publicationId}`,
+        userId,
+        publicationId,
+        title: seed.title,
+        createdAt: seed.createdAt,
+        seenAt: now,
+        updatedAt: now,
+      });
+      changed = true;
     }
     if (changed) await archivo.save(doc);
   });
@@ -539,7 +605,7 @@ export async function favoritesOf(userId: string) {
   const ids = new Set(
     doc.favorites.filter((item) => item.userId === userId && item.active).map((item) => item.publicationId),
   );
-  return doc.publications.filter((piece) => ids.has(piece.id));
+  return withSeeds(doc.publications).filter((piece) => ids.has(piece.id));
 }
 
 export async function privateNotes() {

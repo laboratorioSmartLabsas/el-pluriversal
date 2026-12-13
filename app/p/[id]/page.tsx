@@ -3,9 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cookies } from "next/headers";
 import { Suspense } from "react";
+import { AuthorLink } from "@/components/author-link";
 import { Debate } from "@/components/debate";
+import { Geometry } from "@/components/geometry";
 import { PieceTools } from "@/components/piece-tools";
 import { SeePiece } from "@/components/see-piece";
+import { authorByName, authorBySlug } from "@/lib/autores";
 import { debateOf, favored, openReader, pieceById, readerCookie } from "@/lib/comunidad";
 import { SECTIONS, shelfOf } from "@/lib/paper";
 
@@ -44,15 +47,18 @@ async function Piece({ params }: { params: Promise<{ id: string }> }) {
   const note = piece.subsection ? shelfOf(piece.subsection) : null;
   const backHref = note ? `${note.parent}/${note.slug}` : (section?.href ?? "/");
   const backLabel = note?.title ?? section?.label ?? "la sección";
+  const author = (piece.authorSlug && authorBySlug(piece.authorSlug)) || authorByName(piece.authorName);
 
   return (
     <article className="piece">
       <SeePiece publicationId={piece.id} />
       <p className="eyebrow">{note ? `${section?.label ?? "El Pluriversal"} · ${note.title}` : (section?.label ?? "Publicación")}</p>
+      <Geometry seed={piece.id} />
       <PieceTools publicationId={piece.id} title={piece.title} favored={saved} loggedIn={Boolean(userId)} />
       <h1>{piece.title}</h1>
       <p className="piece-meta">
-        {piece.authorName}
+        {author ? <img src={author.photo} alt="" /> : null}
+        <AuthorLink name={piece.authorName} slug={piece.authorSlug} />
         {piece.when ? ` · ${piece.when}` : ""}
         {piece.place ? ` · ${piece.place}` : ""}
         {" · "}

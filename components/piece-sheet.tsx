@@ -1,0 +1,44 @@
+import Link from "next/link";
+import { AuthorLink } from "@/components/author-link";
+import { Geometry } from "@/components/geometry";
+import { authorByName, authorBySlug } from "@/lib/autores";
+import type { Publication } from "@/lib/comunidad";
+import { firstWords } from "@/lib/semilla";
+
+export function PieceStack({ pieces }: { pieces: Publication[] }) {
+  if (pieces.length === 0) return null;
+  return (
+    <ul className="folio-stack">
+      {pieces.map((piece) => (
+        <li key={piece.id}>
+          <PieceSheet piece={piece} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function PieceSheet({ piece }: { piece: Publication }) {
+  const author = (piece.authorSlug && authorBySlug(piece.authorSlug)) || authorByName(piece.authorName);
+  const preview = firstWords(piece.body);
+  return (
+    <article className="folio-sheet">
+      <Geometry seed={piece.id} />
+      <h2>
+        <Link href={`/p/${piece.id}`}>{piece.title}</Link>
+      </h2>
+      <p className="folio-by">
+        {author ? <img src={author.photo} alt="" /> : null}
+        <AuthorLink name={piece.authorName} slug={piece.authorSlug} />
+        {piece.when ? <span>{piece.when}</span> : null}
+        {piece.place ? <span>{piece.place}</span> : null}
+      </p>
+      <p className="folio-lead">
+        {preview}{" "}
+        <Link href={`/p/${piece.id}`} className="folio-more">
+          ver más
+        </Link>
+      </p>
+    </article>
+  );
+}

@@ -2,14 +2,10 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 import { Composer } from "@/components/composer";
 import { EnergyGate } from "@/components/energy-gate";
+import { PieceStack } from "@/components/piece-sheet";
 import { piecesIn } from "@/lib/comunidad";
 import { openSession, sessionCookie } from "@/lib/maestro";
 import { shelfOf, type SectionKey } from "@/lib/paper";
-
-const clock = new Intl.DateTimeFormat("es-CO", {
-  timeZone: "America/Bogota",
-  dateStyle: "medium",
-});
 
 export async function SectionFeed({
   section,
@@ -38,22 +34,7 @@ export async function SectionFeed({
               : "Esta sección todavía no circula. Por ahora el periódico abre en el manifiesto. Estamos juntando la energía."}
         </p>
       ) : (
-        <ul className="piece-list">
-          {pieces.map((piece) => (
-            <li key={piece.id}>
-              <Link href={`/p/${piece.id}`}>
-                <strong>{piece.title}</strong>
-                <span>
-                  {piece.authorName}
-                  {piece.when ? ` · ${piece.when}` : ""}
-                  {piece.place ? ` · ${piece.place}` : ""}
-                  {" · "}
-                  {clock.format(piece.createdAt)}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <PieceStack pieces={pieces} />
       )}
       {maestro ? <Composer section={section} agenda={agenda} subsection={subsection} /> : null}
       <EnergyGate />
