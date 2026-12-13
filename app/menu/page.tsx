@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { HeldSection } from "@/components/held-section";
+import { Suspense } from "react";
+import { SectionFeed } from "@/components/section-feed";
 
 export const metadata: Metadata = {
   title: "Biblioteca",
@@ -7,6 +8,8 @@ export const metadata: Metadata = {
 
 export default function MenuPage() {
   return (
-    <HeldSection title="Biblioteca" />
+    <Suspense fallback={<p className="maestro-empty">Abriendo la sección…</p>}>
+      <SectionFeed section="biblioteca" title="Biblioteca" />
+    </Suspense>
   );
 }

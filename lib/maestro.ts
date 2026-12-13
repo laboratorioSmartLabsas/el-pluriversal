@@ -53,32 +53,34 @@ async function secret() {
   return created;
 }
 
-export async function sealSession() {
-  const body = Buffer.from(
-    JSON.stringify({ u: "maestro", exp: Date.now() + WEEK * 1000 }),
-  ).toString("base64url");
+export async function signToken(payload: object) {
+  const body = Buffer.from(JSON.stringify(payload)).toString("base64url");
   const sig = createHmac("sha256", await secret()).update(body).digest("base64url");
   return `${body}.${sig}`;
 }
 
-export async function openSession(token: string | undefined) {
-  if (!token) return false;
+export async function readToken<T>(token: string | undefined) {
+  if (!token) return null;
   const dot = token.indexOf(".");
-  if (dot <= 0) return false;
+  if (dot <= 0) return null;
   const body = token.slice(0, dot);
   const sig = token.slice(dot + 1);
-  const expected = createHmac("sha256", await secret())
-    .update(body)
-    .digest("base64url");
-  if (!sameLengthEqual(sig, expected)) return false;
+  const expected = createHmac("sha256", await secret()).update(body).digest("base64url");
+  if (!sameLengthEqual(sig, expected)) return null;
   try {
-    const payload = JSON.parse(
-      Buffer.from(body, "base64url").toString("utf8"),
-    ) as { u?: string; exp?: number };
-    return payload.u === "maestro" && typeof payload.exp === "number" && payload.exp > Date.now();
+    return JSON.parse(Buffer.from(body, "base64url").toString("utf8")) as T;
   } catch {
-    return false;
+    return null;
   }
+}
+
+export async function sealSession() {
+  return signToken({ u: "maestro", exp: Date.now() + WEEK * 1000 });
+}
+
+export async function openSession(token: string | undefined) {
+  const payload = await readToken<{ u?: string; exp?: number }>(token);
+  return Boolean(payload && payload.u === "maestro" && typeof payload.exp === "number" && payload.exp > Date.now());
 }
 
 export const sessionCookie = {

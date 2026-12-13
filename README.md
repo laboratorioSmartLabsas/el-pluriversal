@@ -4,6 +4,10 @@ Periódico digital irreverente. Esta edición abre con la página de aterrizaje:
 
 La línea gráfica usa solo letras, líneas, puntos y figuras en rojo y negro sobre papel. No hay ilustraciones.
 
+El Pluriversal abre con cuatro notas adhesivas: Diario, Documentos desclasificados, El evangelio según yo e Informes desde el frente. Cada nota dice «ver más» y lleva a sus publicaciones. Las secciones El Pluriversal, Biblioteca, Wunderkammer y Agenda cultural muestran las publicaciones. El maestro las crea desde cada sección después de entrar en `/maestro`. Cada publicación nueva avisa a quienes ya tienen usuario. Debajo va el debate, con comentarios, respuestas, votos y mensajes.
+
+Desde el icono de perfil se crea un usuario con nombre y contraseña. Eso activa las notificaciones. El aviso se queda hasta que la persona abre esa publicación. En el perfil se llenan el nombre, la foto, la descripción y la contraseña, y hay un cuadro aparte para lo que no va en el perfil público.
+
 ## Correrlo en local
 
 ```bash
@@ -35,7 +39,7 @@ El despliegue automático queda así: cada cambio que se sube a `main` en GitHub
 
 Debajo del pie de página hay un enlace `maestro`. El acceso directo es `/maestro`: ahí se escribe el usuario y la contraseña, y desde las estadísticas se abren el inicio y las tres secciones como las ve un visitante. Esa revisión no se anota en el conteo. La contraseña no está en el repositorio.
 
-El historial de visitas es uno solo para todo el sistema. Railway lo lee y lo escribe en la rama `datos` del repositorio, archivo `visitas.json`. Esa rama no publica el periódico: solo guarda el historial. El celular manda la medición y no se queda con la lista.
+El historial de visitas es uno solo para todo el sistema. Railway lo lee y lo escribe en la rama `datos` del repositorio, archivo `visitas.json`. Las cuentas, publicaciones, comentarios, votos, favoritos, mensajes y avisos quedan en esa misma rama, archivo `comunidad.json`. Esa rama no publica el periódico: solo guarda esos datos. El celular manda la acción y no se queda con la lista.
 
 Para que Railway pueda escribir ahí, en las variables del servicio crea `VISITAS_GITHUB_TOKEN` con un token clásico de GitHub que tenga permiso de repositorio. Railway debe seguir publicando únicamente la rama `main`.
 

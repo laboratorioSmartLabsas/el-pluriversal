@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { MaestroActions, MaestroLogin } from "@/components/maestro-login";
+import { paperInbox, privateNotes } from "@/lib/comunidad";
 import { openSession, sessionCookie } from "@/lib/maestro";
 import { readStats, type Visit } from "@/lib/visitas";
 
@@ -22,8 +23,11 @@ function formatDuration(ms: number) {
 function pageName(path: string) {
   if (path === "/") return "Inicio";
   if (path === "/el-pluriversal") return "El Pluriversal";
+  if (path.startsWith("/el-pluriversal/")) return "El Pluriversal";
   if (path === "/menu") return "Biblioteca";
   if (path === "/wunderkammer") return "Wunderkammer";
+  if (path === "/agenda") return "Agenda cultural";
+  if (path.startsWith("/p/")) return "Publicación";
   return path;
 }
 
@@ -33,6 +37,8 @@ export async function MaestroDesk() {
   if (!open) return <MaestroLogin />;
 
   const stats = await readStats();
+  const notes = await privateNotes();
+  const letters = await paperInbox();
 
   return (
     <section className="maestro-desk">
@@ -93,6 +99,34 @@ export async function MaestroDesk() {
             </tbody>
           </table>
         </div>
+      )}
+      <h2>Mensajes al periódico</h2>
+      {letters.length === 0 ? (
+        <p className="maestro-empty">Nadie ha escrito todavía.</p>
+      ) : (
+        <ul className="mail-list">
+          {letters.map((letter) => (
+            <li key={letter.id}>
+              <strong>
+                {letter.fromName} → {letter.to === "autor" ? "el autor" : "el periódico"}
+              </strong>
+              <p>{letter.body}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+      <h2>Notas privadas</h2>
+      {notes.length === 0 ? (
+        <p className="maestro-empty">Nadie ha dejado una nota fuera del perfil público.</p>
+      ) : (
+        <ul className="mail-list">
+          {notes.map((note) => (
+            <li key={note.username}>
+              <strong>{note.name}</strong>
+              <p>{note.privateNote}</p>
+            </li>
+          ))}
+        </ul>
       )}
     </section>
   );

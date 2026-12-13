@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AccountBar } from "@/components/account-bar";
 import { Mark } from "@/components/mark";
 import { SECTIONS } from "@/lib/paper";
 
@@ -17,21 +18,24 @@ export function SiteHeader() {
           El Pluriversal
         </span>
       </Link>
-      <nav className="site-nav" aria-label="Secciones">
-        {SECTIONS.map((section) => {
-          const active = pathname === section.href;
-          return (
-            <Link
-              key={section.href}
-              href={section.href}
-              aria-current={active ? "page" : undefined}
-              className={active ? "nav-link is-active" : "nav-link"}
-            >
-              {section.label}
-            </Link>
-          );
-        })}
-      </nav>
+      <div className="header-side">
+        <AccountBar />
+        <nav className="site-nav" aria-label="Secciones">
+          {SECTIONS.map((section) => {
+            const active = pathname === section.href || pathname.startsWith(`${section.href}/`);
+            return (
+              <Link
+                key={section.href}
+                href={section.href}
+                aria-current={active ? "page" : undefined}
+                className={active ? "nav-link is-active" : "nav-link"}
+              >
+                {section.label}
+              </Link>
+            );
+          })}
+        </nav>
+      </div>
     </header>
   );
 }
@@ -46,13 +50,15 @@ export function SiteHeaderFallback() {
           El Pluriversal
         </span>
       </Link>
-      <nav className="site-nav" aria-label="Secciones">
-        {SECTIONS.map((section) => (
-          <Link key={section.href} href={section.href} className="nav-link">
-            {section.label}
-          </Link>
-        ))}
-      </nav>
+      <div className="header-side">
+        <nav className="site-nav" aria-label="Secciones">
+          {SECTIONS.map((section) => (
+            <Link key={section.href} href={section.href} className="nav-link">
+              {section.label}
+            </Link>
+          ))}
+        </nav>
+      </div>
     </header>
   );
 }

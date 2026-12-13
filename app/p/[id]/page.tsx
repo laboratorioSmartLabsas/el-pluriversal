@@ -1,0 +1,69 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { cookies } from "next/headers";
+import { Suspense } from "react";
+import { Debate } from "@/components/debate";
+import { PieceTools } from "@/components/piece-tools";
+import { SeePiece } from "@/components/see-piece";
+import { debateOf, favored, openReader, pieceById, readerCookie } from "@/lib/comunidad";
+import { SECTIONS, subsectionBySlug } from "@/lib/paper";
+
+const clock = new Intl.DateTimeFormat("es-CO", {
+  timeZone: "America/Bogota",
+  dateStyle: "medium",
+  timeStyle: "short",
+});
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const piece = await pieceById(id);
+  return { title: piece?.title ?? "Publicación" };
+}
+
+export default function PiecePage({ params }: { params: Promise<{ id: string }> }) {
+  return (
+    <Suspense fallback={<p className="maestro-empty">Abriendo la publicación…</p>}>
+      <Piece params={params} />
+    </Suspense>
+  );
+}
+
+async function Piece({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const piece = await pieceById(id);
+  if (!piece) notFound();
+  const userId = await openReader((await cookies()).get(readerCookie.name)?.value);
+  const comments = await debateOf(piece.id, userId);
+  const saved = userId ? await favored(userId, piece.id) : false;
+  const section = SECTIONS.find((item) => item.key === piece.section);
+  const note = piece.subsection ? subsectionBySlug(piece.subsection) : null;
+  const backHref = note ? `/el-pluriversal/${note.slug}` : (section?.href ?? "/");
+  const backLabel = note?.title ?? section?.label ?? "la sección";
+
+  return (
+    <article className="piece">
+      <SeePiece publicationId={piece.id} />
+      <p className="eyebrow">{note ? `${section?.label ?? "El Pluriversal"} · ${note.title}` : (section?.label ?? "Publicación")}</p>
+      <PieceTools publicationId={piece.id} title={piece.title} favored={saved} loggedIn={Boolean(userId)} />
+      <h1>{piece.title}</h1>
+      <p className="piece-meta">
+        {piece.authorName}
+        {piece.when ? ` · ${piece.when}` : ""}
+        {piece.place ? ` · ${piece.place}` : ""}
+        {" · "}
+        {clock.format(piece.createdAt)}
+      </p>
+      <div className="piece-body">{piece.body}</div>
+      <PieceTools publicationId={piece.id} title={piece.title} favored={saved} loggedIn={Boolean(userId)} />
+      <Debate publicationId={piece.id} comments={comments} loggedIn={Boolean(userId)} />
+      <Link href={backHref} className="hold-back">
+        Volver a {backLabel}
+      </Link>
+    </article>
+  );
+}
