@@ -15,7 +15,10 @@ export function PitchFloat() {
   return (
     <>
       <button type="button" className="pitch-float" onClick={() => setOpen(true)}>
-        ¿Te gustaría publicar tus textos en el Pluriversal? Postúlalos haciendo clic en este botón.
+        <span>¿Te gustaría publicar tus</span>
+        <span>textos en el Pluriversal?</span>
+        <span>Postúlalos haciendo</span>
+        <span>clic en este botón.</span>
       </button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="pitch-dialog" showCloseButton={false}>
@@ -25,9 +28,14 @@ export function PitchFloat() {
             Envía tu texto a nuestro correo electrónico.
           </DialogDescription>
           <p className="pitch-mail">{SUBMISSION_EMAIL}</p>
-          <a className="pitch-accept" href={SUBMISSION_MAILTO} onClick={() => setOpen(false)}>
-            Aceptar
-          </a>
+          <div className="pitch-actions">
+            <a className="pitch-accept" href={SUBMISSION_MAILTO} onClick={() => setOpen(false)}>
+              Aceptar
+            </a>
+            <button type="button" className="pitch-later" onClick={() => setOpen(false)}>
+              Más tarde
+            </button>
+          </div>
         </DialogContent>
       </Dialog>
     </>
