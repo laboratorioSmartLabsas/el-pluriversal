@@ -19,11 +19,45 @@ export const SUBSECTIONS = [
   { slug: "informes-desde-el-frente", title: "Informes desde el frente" },
 ] as const;
 
+export const LIBRARY = [
+  { slug: "biblioteca-de-autores", title: "Biblioteca de autores" },
+  { slug: "biblioteca-general", title: "Biblioteca general" },
+] as const;
+
 export type SubsectionSlug = (typeof SUBSECTIONS)[number]["slug"];
 
 export function subsectionBySlug(slug: string) {
   return SUBSECTIONS.find((item) => item.slug === slug) ?? null;
 }
+
+export function libraryBySlug(slug: string) {
+  return LIBRARY.find((item) => item.slug === slug) ?? null;
+}
+
+export function shelfOf(slug: string) {
+  const note = subsectionBySlug(slug);
+  if (note) {
+    return {
+      ...note,
+      parent: "/el-pluriversal",
+      parentLabel: "El Pluriversal",
+      empty: "Todavía no hay publicaciones en esta nota.",
+    };
+  }
+  const shelf = libraryBySlug(slug);
+  if (shelf) {
+    return {
+      ...shelf,
+      parent: "/menu",
+      parentLabel: "Biblioteca",
+      empty: "Todavía no hay publicaciones en esta biblioteca.",
+    };
+  }
+  return null;
+}
+
+export const ENERGY_INVITE =
+  "Si considera pertinente y oportuno sumarse al Pluriversal para poner bonito el universo sume algo de su energía.";
 
 export type SectionKey = (typeof SECTIONS)[number]["key"];
 

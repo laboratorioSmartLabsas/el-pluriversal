@@ -128,10 +128,7 @@ export function Manifesto() {
         <h2 id="llamado" className="sr-only">
           Llamado
         </h2>
-        <p>
-          Todo aquí es gratis, pero, si considera pertinente y oportuno poner
-          bonito el universo sume algo de su energía.
-        </p>
+        <p>Todo aquí es gratis.</p>
         <EnergyGate />
       </section>
 

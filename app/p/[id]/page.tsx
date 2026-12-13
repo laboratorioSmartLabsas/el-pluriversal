@@ -7,7 +7,7 @@ import { Debate } from "@/components/debate";
 import { PieceTools } from "@/components/piece-tools";
 import { SeePiece } from "@/components/see-piece";
 import { debateOf, favored, openReader, pieceById, readerCookie } from "@/lib/comunidad";
-import { SECTIONS, subsectionBySlug } from "@/lib/paper";
+import { SECTIONS, shelfOf } from "@/lib/paper";
 
 const clock = new Intl.DateTimeFormat("es-CO", {
   timeZone: "America/Bogota",
@@ -41,8 +41,8 @@ async function Piece({ params }: { params: Promise<{ id: string }> }) {
   const comments = await debateOf(piece.id, userId);
   const saved = userId ? await favored(userId, piece.id) : false;
   const section = SECTIONS.find((item) => item.key === piece.section);
-  const note = piece.subsection ? subsectionBySlug(piece.subsection) : null;
-  const backHref = note ? `/el-pluriversal/${note.slug}` : (section?.href ?? "/");
+  const note = piece.subsection ? shelfOf(piece.subsection) : null;
+  const backHref = note ? `${note.parent}/${note.slug}` : (section?.href ?? "/");
   const backLabel = note?.title ?? section?.label ?? "la sección";
 
   return (

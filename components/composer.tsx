@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { talk } from "@/components/talk";
-import { SUBSECTIONS } from "@/lib/paper";
+import { LIBRARY, SUBSECTIONS } from "@/lib/paper";
 
 export function Composer({
   section,
@@ -45,11 +45,15 @@ export function Composer({
   return (
     <form className="composer" onSubmit={(event) => void submit(event)}>
       <p>{agenda ? "Nuevo evento" : "Nueva publicación"}</p>
-      {section === "el-pluriversal" ? (
+      {section === "el-pluriversal" || section === "biblioteca" ? (
         <label>
-          Nota
-          <select name="subsection" defaultValue={subsection || SUBSECTIONS[0].slug} required>
-            {SUBSECTIONS.map((item) => (
+          {section === "biblioteca" ? "Biblioteca" : "Nota"}
+          <select
+            name="subsection"
+            defaultValue={subsection || (section === "biblioteca" ? LIBRARY[0].slug : SUBSECTIONS[0].slug)}
+            required
+          >
+            {(section === "biblioteca" ? LIBRARY : SUBSECTIONS).map((item) => (
               <option key={item.slug} value={item.slug}>
                 {item.title}
               </option>

@@ -648,6 +648,7 @@
 }
 
 button.energy-button {
+  display: inline-block !important;
   height: auto;
   min-height: 4.2rem;
   padding: 0.85rem 1.3rem;
@@ -666,9 +667,16 @@ button.energy-button {
   transform: rotate(-1.2deg);
 }
 
-button.energy-button br {
-  display: none;
+.energy-invite {
+  max-width: 34rem;
+  margin: 0;
+  font-family: var(--font-bodoni), serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.15rem, 2.6vw, 1.55rem);
+  line-height: 1.25;
 }
+
 
 button.energy-button:hover {
   background: var(--ink);
@@ -1491,8 +1499,9 @@ button.energy-button:hover {
 }
 
 @media (max-width: 720px) {
-  button.energy-button br {
-    display: initial;
+  button.energy-button .energy-lead,
+  button.energy-button .energy-rest {
+    display: block;
   }
 
   .sticky-board {

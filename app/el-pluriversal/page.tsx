@@ -6,6 +6,7 @@ import { Composer } from "@/components/composer";
 import { EnergyGate } from "@/components/energy-gate";
 import { StickyNotes } from "@/components/sticky-notes";
 import { loosePieces } from "@/lib/comunidad";
+import { SUBSECTIONS } from "@/lib/paper";
 import { openSession, sessionCookie } from "@/lib/maestro";
 
 export const metadata: Metadata = {
@@ -33,7 +34,7 @@ async function ElPluriversal() {
     <article className="hold">
       <p className="eyebrow">Sección</p>
       <h1>El Pluriversal</h1>
-      <StickyNotes />
+      <StickyNotes notes={SUBSECTIONS} base="/el-pluriversal" />
       {earlier.length > 0 ? (
         <>
           <h2>Notas anteriores</h2>

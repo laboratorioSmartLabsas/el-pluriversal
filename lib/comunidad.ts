@@ -2,7 +2,7 @@ import { randomBytes, randomUUID, scryptSync, timingSafeEqual } from "node:crypt
 import { io } from "next/cache";
 import { readToken, signToken } from "@/lib/maestro";
 import { createArchivo } from "@/lib/archivo";
-import { SECTIONS, subsectionBySlug, type SectionKey } from "@/lib/paper";
+import { SECTIONS, libraryBySlug, subsectionBySlug, type SectionKey } from "@/lib/paper";
 
 const WEEK = 60 * 60 * 24 * 14;
 
@@ -287,9 +287,16 @@ export function publishPiece(input: {
   const section = sectionKey(input.section);
   const title = cleanText(input.title, 140);
   const body = cleanText(input.body, 8000);
-  const subsection = section === "el-pluriversal" ? subsectionBySlug(input.subsection)?.slug ?? "" : "";
+  const subsection =
+    section === "el-pluriversal"
+      ? (subsectionBySlug(input.subsection)?.slug ?? "")
+      : section === "biblioteca"
+        ? (libraryBySlug(input.subsection)?.slug ?? "")
+        : "";
   if (!section || !title || !body) return Promise.reject(new Error("pieza"));
-  if (section === "el-pluriversal" && !subsection) return Promise.reject(new Error("pieza"));
+  if ((section === "el-pluriversal" || section === "biblioteca") && !subsection) {
+    return Promise.reject(new Error("pieza"));
+  }
   return withLock(async () => {
     const doc = await archivo.load();
     const now = Date.now();
@@ -329,10 +336,10 @@ export async function piecesIn(section: SectionKey, subsection?: string) {
     .sort((a, b) => b.createdAt - a.createdAt);
 }
 
-export async function loosePieces() {
+export async function loosePieces(section: SectionKey = "el-pluriversal") {
   const doc = await archivo.load();
   return doc.publications
-    .filter((piece) => piece.section === "el-pluriversal" && !piece.subsection)
+    .filter((piece) => piece.section === section && !piece.subsection)
     .sort((a, b) => b.createdAt - a.createdAt);
 }
 

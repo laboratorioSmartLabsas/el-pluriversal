@@ -8,7 +8,7 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { CHOICE_COPY, LATER_COPY, PAYMENT_URL } from "@/lib/paper";
+import { CHOICE_COPY, ENERGY_INVITE, LATER_COPY, PAYMENT_URL } from "@/lib/paper";
 
 type Step = "choice" | "later";
 
@@ -45,10 +45,10 @@ export function EnergyGate() {
         <polygon points="8,72 40,72 24,104" fill="currentColor" />
       </svg>
 
+      <p className="energy-invite">{ENERGY_INVITE}</p>
       <Button type="button" className="energy-button" onClick={openGate}>
-        Ponga su energía
-        <br />
-        haciendo clic aquí
+        <span className="energy-lead">Ponga su energía</span>{" "}
+        <span className="energy-rest">haciendo clic aquí</span>
       </Button>
 
       <Dialog

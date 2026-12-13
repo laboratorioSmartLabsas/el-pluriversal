@@ -4,7 +4,7 @@ import { Composer } from "@/components/composer";
 import { EnergyGate } from "@/components/energy-gate";
 import { piecesIn } from "@/lib/comunidad";
 import { openSession, sessionCookie } from "@/lib/maestro";
-import { subsectionBySlug, type SectionKey } from "@/lib/paper";
+import { shelfOf, type SectionKey } from "@/lib/paper";
 
 const clock = new Intl.DateTimeFormat("es-CO", {
   timeZone: "America/Bogota",
@@ -23,16 +23,16 @@ export async function SectionFeed({
   const maestro = await openSession((await cookies()).get(sessionCookie.name)?.value);
   const pieces = await piecesIn(section, subsection);
   const agenda = section === "agenda";
-  const note = subsection ? subsectionBySlug(subsection) : null;
+  const note = subsection ? shelfOf(subsection) : null;
 
   return (
     <article className="hold">
-      <p className="eyebrow">{note ? "El Pluriversal" : agenda ? "Agenda" : "Sección"}</p>
+      <p className="eyebrow">{note ? note.parentLabel : agenda ? "Agenda" : "Sección"}</p>
       <h1 className={title.includes(" ") ? undefined : "one-line"}>{title}</h1>
       {pieces.length === 0 ? (
         <p>
           {note
-            ? "Todavía no hay publicaciones en esta nota."
+            ? note.empty
             : agenda
               ? "Todavía no hay eventos. Cuando se cree uno, quienes tengan usuario reciben el aviso."
               : "Esta sección todavía no circula. Por ahora el periódico abre en el manifiesto. Estamos juntando la energía."}
@@ -57,8 +57,8 @@ export async function SectionFeed({
       )}
       {maestro ? <Composer section={section} agenda={agenda} subsection={subsection} /> : null}
       <EnergyGate />
-      <Link href={note ? "/el-pluriversal" : "/"} className="hold-back">
-        {note ? "Volver a El Pluriversal" : "Volver al inicio"}
+      <Link href={note ? note.parent : "/"} className="hold-back">
+        {note ? `Volver a ${note.parentLabel}` : "Volver al inicio"}
       </Link>
     </article>
   );
