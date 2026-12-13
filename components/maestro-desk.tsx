@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { MaestroActions, MaestroLogin } from "@/components/maestro-login";
 import { ResetQueue } from "@/components/reset-queue";
-import { paperInbox, passwordResets, privateNotes } from "@/lib/comunidad";
+import { enrolledReaders, paperInbox, passwordResets, privateNotes } from "@/lib/comunidad";
 import { openSession, sessionCookie } from "@/lib/maestro";
 import { readStats, type Visit } from "@/lib/visitas";
 
@@ -42,6 +42,7 @@ export async function MaestroDesk() {
   const notes = await privateNotes();
   const letters = await paperInbox();
   const resets = await passwordResets();
+  const readers = await enrolledReaders();
 
   return (
     <section className="maestro-desk">
@@ -116,6 +117,21 @@ export async function MaestroDesk() {
                 {letter.fromName} → {letter.to === "autor" ? "el autor" : "el periódico"}
               </strong>
               <p>{letter.body}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+      <h2>Usuarios inscritos</h2>
+      {readers.length === 0 ? (
+        <p className="maestro-empty">Todavía no hay usuarios inscritos.</p>
+      ) : (
+        <ul className="mail-list">
+          {readers.map((reader) => (
+            <li key={reader.username}>
+              <strong>{reader.username}</strong>
+              <span>Inscrito el {clock.format(reader.createdAt)}</span>
+              {reader.name ? <span>{reader.name}</span> : null}
+              {reader.bio ? <p>{reader.bio}</p> : null}
             </li>
           ))}
         </ul>

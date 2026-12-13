@@ -692,6 +692,18 @@ export async function favoritesOf(userId: string) {
   return withSeeds(doc.publications).filter((piece) => ids.has(piece.id));
 }
 
+export async function enrolledReaders() {
+  const doc = await archivo.load();
+  return [...doc.users]
+    .sort((a, b) => b.createdAt - a.createdAt)
+    .map((user) => ({
+      username: user.username,
+      name: user.name.trim(),
+      bio: user.bio.trim(),
+      createdAt: user.createdAt,
+    }));
+}
+
 export async function privateNotes() {
   const doc = await archivo.load();
   return doc.users

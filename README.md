@@ -37,7 +37,7 @@ El despliegue automático queda así: cada cambio que se sube a `main` en GitHub
 
 ## Maestro
 
-Debajo del pie de página hay un enlace `maestro`. El acceso directo es `/maestro`: ahí se escribe el usuario y la contraseña, y desde las estadísticas se abren el inicio y las tres secciones como las ve un visitante. Esa revisión no se anota en el conteo. La contraseña no está en el repositorio.
+Debajo del pie de página hay un enlace `maestro`. El acceso directo es `/maestro`: ahí se escribe el usuario y la contraseña, y desde las estadísticas se abren el inicio y las tres secciones como las ve un visitante. Esa revisión no se anota en el conteo. En el mismo cuarto se ven los usuarios inscritos, con su nombre y la fecha, y las solicitudes para crear una contraseña nueva. La contraseña no está en el repositorio.
 
 El historial de visitas es uno solo para todo el sistema. Railway lo lee y lo escribe en la rama `datos` del repositorio, archivo `visitas.json`. Las cuentas, publicaciones, comentarios, votos, favoritos, mensajes y avisos quedan en esa misma rama, archivo `comunidad.json`. Esa rama no publica el periódico: solo guarda esos datos. El celular manda la acción y no se queda con la lista.
 
