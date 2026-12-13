@@ -278,10 +278,10 @@ function MessageForm({
         <textarea name="text" required rows={3} />
       </label>
       {error ? <span>{error}</span> : null}
-      {sent ? <span>Mensaje enviado.</span> : null}
       <button type="submit" disabled={pending}>
         {pending ? "Enviando…" : "Enviar"}
       </button>
+      {sent ? <span>Mensaje enviado.</span> : null}
     </form>
   );
 }

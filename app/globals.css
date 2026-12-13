@@ -821,9 +821,19 @@ button.energy-button:hover {
   text-wrap: balance;
 }
 
+.hold,
+.piece {
+  width: 100%;
+  max-width: 40rem;
+  min-width: 0;
+}
+
 .hold {
   padding: 3.5rem 0 4rem;
-  max-width: 40rem;
+}
+
+.piece {
+  padding: 2.4rem 0 4rem;
 }
 
 .eyebrow {
@@ -835,11 +845,19 @@ button.energy-button:hover {
   color: var(--blood);
 }
 
+.hold h1,
+.piece h1,
+.debate h2,
+.hold h2 {
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
 .hold h1 {
   margin: 0 0 0.8rem;
   font-family: var(--font-bodoni), serif;
   font-weight: 900;
-  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-size: clamp(2.4rem, 8vw, 5.5rem);
   line-height: 0.85;
   letter-spacing: -0.04em;
 }
@@ -1523,6 +1541,12 @@ button.energy-button:hover {
   gap: 0.45rem;
 }
 
+.direct-write > .debate-form {
+  flex: 1 0 100%;
+  width: 100%;
+  margin-top: 0.35rem;
+}
+
 .piece-tools {
   margin: 0.8rem 0 1rem;
 }
@@ -1555,7 +1579,8 @@ button.energy-button:hover {
 .piece h1 {
   margin: 0.2rem 0 0.6rem;
   font-family: var(--font-bodoni), serif;
-  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  font-weight: 800;
+  font-size: clamp(2.1rem, 6vw, 4.4rem);
   line-height: 0.9;
 }
 
@@ -1575,6 +1600,7 @@ button.energy-button:hover {
 .hold h2 {
   margin: 1.2rem 0 0.6rem;
   font-family: var(--font-bodoni), serif;
+  font-weight: 800;
   font-size: clamp(1.8rem, 4vw, 2.6rem);
   line-height: 0.95;
 }
@@ -1634,6 +1660,35 @@ button.energy-button:hover {
   padding: 0.9rem;
   border: 1px solid var(--ink);
   background: rgba(255, 246, 232, 0.72);
+  display: grid;
+  gap: 1.4rem;
+}
+
+.profile-forms form + form {
+  padding-top: 1rem;
+  border-top: 1px solid var(--ink);
+}
+
+.form-note {
+  font-family: var(--font-plex), monospace;
+  font-size: 0.78rem;
+}
+
+.file-pick {
+  width: fit-content;
+  border: 1px solid var(--ink);
+  background: var(--cream);
+  box-shadow: 3px 3px 0 var(--blood);
+  padding: 0.45rem 0.6rem;
+  cursor: pointer;
+}
+
+.file-pick input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
 }
 
 .portrait {

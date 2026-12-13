@@ -15,7 +15,8 @@ export function ProfileForm({
   privateNote: string;
 }) {
   const [portrait, setPortrait] = useState(photo);
-  const [message, setMessage] = useState("");
+  const [profileNote, setProfileNote] = useState("");
+  const [passwordNote, setPasswordNote] = useState("");
   const [pending, setPending] = useState(false);
 
   function choosePhoto(event: ChangeEvent<HTMLInputElement>) {
@@ -51,7 +52,8 @@ export function ProfileForm({
       photo: portrait,
     });
     setPending(false);
-    setMessage(result.ok ? "Perfil guardado." : result.error);
+    setProfileNote(result.ok ? "Perfil guardado." : result.error);
+    setPasswordNote("");
   }
 
   async function changePassword(event: FormEvent<HTMLFormElement>) {
@@ -63,7 +65,8 @@ export function ProfileForm({
       next: String(data.get("next") ?? ""),
     });
     setPending(false);
-    setMessage(result.ok ? "Contraseña cambiada." : result.error);
+    setPasswordNote(result.ok ? "Contraseña cambiada." : result.error);
+    setProfileNote("");
     if (result.ok) event.currentTarget.reset();
   }
 
@@ -73,8 +76,8 @@ export function ProfileForm({
         <p>Datos públicos</p>
         <div className="portrait">
           {portrait ? <img src={portrait} alt="" /> : <span>Foto</span>}
-          <label>
-            Foto de perfil
+          <label className="file-pick">
+            {portrait ? "Cambiar foto" : "Elegir foto"}
             <input type="file" accept="image/*" onChange={choosePhoto} />
           </label>
         </div>
@@ -93,6 +96,7 @@ export function ProfileForm({
         <button type="submit" disabled={pending}>
           Guardar perfil
         </button>
+        {profileNote ? <span className="form-note">{profileNote}</span> : null}
       </form>
       <form onSubmit={(event) => void changePassword(event)}>
         <p>Cambiar contraseña</p>
@@ -107,8 +111,8 @@ export function ProfileForm({
         <button type="submit" disabled={pending}>
           Cambiar contraseña
         </button>
+        {passwordNote ? <span className="form-note">{passwordNote}</span> : null}
       </form>
-      {message ? <span>{message}</span> : null}
     </div>
   );
 }
