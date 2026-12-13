@@ -78,6 +78,14 @@ export type Favorite = {
   updatedAt: number;
 };
 
+export type PasswordReset = {
+  id: string;
+  username: string;
+  status: "espera" | "lista" | "hecha";
+  createdAt: number;
+  updatedAt: number;
+};
+
 type Doc = {
   users: Reader[];
   publications: Publication[];
@@ -85,6 +93,7 @@ type Doc = {
   messages: PaperMessage[];
   notices: Notice[];
   favorites: Favorite[];
+  resets?: PasswordReset[];
 };
 
 const empty = (): Doc => ({
@@ -94,6 +103,7 @@ const empty = (): Doc => ({
   messages: [],
   notices: [],
   favorites: [],
+  resets: [],
 });
 
 function isDoc(value: unknown): value is Doc {
@@ -131,6 +141,7 @@ const archivo = createArchivo<Doc>({
     messages: newer([...remote.messages, ...local.messages]),
     notices: newer([...remote.notices, ...local.notices]),
     favorites: newer([...remote.favorites, ...local.favorites]),
+    resets: newer([...(remote.resets ?? []), ...(local.resets ?? [])]),
   }),
 });
 
@@ -230,6 +241,77 @@ export function createAccount(username: string, password: string) {
     await archivo.save(doc);
     return user;
   });
+}
+
+function resetsOf(doc: Doc) {
+  if (!Array.isArray(doc.resets)) doc.resets = [];
+  return doc.resets;
+}
+
+export function askPasswordReset(username: string) {
+  const name = username.trim().toLowerCase();
+  if (!/^[a-z0-9_]{3,24}$/.test(name)) return Promise.reject(new Error("usuario"));
+  return withLock(async () => {
+    const doc = await archivo.load();
+    const resets = resetsOf(doc);
+    if (!doc.users.some((user) => user.username === name)) return "ausente" as const;
+    const open = resets.filter((item) => item.username === name && item.status !== "hecha");
+    if (open.some((item) => item.status === "lista")) return "lista";
+    if (open.some((item) => item.status === "espera")) return "espera";
+    const now = Date.now();
+    resets.push({
+      id: randomUUID(),
+      username: name,
+      status: "espera",
+      createdAt: now,
+      updatedAt: now,
+    });
+    await archivo.save(doc);
+    return "espera" as const;
+  });
+}
+
+export function allowPasswordReset(username: string) {
+  const name = username.trim().toLowerCase();
+  return withLock(async () => {
+    const doc = await archivo.load();
+    const pending = resetsOf(doc).filter((reset) => reset.username === name && reset.status === "espera");
+    if (pending.length === 0) return false;
+    const now = Date.now();
+    for (const item of pending) {
+      item.status = "lista";
+      item.updatedAt = now;
+    }
+    await archivo.save(doc);
+    return true;
+  });
+}
+
+export function replacePassword(username: string, password: string) {
+  const name = username.trim().toLowerCase();
+  if (password.length < 8 || password.length > 80) return Promise.reject(new Error("clave"));
+  return withLock(async () => {
+    const doc = await archivo.load();
+    const ready = resetsOf(doc).filter((reset) => reset.username === name && reset.status === "lista");
+    const user = doc.users.find((reader) => reader.username === name);
+    if (ready.length === 0 || !user) throw new Error("espera");
+    user.passwordSalt = randomBytes(16).toString("hex");
+    user.passwordHash = hashPassword(password, user.passwordSalt);
+    user.updatedAt = Date.now();
+    for (const item of ready) {
+      item.status = "hecha";
+      item.updatedAt = user.updatedAt;
+    }
+    await archivo.save(doc);
+    return user;
+  });
+}
+
+export async function passwordResets() {
+  const doc = await archivo.load();
+  return resetsOf(doc)
+    .filter((item) => item.status === "espera" || item.status === "lista")
+    .sort((a, b) => b.createdAt - a.createdAt);
 }
 
 export function enterAccount(username: string, password: string) {

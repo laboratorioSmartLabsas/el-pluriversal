@@ -706,6 +706,49 @@ button.energy-button:hover {
   color: var(--blood);
 }
 
+.wait-dialog {
+  width: min(28rem, calc(100% - 1.5rem));
+  max-width: none;
+  border-radius: 0;
+  background: var(--cream);
+  color: var(--ink);
+  padding: 1.35rem 1.2rem 1.25rem;
+  border: 2px solid var(--ink);
+  box-shadow: 10px 10px 0 var(--blood);
+}
+
+.wait-dialog [data-slot="dialog-title"] {
+  font-family: var(--font-bodoni), serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.wait-close {
+  justify-self: start;
+  margin-top: 0.4rem;
+  font-family: var(--font-plex), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cream);
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  padding: 0.45rem 0.7rem;
+}
+
+.mail-list button {
+  justify-self: start;
+  font-family: var(--font-plex), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  padding: 0.4rem 0.55rem;
+}
+
 .dialog-copy {
   margin: 0.7rem 0 0;
   color: var(--ink);

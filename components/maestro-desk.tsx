@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { MaestroActions, MaestroLogin } from "@/components/maestro-login";
-import { paperInbox, privateNotes } from "@/lib/comunidad";
+import { ResetQueue } from "@/components/reset-queue";
+import { paperInbox, passwordResets, privateNotes } from "@/lib/comunidad";
 import { openSession, sessionCookie } from "@/lib/maestro";
 import { readStats, type Visit } from "@/lib/visitas";
 
@@ -40,6 +41,7 @@ export async function MaestroDesk() {
   const stats = await readStats();
   const notes = await privateNotes();
   const letters = await paperInbox();
+  const resets = await passwordResets();
 
   return (
     <section className="maestro-desk">
@@ -118,6 +120,14 @@ export async function MaestroDesk() {
           ))}
         </ul>
       )}
+      <h2>Solicitudes de contraseña</h2>
+      <ResetQueue
+        items={resets.flatMap((item) =>
+          item.status === "espera" || item.status === "lista"
+            ? [{ username: item.username, when: clock.format(item.createdAt), status: item.status }]
+            : [],
+        )}
+      />
       <h2>Notas privadas</h2>
       {notes.length === 0 ? (
         <p className="maestro-empty">Nadie ha dejado una nota fuera del perfil público.</p>

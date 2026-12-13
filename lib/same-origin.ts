@@ -1,3 +1,9 @@
+export function sameSiteWrite(request: Request) {
+  const site = request.headers.get("sec-fetch-site");
+  if (site && site !== "same-origin" && site !== "none") return false;
+  return sameOrigin(request);
+}
+
 export function sameOrigin(request: Request) {
   const host = request.headers.get("host");
   if (!host) return false;
