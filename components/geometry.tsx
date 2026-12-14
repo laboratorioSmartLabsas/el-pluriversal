@@ -18,22 +18,28 @@ export function Geometry({ seed }: { seed: string }) {
     return { index, x, y, size, kind, blood };
   });
 
+  const yOf = (y: number) => 3 + ((y - 18) / 110) * 30;
+  const scale = 0.25;
+
   return (
-    <svg className="geometry" viewBox="0 0 320 146" role="img" aria-label="Figura geométrica">
-      <rect x="1" y="1" width="318" height="144" fill="var(--paper)" stroke="var(--ink)" />
-      <circle cx="160" cy="73" r="46" fill="none" stroke="var(--blood)" strokeWidth="1.2" />
-      <circle cx="160" cy="73" r="8" fill="none" stroke="var(--ink)" strokeWidth="1.2" />
-      <path d="M160 27 L200 96 L120 96 Z" fill="none" stroke="var(--ink)" strokeWidth="1.2" />
+    <svg className="geometry" viewBox="0 0 320 36.5" role="img" aria-label="Figura geométrica">
+      <rect x="0.5" y="0.5" width="319" height="35.5" fill="var(--paper)" stroke="var(--ink)" />
+      <circle cx="160" cy="18.25" r="14" fill="none" stroke="var(--blood)" strokeWidth="1" />
+      <circle cx="160" cy="18.25" r="2.4" fill="none" stroke="var(--ink)" strokeWidth="1" />
+      <path d="M160 6.5 L172 29 L148 29 Z" fill="none" stroke="var(--ink)" strokeWidth="1" />
       {marks.map((mark) => {
         const stroke = mark.blood ? "var(--blood)" : "var(--ink)";
+        const x = mark.x;
+        const y = yOf(mark.y);
+        const size = mark.size * scale;
         if (mark.kind === 0) {
-          return <circle key={mark.index} cx={mark.x} cy={mark.y} r={mark.size / 3} fill="none" stroke={stroke} />;
+          return <circle key={mark.index} cx={x} cy={y} r={size / 3} fill="none" stroke={stroke} />;
         }
         if (mark.kind === 1) {
           return (
             <polygon
               key={mark.index}
-              points={`${mark.x},${mark.y - mark.size / 2} ${mark.x + mark.size / 2},${mark.y + mark.size / 2} ${mark.x - mark.size / 2},${mark.y + mark.size / 2}`}
+              points={`${x},${y - size / 2} ${x + size / 2},${y + size / 2} ${x - size / 2},${y + size / 2}`}
               fill="none"
               stroke={stroke}
             />
@@ -43,20 +49,20 @@ export function Geometry({ seed }: { seed: string }) {
           return (
             <rect
               key={mark.index}
-              x={mark.x - mark.size / 3}
-              y={mark.y - mark.size / 3}
-              width={mark.size / 1.5}
-              height={mark.size / 1.5}
+              x={x - size / 3}
+              y={y - size / 3}
+              width={size / 1.5}
+              height={size / 1.5}
               fill="none"
               stroke={stroke}
-              transform={`rotate(${Math.round(mark.size)} ${mark.x} ${mark.y})`}
+              transform={`rotate(${Math.round(mark.size)} ${x} ${y})`}
             />
           );
         }
         return (
           <path
             key={mark.index}
-            d={`M${mark.x - mark.size} ${mark.y} H${mark.x + mark.size} M${mark.x} ${mark.y - mark.size / 2} V${mark.y + mark.size / 2}`}
+            d={`M${x - size} ${y} H${x + size} M${x} ${y - size / 2} V${y + size / 2}`}
             stroke={stroke}
             fill="none"
           />

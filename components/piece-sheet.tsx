@@ -5,6 +5,10 @@ import { authorByName, authorBySlug } from "@/lib/autores";
 import type { Publication } from "@/lib/comunidad";
 import { firstWords } from "@/lib/semilla";
 
+function writtenOn(when: string) {
+  return when.startsWith("Escrito en");
+}
+
 export function PieceStack({ pieces }: { pieces: Publication[] }) {
   if (pieces.length === 0) return null;
   return (
@@ -30,7 +34,7 @@ export function PieceSheet({ piece }: { piece: Publication }) {
       <p className="folio-by">
         {author ? <AuthorThumb name={piece.authorName} slug={piece.authorSlug} photo={author.photo} /> : null}
         <AuthorLink name={piece.authorName} slug={piece.authorSlug} />
-        {piece.when ? <span>{piece.when}</span> : null}
+        {piece.when && !writtenOn(piece.when) ? <span>{piece.when}</span> : null}
         {piece.place ? <span>{piece.place}</span> : null}
       </p>
       <p className="folio-lead">
@@ -39,6 +43,7 @@ export function PieceSheet({ piece }: { piece: Publication }) {
           ver más
         </Link>
       </p>
+      {writtenOn(piece.when) ? <p className="piece-written">{piece.when}</p> : null}
     </article>
   );
 }

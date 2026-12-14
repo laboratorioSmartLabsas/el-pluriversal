@@ -1762,6 +1762,15 @@ button.energy-button:hover {
   white-space: pre-wrap;
 }
 
+.piece-written {
+  margin: 0.85rem 0 0;
+  max-width: 42rem;
+  font-family: var(--font-news), serif;
+  font-size: 1.02rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
 .piece-source {
   margin: 1.15rem 0 0.3rem;
   max-width: 36rem;

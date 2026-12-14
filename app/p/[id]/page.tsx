@@ -59,12 +59,13 @@ async function Piece({ params }: { params: Promise<{ id: string }> }) {
       <p className="piece-meta">
         {author ? <AuthorThumb name={piece.authorName} slug={piece.authorSlug} photo={author.photo} /> : null}
         <AuthorLink name={piece.authorName} slug={piece.authorSlug} />
-        {piece.when ? ` · ${piece.when}` : ""}
+        {piece.when && !piece.when.startsWith("Escrito en") ? ` · ${piece.when}` : ""}
         {piece.place ? ` · ${piece.place}` : ""}
         {" · "}
         {clock.format(piece.createdAt)}
       </p>
       <div className="piece-body">{piece.body}</div>
+      {piece.when.startsWith("Escrito en") ? <p className="piece-written">{piece.when}</p> : null}
       {piece.source ? (
         <p className="piece-source">
           Tomado del libro <cite>{piece.source}</cite>
