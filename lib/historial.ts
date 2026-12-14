@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { io } from "next/cache";
 import type { Visit } from "@/lib/visitas";
 
 type Store = { visits: Visit[] };
@@ -73,6 +74,7 @@ export function mergeStores(left: Store, right: Store): Store {
 }
 
 export async function loadHistorial(): Promise<Store> {
+  await io();
   const state = slot();
   if (state.memory && (state.dirty || Date.now() - state.loadedAt < 15000)) {
     return clone(state.memory);
