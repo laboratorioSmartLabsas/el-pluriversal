@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { AuthorShare } from "@/components/author-share";
 import { PieceStack } from "@/components/piece-sheet";
 import { authorBySlug } from "@/lib/autores";
 import { piecesByAuthor } from "@/lib/comunidad";
@@ -34,7 +35,10 @@ async function Author({ params }: { params: Promise<{ slug: string }> }) {
     <article className="hold author-page">
       <p className="eyebrow">Biblioteca de autores</p>
       <img src={author.photo} alt="" />
-      <h1>{author.name}</h1>
+      <div className="author-heading">
+        <h1>{author.name}</h1>
+        <AuthorShare name={author.name} slug={author.slug} />
+      </div>
       <p className="author-bio">{author.bio}</p>
       <h2>Publicaciones</h2>
       {pieces.length === 0 ? (
