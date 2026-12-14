@@ -410,6 +410,34 @@
   padding: 0.1rem 0.2rem 0.15rem;
 }
 
+.mast-counts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1.5rem;
+  margin: 0.15rem 0 0.2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.mast-counts li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  white-space: nowrap;
+  color: var(--ink);
+  font-family: var(--font-bodoni), "Bodoni Moda", serif;
+  font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.mast-counts strong {
+  color: var(--blood);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
 .axis-rule {
   display: block;
   width: 100%;
@@ -1180,6 +1208,14 @@ button.energy-button:hover {
   .galactic {
     font-size: clamp(1.05rem, 6.4vw, 1.7rem);
     letter-spacing: 0.04em;
+  }
+
+  .mast-counts {
+    gap: 0.45rem 0.9rem;
+  }
+
+  .mast-counts li {
+    font-size: 1.05rem;
   }
 
   .manifesto-head {

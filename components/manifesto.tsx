@@ -1,6 +1,7 @@
 import { AxisRule } from "@/components/axis-rule";
 import { EnergyGate } from "@/components/energy-gate";
 import { LatestPublications } from "@/components/latest-publications";
+import { MastCounts } from "@/components/mast-counts";
 import { SectionStamps } from "@/components/section-stamps";
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/paper";
 
@@ -17,6 +18,7 @@ export function Manifesto() {
           <span className="galactic">GALÁCTICO</span>
           <span>infinito</span>
         </p>
+        <MastCounts />
       </header>
 
       <AxisRule />
