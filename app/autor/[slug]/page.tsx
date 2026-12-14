@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { AuthorShare } from "@/components/author-share";
 import { PieceStack } from "@/components/piece-sheet";
-import { authorBySlug } from "@/lib/autores";
+import { authorBySlug, bioParagraphs } from "@/lib/autores";
 import { openingFragment, paperTitle, shareMetadata } from "@/lib/compartir";
 import { piecesByAuthor } from "@/lib/comunidad";
 
@@ -51,7 +51,11 @@ async function Author({ params }: { params: Promise<{ slug: string }> }) {
         <h1>{author.name}</h1>
         <AuthorShare name={author.name} slug={author.slug} />
       </div>
-      <p className="author-bio">{author.bio}</p>
+      <div className="author-bio">
+        {bioParagraphs(author.bio).map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </div>
       <h2>Publicaciones</h2>
       {pieces.length === 0 ? (
         <p>Todavía no hay publicaciones de {author.name}.</p>

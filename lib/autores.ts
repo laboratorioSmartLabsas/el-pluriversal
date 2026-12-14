@@ -24,7 +24,29 @@ export const AUTHORS = [
     slug: "amber-correa",
     name: "Amber Correa",
     photo: "/autores/amber-correa.jpg",
-    bio: "En construcción.",
+    bio: `Una mujer hecha de preguntas.
+
+Hay mujeres que habitan el mundo y otras que, además, lo cuestionan.
+
+Ella parece pertenecer a las segundas.
+
+Amarco es una amalgama de pensamientos, contradicciones y sentimientos que difícilmente encuentran acomodo en lo cotidiano. Tiene algo de poeta, algo de filósofa y mucho de alma inquieta. Encuentra en las palabras un refugio, en los libros espejos y en el arte una manera de nombrar aquello que a veces ni siquiera sabe explicar.
+
+Hay en ella una fascinación por lo profundo, por lo que permanece oculto detrás de las apariencias, por las pequeñas tragedias de existir y las extrañas maravillas de estar vivos.
+
+No parece buscar respuestas definitivas; quizá disfruta más de las preguntas que la obligan a mirar hacia dentro. Observa, siente, recuerda y transforma. A veces parece arder por dentro, otras veces se pierde en la contemplación silenciosa de un atardecer.
+
+Lleva consigo cierta melancolía, no necesariamente por lo que ha perdido, sino por esa sensibilidad de quien encuentra belleza incluso en aquello que duele.
+
+Es fuego y contemplación. Es pensamiento y emoción. Es la contradicción de querer comprender la existencia mientras aprende a simplemente vivirla.
+
+Quizá no pretende ser comprendida por todos. Quizá tampoco intenta explicarse.
+
+Porque hay personas que no están hechas para caber en una descripción, sino para convertirse en un universo que merece ser explorado.
+
+Y ella, de alguna manera, parece seguir escribiéndose.
+
+No es una historia terminada. Es una conciencia en permanente transformación….`,
     createdAt: Date.UTC(2026, 11, 13, 23, 43, 0),
   },
   {
@@ -45,4 +67,23 @@ export function authorBySlug(slug: string) {
 export function authorByName(name: string) {
   const clean = name.trim().toLocaleLowerCase("es");
   return AUTHORS.find((author) => author.name.toLocaleLowerCase("es") === clean) ?? null;
+}
+
+export function bioParagraphs(bio: string) {
+  return bio
+    .split(/\n\s*\n/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean);
+}
+
+export function bioPreview(bio: string) {
+  const paragraphs = bioParagraphs(bio);
+  const shown: string[] = [];
+  let length = 0;
+  for (const paragraph of paragraphs) {
+    if (shown.length > 0 && length + paragraph.length > 280) break;
+    shown.push(paragraph);
+    length += paragraph.length;
+  }
+  return shown;
 }

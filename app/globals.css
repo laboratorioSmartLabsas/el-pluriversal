@@ -2275,6 +2275,22 @@ button.energy-button:hover {
   max-width: 42rem;
 }
 
+.author-bio p {
+  margin: 0;
+}
+
+.author-bio p + p {
+  margin-top: 0.85rem;
+}
+
+.author-page .author-bio {
+  margin-bottom: 1.6rem;
+}
+
+.author-shelf .author-bio {
+  margin-top: 0.45rem;
+}
+
 .folio-continues {
   white-space: nowrap;
 }
