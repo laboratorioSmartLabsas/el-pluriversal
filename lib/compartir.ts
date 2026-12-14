@@ -6,6 +6,8 @@ export const PAPER_NAME = "Periódico El Pluriversal";
 
 export const LOGO_IMAGE = "/logo.png";
 
+export const HOME_SHARE_IMAGE = "/compartir-inicio.png";
+
 export function paperTitle(detail: string) {
   return `${PAPER_NAME} · ${detail}`;
 }
@@ -30,6 +32,8 @@ export function shareMetadata(input: {
   path: string;
   image: string;
   imageAlt: string;
+  width?: number;
+  height?: number;
 }): Metadata {
   const image = absoluteAsset(input.image);
   return {
@@ -45,6 +49,9 @@ export function shareMetadata(input: {
         {
           url: image,
           alt: input.imageAlt,
+          ...(input.width && input.height
+            ? { width: input.width, height: input.height, type: "image/png" as const }
+            : {}),
         },
       ],
     },
