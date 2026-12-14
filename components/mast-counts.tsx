@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { everyPiece } from "@/lib/comunidad";
+import { enrolledReaders, everyPiece } from "@/lib/comunidad";
 import { readStats } from "@/lib/visitas";
 
 const number = new Intl.NumberFormat("es-CO");
@@ -8,10 +8,12 @@ function CountRow({
   authors,
   visitors,
   pieces,
+  subscribers,
 }: {
   authors: string;
   visitors: string;
   pieces: string;
+  subscribers: string;
 }) {
   return (
     <ul className="mast-counts" aria-label="Cifras del periódico">
@@ -26,6 +28,10 @@ function CountRow({
       <li>
         <span>Publicaciones</span>
         <strong>{pieces}</strong>
+      </li>
+      <li>
+        <span>Suscriptores</span>
+        <strong>{subscribers}</strong>
       </li>
     </ul>
   );
@@ -47,22 +53,23 @@ function activeAuthors(pieces: { authorSlug?: string; authorName: string }[]) {
 
 async function LiveCounts() {
   try {
-    const [pieces, stats] = await Promise.all([everyPiece(), readStats()]);
+    const [pieces, stats, readers] = await Promise.all([everyPiece(), readStats(), enrolledReaders()]);
     return (
       <CountRow
         authors={number.format(activeAuthors(pieces))}
         visitors={number.format(stats.visitors)}
         pieces={number.format(pieces.length)}
+        subscribers={number.format(readers.length)}
       />
     );
   } catch {
-    return <CountRow authors="—" visitors="—" pieces="—" />;
+    return <CountRow authors="—" visitors="—" pieces="—" subscribers="—" />;
   }
 }
 
 export function MastCounts() {
   return (
-    <Suspense fallback={<CountRow authors="—" visitors="—" pieces="—" />}>
+    <Suspense fallback={<CountRow authors="—" visitors="—" pieces="—" subscribers="—" />}>
       <LiveCounts />
     </Suspense>
   );
