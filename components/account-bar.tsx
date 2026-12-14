@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
+import { SearchBox } from "@/components/search-box";
 import { talk } from "@/components/talk";
 import {
   Dialog,
@@ -17,7 +18,7 @@ type Reader = { username: string; name: string; photo: string };
 export function AccountBar() {
   const pathname = usePathname();
   const router = useRouter();
-  const [open, setOpen] = useState<"avisos" | "perfil" | null>(null);
+  const [open, setOpen] = useState<"buscar" | "avisos" | "perfil" | null>(null);
   const [mode, setMode] = useState<"crear" | "entrar" | "olvidar" | "nueva">("crear");
   const [resetUser, setResetUser] = useState("");
   const [waiting, setWaiting] = useState(false);
@@ -40,6 +41,7 @@ export function AccountBar() {
         })
         .catch(() => undefined);
     };
+    setOpen(null);
     load();
     window.addEventListener("pv-cuenta", load);
     return () => {
@@ -121,6 +123,11 @@ export function AccountBar() {
 
   return (
     <div className="account-bar">
+      <SearchBox
+        key={pathname}
+        open={open === "buscar"}
+        onToggle={() => setOpen(open === "buscar" ? null : "buscar")}
+      />
       <div className="account-pop">
         <button
           type="button"
