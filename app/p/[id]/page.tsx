@@ -9,6 +9,7 @@ import { Geometry } from "@/components/geometry";
 import { PieceTools } from "@/components/piece-tools";
 import { SeePiece } from "@/components/see-piece";
 import { authorByName, authorBySlug } from "@/lib/autores";
+import { LOGO_IMAGE, openingFragment, paperTitle, shareMetadata } from "@/lib/compartir";
 import { debateOf, favored, openReader, pieceById, readerCookie } from "@/lib/comunidad";
 import { SECTIONS, shelfOf } from "@/lib/paper";
 
@@ -25,7 +26,18 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id } = await params;
   const piece = await pieceById(id);
-  return { title: piece?.title ?? "Publicación" };
+  if (!piece) return { title: "Publicación" };
+  const author = (piece.authorSlug && authorBySlug(piece.authorSlug)) || authorByName(piece.authorName);
+  return {
+    title: piece.title,
+    ...shareMetadata({
+      headline: paperTitle(piece.title),
+      description: openingFragment(piece.body),
+      path: `/p/${piece.id}`,
+      image: author?.photo || LOGO_IMAGE,
+      imageAlt: author?.name || piece.authorName,
+    }),
+  };
 }
 
 export default function PiecePage({ params }: { params: Promise<{ id: string }> }) {

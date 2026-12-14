@@ -8,6 +8,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { MaestroBar } from "@/components/maestro-bar";
 import { SiteHeader, SiteHeaderFallback } from "@/components/site-header";
 import { VisitTracker } from "@/components/visit-tracker";
+import { LOGO_IMAGE, PAPER_NAME, SITE_ORIGIN, shareMetadata } from "@/lib/compartir";
 import "./globals.css";
 
 const display = Bodoni_Moda({
@@ -31,22 +32,24 @@ const mono = IBM_Plex_Mono({
   display: "swap",
 });
 
+const paperDescription =
+  "atómico GALÁCTICO infinito. Manifiesto Pluriversal del 03/12/2026, Medellín, planeta Tierra.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_ORIGIN),
   title: {
-    default: "Periódico El Pluriversal",
+    default: PAPER_NAME,
     template: "%s · El Pluriversal",
   },
-  description:
-    "atómico GALÁCTICO infinito. Manifiesto Pluriversal del 03/12/2026, Medellín, planeta Tierra.",
   applicationName: "El Pluriversal",
-  openGraph: {
-    title: "Periódico El Pluriversal",
-    description:
-      "atómico GALÁCTICO infinito. Manifiesto Pluriversal del 03/12/2026.",
-    locale: "es_CO",
-    type: "website",
-    siteName: "El Pluriversal",
-  },
+  ...shareMetadata({
+    headline: PAPER_NAME,
+    description: "atómico GALÁCTICO infinito. Manifiesto Pluriversal del 03/12/2026.",
+    path: "/",
+    image: LOGO_IMAGE,
+    imageAlt: PAPER_NAME,
+  }),
+  description: paperDescription,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

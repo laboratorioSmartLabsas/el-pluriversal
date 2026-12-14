@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { AuthorShare } from "@/components/author-share";
 import { PieceStack } from "@/components/piece-sheet";
 import { authorBySlug } from "@/lib/autores";
+import { openingFragment, paperTitle, shareMetadata } from "@/lib/compartir";
 import { piecesByAuthor } from "@/lib/comunidad";
 
 export async function generateMetadata({
@@ -14,7 +15,18 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const author = authorBySlug(slug);
-  return { title: author ? author.name : "Autor" };
+  if (!author) return { title: "Autor" };
+  const description = openingFragment(author.bio);
+  return {
+    title: author.name,
+    ...shareMetadata({
+      headline: paperTitle(`Autor · ${author.name}`),
+      description,
+      path: `/autor/${author.slug}`,
+      image: author.photo,
+      imageAlt: author.name,
+    }),
+  };
 }
 
 export default function AuthorPage({ params }: { params: Promise<{ slug: string }> }) {
