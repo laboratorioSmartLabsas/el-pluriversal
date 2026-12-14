@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 const VISIT_KEY = "pv_visita";
 const START_KEY = "pv_inicio";
@@ -19,22 +19,20 @@ function storedId() {
   }
   const created = crypto.randomUUID();
   sessionStorage.setItem(VISIT_KEY, created);
-  sessionStorage.setItem(START_KEY, String(Date.now()));
-  sessionStorage.setItem(HIDDEN_KEY, "0");
+  if (!sessionStorage.getItem(START_KEY)) {
+    sessionStorage.setItem(START_KEY, String(Date.now()));
+    sessionStorage.setItem(HIDDEN_KEY, "0");
+  }
   return created;
 }
 
 export function VisitTracker() {
   const pathname = usePathname();
+  const pathRef = useRef(pathname);
+  pathRef.current = pathname;
 
   useEffect(() => {
-    if (pathname.startsWith("/maestro")) return;
-
     const visitId = storedId();
-    if (!sessionStorage.getItem(START_KEY)) {
-      sessionStorage.setItem(START_KEY, String(Date.now()));
-    }
-
     let hiddenAt = document.visibilityState === "hidden" ? Date.now() : 0;
 
     const durationMs = () => {
@@ -45,16 +43,15 @@ export function VisitTracker() {
     };
 
     const send = (keepalive: boolean) => {
+      const path = pathRef.current;
+      if (!path || path.startsWith("/maestro")) return;
       const body = JSON.stringify({
         visitId,
-        path: pathname,
+        path,
         durationMs: durationMs(),
       });
       if (keepalive && navigator.sendBeacon) {
-        navigator.sendBeacon(
-          "/api/visitas",
-          new Blob([body], { type: "application/json" }),
-        );
+        navigator.sendBeacon("/api/visitas", new Blob([body], { type: "application/json" }));
         return;
       }
       void fetch("/api/visitas", {
@@ -73,15 +70,12 @@ export function VisitTracker() {
       }
       if (hiddenAt) {
         const previous = Number(sessionStorage.getItem(HIDDEN_KEY) || "0");
-        sessionStorage.setItem(
-          HIDDEN_KEY,
-          String(previous + Date.now() - hiddenAt),
-        );
+        sessionStorage.setItem(HIDDEN_KEY, String(previous + Date.now() - hiddenAt));
         hiddenAt = 0;
       }
     };
 
-    send(false);
+    if (!pathRef.current.startsWith("/maestro")) send(false);
     const timer = window.setInterval(() => {
       if (document.visibilityState === "visible") send(false);
     }, 20000);
@@ -94,6 +88,22 @@ export function VisitTracker() {
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("pagehide", onHide);
     };
+  }, []);
+
+  useEffect(() => {
+    if (pathname.startsWith("/maestro")) return;
+    const visitId = storedId();
+    const start = Number(sessionStorage.getItem(START_KEY) || Date.now());
+    const hidden = Number(sessionStorage.getItem(HIDDEN_KEY) || "0");
+    void fetch("/api/visitas", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        visitId,
+        path: pathname,
+        durationMs: Math.max(0, Date.now() - start - hidden),
+      }),
+    });
   }, [pathname]);
 
   return null;

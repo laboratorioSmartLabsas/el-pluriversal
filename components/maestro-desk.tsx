@@ -50,7 +50,9 @@ export async function MaestroDesk() {
       <h1>Estadísticas</h1>
       <p className="maestro-note">
         Arriba están el inicio y las tres secciones, como las ve un visitante.
-        Esta revisión no entra en el conteo.
+        Esta revisión no entra en el conteo. Pasar de una sección a un texto,
+        o de un texto a otro, sigue siendo la misma visita: una sola hora de
+        llegada y el tiempo completo del recorrido.
       </p>
       {stats.shared ? (
         <p className="maestro-note">
@@ -93,9 +95,9 @@ export async function MaestroDesk() {
           <table className="retention">
             <thead>
               <tr>
-                <th>Cuándo</th>
-                <th>Retención</th>
-                <th>Página</th>
+                <th>Llegada</th>
+                <th>Tiempo en el periódico</th>
+                <th>Entró por</th>
               </tr>
             </thead>
             <tbody>
