@@ -41,10 +41,21 @@ export function PieceSheet({ piece }: { piece: Publication }) {
       </p>
       <p className="folio-lead">
         {preview}
-        {continues ? "..." : ""}{" "}
-        <Link href={`/p/${piece.id}`} className="folio-more">
-          ver más
-        </Link>
+        {continues ? (
+          <span className="folio-continues">
+            ...{" "}
+            <Link href={`/p/${piece.id}`} className="folio-more">
+              ver más
+            </Link>
+          </span>
+        ) : (
+          <>
+            {" "}
+            <Link href={`/p/${piece.id}`} className="folio-more">
+              ver más
+            </Link>
+          </>
+        )}
       </p>
       {writtenOn(piece.when) ? <p className="piece-written">{piece.when}</p> : null}
     </article>

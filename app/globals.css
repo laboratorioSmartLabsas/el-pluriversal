@@ -2125,6 +2125,10 @@ button.energy-button:hover {
   max-width: 42rem;
 }
 
+.folio-continues {
+  white-space: nowrap;
+}
+
 .geometry {
   display: block;
   width: 100%;
