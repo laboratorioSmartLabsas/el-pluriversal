@@ -24,7 +24,9 @@ export function PieceStack({ pieces }: { pieces: Publication[] }) {
 
 export function PieceSheet({ piece }: { piece: Publication }) {
   const author = (piece.authorSlug && authorBySlug(piece.authorSlug)) || authorByName(piece.authorName);
+  const words = piece.body.trim().split(/\s+/).filter(Boolean);
   const preview = firstWords(piece.body);
+  const continues = words.length > 16;
   return (
     <article className="folio-sheet">
       <Geometry seed={piece.id} />
@@ -38,7 +40,8 @@ export function PieceSheet({ piece }: { piece: Publication }) {
         {piece.place ? <span>{piece.place}</span> : null}
       </p>
       <p className="folio-lead">
-        {preview}{" "}
+        {preview}
+        {continues ? "..." : ""}{" "}
         <Link href={`/p/${piece.id}`} className="folio-more">
           ver más
         </Link>
