@@ -59,8 +59,11 @@ export function mergeStores(left: Store, right: Store): Store {
       continue;
     }
     const newer = clean.lastSeenAt >= previous.lastSeenAt ? clean : previous;
+    const earlier = previous.startedAt <= clean.startedAt ? previous : clean;
     byId.set(clean.id, {
       ...newer,
+      path: earlier.path,
+      seen: unionSeen(previous.seen, clean.seen),
       visitorId: previous.visitorId || clean.visitorId,
       startedAt: Math.min(previous.startedAt, clean.startedAt),
       durationMs: Math.max(previous.durationMs, clean.durationMs),
@@ -262,7 +265,19 @@ function cleanVisit(visit: Visit): Visit | null {
   }
   const lastSeenAt =
     typeof visit.lastSeenAt === "number" ? visit.lastSeenAt : visit.startedAt;
-  return { ...visit, lastSeenAt };
+  return { ...visit, lastSeenAt, seen: unionSeen(visit.seen, []) };
+}
+
+function unionSeen(left: string[] | undefined, right: string[] | undefined) {
+  const seen: string[] = [];
+  for (const id of [...(left ?? []), ...(right ?? [])]) {
+    if (typeof id !== "string") continue;
+    const clean = id.trim().slice(0, 80);
+    if (!clean || seen.includes(clean)) continue;
+    seen.push(clean);
+    if (seen.length >= 40) break;
+  }
+  return seen;
 }
 
 function idsOf(store: Store) {

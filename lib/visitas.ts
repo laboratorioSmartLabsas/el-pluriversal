@@ -7,7 +7,38 @@ export type Visit = {
   lastSeenAt: number;
   durationMs: number;
   path: string;
+  seen?: string[];
 };
+
+export function publicationOf(path: string) {
+  const match = path.match(/^\/p\/([^/?#]+)\/?$/);
+  if (!match) return "";
+  try {
+    const id = decodeURIComponent(match[1]).trim();
+    return id.slice(0, 80);
+  } catch {
+    return "";
+  }
+}
+
+export function unionSeen(left: string[] | undefined, right: string[] | undefined) {
+  const seen: string[] = [];
+  for (const id of [...(left ?? []), ...(right ?? [])]) {
+    if (typeof id !== "string") continue;
+    const clean = id.trim().slice(0, 80);
+    if (!clean || seen.includes(clean)) continue;
+    seen.push(clean);
+    if (seen.length >= 40) break;
+  }
+  return seen;
+}
+
+function piecesOf(visit: Visit) {
+  const ids = new Set(unionSeen(visit.seen, []));
+  const entry = publicationOf(visit.path);
+  if (entry) ids.add(entry);
+  return ids;
+}
 
 type Store = { visits: Visit[] };
 
@@ -73,11 +104,11 @@ export function foldSessions(visits: Visit[]) {
     const ordered = [...list].sort(
       (a, b) => a.startedAt - b.startedAt || (a.id < b.id ? -1 : 1),
     );
-    let current = { ...ordered[0] };
+    let current = { ...ordered[0], seen: unionSeen(ordered[0].seen, []) };
     for (const next of ordered.slice(1)) {
       if (next.startedAt - current.lastSeenAt > CONTINUITY_MS) {
         folded.push(current);
-        current = { ...next };
+        current = { ...next, seen: unionSeen(next.seen, []) };
         continue;
       }
       const gap = next.startedAt - current.lastSeenAt;
@@ -86,6 +117,7 @@ export function foldSessions(visits: Visit[]) {
       const wall = end - current.startedAt + 5000;
       current = {
         ...current,
+        seen: unionSeen(current.seen, next.seen),
         lastSeenAt: end,
         durationMs: Math.min(
           MAX_DURATION,
@@ -128,6 +160,8 @@ export function touchVisit(input: {
       const wall = now - existing.startedAt + SLACK_MS;
       existing.durationMs = Math.min(MAX_DURATION, wall, next);
       existing.lastSeenAt = now;
+      const opened = publicationOf(input.path);
+      if (opened) existing.seen = unionSeen(existing.seen, [opened]);
       if (visits.length > MAX_VISITS) visits.length = MAX_VISITS;
       await writeStore({ visits });
       return;
@@ -139,6 +173,7 @@ export function touchVisit(input: {
     if (today.length >= 40) return;
 
     const durationMs = Math.min(claimed, 60_000);
+    const opened = publicationOf(input.path);
     visits.unshift({
       id: input.visitId,
       visitorId: input.visitorId,
@@ -146,10 +181,24 @@ export function touchVisit(input: {
       lastSeenAt: now,
       durationMs,
       path: input.path,
+      seen: opened ? [opened] : [],
     });
     if (visits.length > MAX_VISITS) visits.length = MAX_VISITS;
     await writeStore({ visits });
   });
+}
+
+export async function visitorCounts() {
+  const store = await readStore();
+  const people = new Map<string, Set<string>>();
+  for (const visit of foldSessions(store.visits)) {
+    for (const id of piecesOf(visit)) {
+      const seen = people.get(id) ?? new Set<string>();
+      seen.add(visit.visitorId);
+      people.set(id, seen);
+    }
+  }
+  return new Map([...people].map(([id, seen]) => [id, seen.size]));
 }
 
 export async function readStats() {

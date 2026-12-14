@@ -86,6 +86,12 @@ export type PasswordReset = {
   updatedAt: number;
 };
 
+export type ShareTally = {
+  id: string;
+  count: number;
+  updatedAt: number;
+};
+
 type Doc = {
   users: Reader[];
   publications: Publication[];
@@ -94,6 +100,7 @@ type Doc = {
   notices: Notice[];
   favorites: Favorite[];
   resets?: PasswordReset[];
+  shares?: ShareTally[];
 };
 
 const empty = (): Doc => ({
@@ -104,6 +111,7 @@ const empty = (): Doc => ({
   notices: [],
   favorites: [],
   resets: [],
+  shares: [],
 });
 
 function isDoc(value: unknown): value is Doc {
@@ -117,6 +125,24 @@ function isDoc(value: unknown): value is Doc {
     Array.isArray(doc.notices) &&
     Array.isArray(doc.favorites)
   );
+}
+
+function mergeShares(left: ShareTally[] = [], right: ShareTally[] = []) {
+  const map = new Map<string, ShareTally>();
+  for (const item of [...left, ...right]) {
+    if (!item || typeof item.id !== "string" || typeof item.count !== "number") continue;
+    const count = Math.max(0, Math.floor(item.count));
+    const updatedAt = typeof item.updatedAt === "number" ? item.updatedAt : 0;
+    const previous = map.get(item.id);
+    if (
+      !previous ||
+      count > previous.count ||
+      (count === previous.count && updatedAt >= previous.updatedAt)
+    ) {
+      map.set(item.id, { id: item.id.slice(0, 80), count, updatedAt });
+    }
+  }
+  return [...map.values()];
 }
 
 function newer<T extends { id: string; updatedAt: number }>(items: T[]) {
@@ -142,6 +168,7 @@ const archivo = createArchivo<Doc>({
     notices: newer([...remote.notices, ...local.notices]),
     favorites: newer([...remote.favorites, ...local.favorites]),
     resets: newer([...(remote.resets ?? []), ...(local.resets ?? [])]),
+    shares: mergeShares(remote.shares, local.shares),
   }),
 });
 
@@ -505,7 +532,7 @@ export function castVote(userId: string, commentId: string, value: 1 | -1 | 0) {
 export function toggleFavorite(userId: string, publicationId: string) {
   return withLock(async () => {
     const doc = await archivo.load();
-    if (!doc.publications.some((piece) => piece.id === publicationId)) throw new Error("ausente");
+    if (!withSeeds(doc.publications).some((piece) => piece.id === publicationId)) throw new Error("ausente");
     const id = `${userId}:${publicationId}`;
     const now = Date.now();
     const current = doc.favorites.find((item) => item.id === id);
@@ -675,6 +702,44 @@ export function markMailbox(userId: string) {
 export async function unreadMessages(userId: string) {
   const doc = await archivo.load();
   return doc.messages.filter((message) => message.to === userId && !message.readAt).length;
+}
+
+export function recordShare(publicationId: string) {
+  const id = cleanText(publicationId, 80);
+  if (!id) return Promise.reject(new Error("ausente"));
+  return withLock(async () => {
+    const doc = await archivo.load();
+    if (!withSeeds(doc.publications).some((piece) => piece.id === id)) throw new Error("ausente");
+    const shares = doc.shares ?? [];
+    const now = Date.now();
+    const current = shares.find((item) => item.id === id);
+    if (current) {
+      current.count += 1;
+      current.updatedAt = now;
+    } else {
+      shares.push({ id, count: 1, updatedAt: now });
+    }
+    doc.shares = shares;
+    await archivo.save(doc);
+    return shares.find((item) => item.id === id)?.count ?? 1;
+  });
+}
+
+export async function shareCounts() {
+  const doc = await archivo.load();
+  return new Map((doc.shares ?? []).map((item) => [item.id, item.count]));
+}
+
+export async function favoriteCounts() {
+  const doc = await archivo.load();
+  const people = new Map<string, Set<string>>();
+  for (const item of doc.favorites) {
+    if (!item.active) continue;
+    const set = people.get(item.publicationId) ?? new Set<string>();
+    set.add(item.userId);
+    people.set(item.publicationId, set);
+  }
+  return new Map([...people].map(([id, set]) => [id, set.size]));
 }
 
 export async function favored(userId: string, publicationId: string) {

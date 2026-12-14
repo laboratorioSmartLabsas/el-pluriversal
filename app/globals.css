@@ -442,6 +442,46 @@
   font-variant-numeric: tabular-nums;
 }
 
+.piece-counts {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  justify-content: space-between;
+  width: 100%;
+  gap: 0.4rem;
+  margin: 0.2rem 0 1.1rem;
+  padding: 0;
+  list-style: none;
+  container-type: inline-size;
+}
+
+.piece-counts li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.28em;
+  white-space: nowrap;
+  color: var(--ink);
+  font-family: var(--font-bodoni), "Bodoni Moda", serif;
+  font-size: clamp(0.68rem, 3.1cqi, 1.35rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.piece-counts strong {
+  color: var(--blood);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.folio-sheet .piece-counts {
+  margin: 0.15rem 0 0.45rem;
+}
+
+.folio-sheet .piece-counts li {
+  font-size: clamp(0.62rem, 3.6cqi, 1.05rem);
+}
+
 .axis-rule {
   display: block;
   width: 100%;

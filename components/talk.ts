@@ -8,6 +8,7 @@ export async function talk(url: string, body: object) {
     ok?: boolean;
     error?: string;
     active?: boolean;
+    count?: number;
   };
   return { ok: response.ok, error: data.error || "No se pudo completar.", data };
 }

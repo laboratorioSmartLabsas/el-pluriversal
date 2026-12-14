@@ -6,10 +6,12 @@ import { Suspense } from "react";
 import { AuthorLink, AuthorThumb } from "@/components/author-link";
 import { Debate } from "@/components/debate";
 import { Geometry } from "@/components/geometry";
+import { PieceFigures } from "@/components/piece-figures";
 import { PieceTools } from "@/components/piece-tools";
 import { SeePiece } from "@/components/see-piece";
 import { authorByName, authorBySlug } from "@/lib/autores";
 import { LOGO_IMAGE, openingFragment, paperTitle, shareMetadata } from "@/lib/compartir";
+import { pieceTallies } from "@/lib/cifras";
 import { debateOf, favored, openReader, pieceById, readerCookie } from "@/lib/comunidad";
 import { SECTIONS, shelfOf } from "@/lib/paper";
 
@@ -55,6 +57,7 @@ async function Piece({ params }: { params: Promise<{ id: string }> }) {
   const userId = await openReader((await cookies()).get(readerCookie.name)?.value);
   const comments = await debateOf(piece.id, userId);
   const saved = userId ? await favored(userId, piece.id) : false;
+  const tally = (await pieceTallies([piece.id])).get(piece.id);
   const section = SECTIONS.find((item) => item.key === piece.section);
   const note = piece.subsection ? shelfOf(piece.subsection) : null;
   const backHref = note ? `${note.parent}/${note.slug}` : (section?.href ?? "/");
@@ -76,6 +79,12 @@ async function Piece({ params }: { params: Promise<{ id: string }> }) {
         {" · "}
         {clock.format(piece.createdAt)}
       </p>
+      <PieceFigures
+        publicationId={piece.id}
+        visitors={tally?.visitors ?? null}
+        favorites={tally?.favorites ?? null}
+        shares={tally?.shares ?? null}
+      />
       <div className="piece-body">{piece.body}</div>
       {piece.when.startsWith("Escrito en") ? <p className="piece-written">{piece.when}</p> : null}
       {piece.source ? (

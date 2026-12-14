@@ -46,9 +46,18 @@ export function PieceTools({
     router.refresh();
   }
 
+  async function countShare() {
+    const result = await talk("/api/compartidos", { publicationId });
+    if (!result.ok || typeof result.data.count !== "number") return;
+    window.dispatchEvent(
+      new CustomEvent("pv-compartido", { detail: { id: publicationId, count: result.data.count } }),
+    );
+  }
+
   function whatsapp() {
     const url = `${window.location.origin}/p/${publicationId}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`, "_blank", "noopener,noreferrer");
+    void countShare();
   }
 
   async function copyLink() {
@@ -59,6 +68,7 @@ export function PieceTools({
     } catch {
       setNote(url);
     }
+    void countShare();
   }
 
   return (

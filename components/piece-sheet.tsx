@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { AuthorLink, AuthorThumb } from "@/components/author-link";
 import { Geometry } from "@/components/geometry";
+import { PieceFigures } from "@/components/piece-figures";
 import { authorByName, authorBySlug } from "@/lib/autores";
+import { pieceTallies } from "@/lib/cifras";
 import type { Publication } from "@/lib/comunidad";
 import { firstWords } from "@/lib/semilla";
 
@@ -9,20 +11,27 @@ function writtenOn(when: string) {
   return when.startsWith("Escrito en");
 }
 
-export function PieceStack({ pieces }: { pieces: Publication[] }) {
+export async function PieceStack({ pieces }: { pieces: Publication[] }) {
   if (pieces.length === 0) return null;
+  const tallies = await pieceTallies(pieces.map((piece) => piece.id));
   return (
     <ul className="folio-stack">
       {pieces.map((piece) => (
         <li key={piece.id}>
-          <PieceSheet piece={piece} />
+          <PieceSheet piece={piece} tally={tallies.get(piece.id)} />
         </li>
       ))}
     </ul>
   );
 }
 
-export function PieceSheet({ piece }: { piece: Publication }) {
+export function PieceSheet({
+  piece,
+  tally,
+}: {
+  piece: Publication;
+  tally?: { visitors: number | null; favorites: number | null; shares: number | null };
+}) {
   const author = (piece.authorSlug && authorBySlug(piece.authorSlug)) || authorByName(piece.authorName);
   const words = piece.body.trim().split(/\s+/).filter(Boolean);
   const preview = firstWords(piece.body);
@@ -39,6 +48,12 @@ export function PieceSheet({ piece }: { piece: Publication }) {
         {piece.when && !writtenOn(piece.when) ? <span>{piece.when}</span> : null}
         {piece.place ? <span>{piece.place}</span> : null}
       </p>
+      <PieceFigures
+        publicationId={piece.id}
+        visitors={tally?.visitors ?? 0}
+        favorites={tally?.favorites ?? 0}
+        shares={tally?.shares ?? 0}
+      />
       <p className="folio-lead">
         {preview}
         {continues ? (
