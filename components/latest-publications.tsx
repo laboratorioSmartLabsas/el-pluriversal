@@ -36,7 +36,7 @@ async function LatestList() {
   }));
   const items = [...texts, ...authors]
     .sort((a, b) => b.createdAt - a.createdAt)
-    .slice(0, 7)
+    .slice(0, 10)
     .map(({ createdAt: _createdAt, ...item }) => item);
 
   return <LatestRoll items={items} />;
