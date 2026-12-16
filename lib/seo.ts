@@ -89,12 +89,17 @@ export function articleNode(piece: Publication) {
         dateModified: new Date(piece.updatedAt).toISOString(),
         mainEntityOfPage: url,
         isAccessibleForFree: true,
-        image: absoluteAsset(author?.photo || LOGO_IMAGE),
-        author: {
-          "@type": "Person",
-          name: piece.authorName,
-          ...(author ? { url: `${SITE_ORIGIN}/autor/${author.slug}` } : {}),
-        },
+        image: absoluteAsset(piece.image || author?.photo || LOGO_IMAGE),
+        author: author
+          ? {
+              "@type": "Person",
+              name: piece.authorName,
+              url: `${SITE_ORIGIN}/autor/${author.slug}`,
+            }
+          : {
+              "@type": piece.section === "agenda" ? "Organization" : "Person",
+              name: piece.authorName,
+            },
         publisher: publisherNode(),
       },
       {
@@ -107,6 +112,27 @@ export function articleNode(piece: Publication) {
           { "@type": "ListItem", position: section ? 3 : 2, name: piece.title, item: url },
         ],
       },
+      ...(piece.section === "agenda" && piece.startsAt
+        ? [
+            {
+              "@type": "Event",
+              name: piece.title,
+              description: openingFragment(piece.body, 280),
+              startDate: new Date(piece.startsAt).toISOString(),
+              eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+              eventStatus: "https://schema.org/EventScheduled",
+              inLanguage: "es",
+              url,
+              image: absoluteAsset(piece.image || LOGO_IMAGE),
+              location: {
+                "@type": "Place",
+                name: piece.place,
+                address: { "@type": "PostalAddress", addressCountry: "CO" },
+              },
+              organizer: { "@type": "Organization", name: piece.authorName },
+            },
+          ]
+        : []),
     ],
   };
 }

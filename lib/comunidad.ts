@@ -30,6 +30,8 @@ export type Publication = {
   authorSlug?: string;
   when: string;
   place: string;
+  startsAt?: number;
+  image?: string;
   subsection: string;
   source?: string;
   sourceYear?: string;
@@ -466,9 +468,17 @@ export async function everyPiece() {
 
 export async function piecesIn(section: SectionKey, subsection?: string) {
   const pieces = await everyPiece();
-  return pieces
-    .filter((piece) => piece.section === section && (!subsection || piece.subsection === subsection))
-    .sort((a, b) => b.createdAt - a.createdAt);
+  const list = pieces.filter((piece) => piece.section === section && (!subsection || piece.subsection === subsection));
+  if (section !== "agenda") return list.sort((a, b) => b.createdAt - a.createdAt);
+  const now = Date.now();
+  return list.sort((a, b) => {
+    const aTime = a.startsAt ?? a.createdAt;
+    const bTime = b.startsAt ?? b.createdAt;
+    const aAhead = aTime >= now;
+    const bAhead = bTime >= now;
+    if (aAhead !== bAhead) return aAhead ? -1 : 1;
+    return aAhead ? aTime - bTime : bTime - aTime;
+  });
 }
 
 export async function piecesByAuthor(slug: string) {

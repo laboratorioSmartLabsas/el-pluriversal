@@ -38,8 +38,8 @@ export async function generateMetadata({
       headline: paperTitle(piece.title),
       description: openingFragment(piece.body),
       path: `/p/${piece.id}`,
-      image: author?.photo || LOGO_IMAGE,
-      imageAlt: author?.name || piece.authorName,
+      image: piece.image || author?.photo || LOGO_IMAGE,
+      imageAlt: piece.image ? `Afiche de ${piece.title}` : author?.name || piece.authorName,
       type: "article",
     }),
   };
@@ -80,8 +80,7 @@ async function Piece({ params }: { params: Promise<{ id: string }> }) {
         <AuthorLink name={piece.authorName} slug={piece.authorSlug} />
         {piece.when && !piece.when.startsWith("Escrito en") ? ` · ${piece.when}` : ""}
         {piece.place ? ` · ${piece.place}` : ""}
-        {" · "}
-        {clock.format(piece.createdAt)}
+        {piece.section === "agenda" ? "" : ` · ${clock.format(piece.createdAt)}`}
       </p>
       <PieceFigures
         publicationId={piece.id}
@@ -89,6 +88,7 @@ async function Piece({ params }: { params: Promise<{ id: string }> }) {
         favorites={tally?.favorites ?? null}
         shares={tally?.shares ?? null}
       />
+      {piece.image ? <img className="piece-flyer" src={piece.image} alt={`Afiche de ${piece.title}`} /> : null}
       <div className="piece-body">{piece.body}</div>
       {piece.when.startsWith("Escrito en") ? <p className="piece-written">{piece.when}</p> : null}
       {piece.source ? (

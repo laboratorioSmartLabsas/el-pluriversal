@@ -163,6 +163,44 @@ la incertidumbre ya no es promesa aterradora…
     createdAt: Date.UTC(2026, 11, 13, 23, 48, 0),
     updatedAt: Date.UTC(2026, 11, 13, 23, 48, 0),
   },
+  {
+    id: "tango-y-poesia",
+    section: "agenda",
+    title: "Tango y poesía",
+    body: `Lecturas poéticas y música en vivo, con el Grupo Levare tango en el Teatro El Trueque.
+
+Lo organiza la Cofradía Poe Sur, en alianza con la Red de Creadores de Poesía, RCP.
+
+Alejandro Puerta en el piano, Anthony Arango en la voz y Juan Pablo Osorno en el bandoneón.`,
+    authorName: "Cofradía Poe Sur",
+    authorSlug: "",
+    when: "Viernes 18 de diciembre de 2026, 8:00 p.m.",
+    place: "Teatro El Trueque, barrio Boston, Medellín",
+    startsAt: Date.UTC(2026, 11, 19, 1, 0, 0),
+    image: "/agenda/tango-y-poesia.jpg",
+    subsection: "",
+    createdAt: Date.UTC(2026, 11, 16, 20, 12, 0),
+    updatedAt: Date.UTC(2026, 11, 16, 20, 12, 0),
+  },
+  {
+    id: "latidos",
+    section: "agenda",
+    title: "Latidos",
+    body: `El pulso de la poesía local: una colecta de regalos, y la entrada es un juguete.
+
+Lo organiza la Red de Creadores de Poesía, RCP, en la librería bar La Pastina Hacedor.
+
+Leen Carlos Ortiz, Filio Carmona, Adriana Aguirre, Marbin Barros, Natalia Gómez, David Duque, Adolfo Rojas, Nelson Botero, Gabriel Marín, Jairo Carrasquilla, Diego Gómez, Gustavo García, Dariela de la Mar, Valentina Rojas, Mao Jiménez, Diego Despreciado, José Tafur, Sebastián Yarce y Camilo Oliveros.`,
+    authorName: "Red de Creadores de Poesía",
+    authorSlug: "",
+    when: "20 de diciembre de 2026, 7:00 p.m.",
+    place: "La Pastina Hacedor, Marinilla",
+    startsAt: Date.UTC(2026, 11, 21, 0, 0, 0),
+    image: "/agenda/latidos.jpg",
+    subsection: "",
+    createdAt: Date.UTC(2026, 11, 16, 20, 13, 0),
+    updatedAt: Date.UTC(2026, 11, 16, 20, 13, 0),
+  },
 ] as const;
 
 export function firstWords(text: string, count = 16) {

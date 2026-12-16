@@ -48,6 +48,7 @@ export function PieceSheet({
         {piece.when && !writtenOn(piece.when) ? <span>{piece.when}</span> : null}
         {piece.place ? <span>{piece.place}</span> : null}
       </p>
+      {piece.image ? <img className="folio-flyer" src={piece.image} alt={`Afiche de ${piece.title}`} /> : null}
       <PieceFigures
         publicationId={piece.id}
         visitors={tally?.visitors ?? 0}

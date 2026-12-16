@@ -1980,6 +1980,25 @@ button.energy-button:hover {
   white-space: pre-wrap;
 }
 
+.piece-flyer,
+.folio-flyer {
+  display: block;
+  width: min(100%, 28rem);
+  height: auto;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+}
+
+.piece-flyer {
+  margin: 0.2rem 0 1.1rem;
+  box-shadow: 5px 5px 0 var(--blood);
+}
+
+.folio-flyer {
+  width: min(100%, 16rem);
+  justify-self: start;
+}
+
 .piece-written {
   margin: 0.85rem 0 0;
   max-width: 42rem;
