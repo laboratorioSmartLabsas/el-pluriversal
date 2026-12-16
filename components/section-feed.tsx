@@ -3,6 +3,8 @@ import { cookies } from "next/headers";
 import { Composer } from "@/components/composer";
 import { EnergyGate } from "@/components/energy-gate";
 import { PieceStack } from "@/components/piece-sheet";
+import { BlockPager } from "@/components/block-pager";
+import { blockHref, blockSlice } from "@/lib/bloque";
 import { piecesIn } from "@/lib/comunidad";
 import { openSession, sessionCookie } from "@/lib/maestro";
 import { shelfOf, type SectionKey } from "@/lib/paper";
@@ -11,13 +13,21 @@ export async function SectionFeed({
   section,
   title,
   subsection,
+  paged = false,
+  page,
+  path,
 }: {
   section: SectionKey;
   title: string;
   subsection?: string;
+  paged?: boolean;
+  page?: string;
+  path?: string;
 }) {
   const maestro = await openSession((await cookies()).get(sessionCookie.name)?.value);
-  const pieces = await piecesIn(section, subsection);
+  const all = await piecesIn(section, subsection);
+  const block = paged ? blockSlice(all, page) : { page: 1, pages: 1, items: all };
+  const pieces = block.items;
   const agenda = section === "agenda";
   const note = subsection ? shelfOf(subsection) : null;
 
@@ -34,8 +44,16 @@ export async function SectionFeed({
               : "Esta sección todavía no circula. Por ahora el periódico abre en el manifiesto. Estamos juntando la energía."}
         </p>
       ) : (
-        <PieceStack pieces={pieces} />
+        <div id="bloque">
+          <PieceStack pieces={pieces} />
+        </div>
       )}
+      {paged && path ? (
+        <BlockPager
+          previous={block.page > 1 ? blockHref(path, block.page - 1) : null}
+          next={block.page < block.pages ? blockHref(path, block.page + 1) : null}
+        />
+      ) : null}
       {maestro ? <Composer section={section} agenda={agenda} subsection={subsection} /> : null}
       <EnergyGate />
       <Link href={note ? note.parent : "/"} className="hold-back">

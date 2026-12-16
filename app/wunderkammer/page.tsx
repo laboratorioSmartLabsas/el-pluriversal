@@ -6,10 +6,21 @@ export const metadata: Metadata = {
   title: "Wunderkammer",
 };
 
-export default function WunderkammerPage() {
+export default function WunderkammerPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ p?: string }>;
+}) {
   return (
     <Suspense fallback={<p className="maestro-empty">Abriendo la sección…</p>}>
-      <SectionFeed section="wunderkammer" title="Wunderkammer" />
+      <Wunderkammer searchParams={searchParams} />
     </Suspense>
+  );
+}
+
+async function Wunderkammer({ searchParams }: { searchParams: Promise<{ p?: string }> }) {
+  const { p } = await searchParams;
+  return (
+    <SectionFeed section="wunderkammer" title="Wunderkammer" paged page={p} path="/wunderkammer" />
   );
 }

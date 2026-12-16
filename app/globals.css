@@ -2119,6 +2119,27 @@ button.energy-button:hover {
   object-fit: cover;
 }
 
+.block-pager {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: -0.2rem 0 1.5rem;
+}
+
+.block-pager a {
+  color: var(--ink);
+  font-family: var(--font-plex), monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.block-pager a:hover {
+  color: var(--blood);
+}
+
 .stamp-row,
 .author-shelf,
 .folio-stack {
