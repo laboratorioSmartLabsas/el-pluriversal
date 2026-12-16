@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AuthorLink, AuthorThumb } from "@/components/author-link";
+import { EventBill } from "@/components/event-bill";
 import { Geometry } from "@/components/geometry";
 import { PieceFigures } from "@/components/piece-figures";
 import { authorByName, authorBySlug } from "@/lib/autores";
@@ -36,6 +37,7 @@ export function PieceSheet({
   const words = piece.body.trim().split(/\s+/).filter(Boolean);
   const preview = firstWords(piece.body);
   const continues = words.length > 16;
+  const agenda = piece.section === "agenda";
   return (
     <article className="folio-sheet">
       <Geometry seed={piece.id} />
@@ -45,10 +47,14 @@ export function PieceSheet({
       <p className="folio-by">
         {author ? <AuthorThumb name={piece.authorName} slug={piece.authorSlug} photo={author.photo} /> : null}
         <AuthorLink name={piece.authorName} slug={piece.authorSlug} />
-        {piece.when && !writtenOn(piece.when) ? <span>{piece.when}</span> : null}
-        {piece.place ? <span>{piece.place}</span> : null}
+        {!agenda && piece.when && !writtenOn(piece.when) ? <span>{piece.when}</span> : null}
+        {!agenda && piece.place ? <span>{piece.place}</span> : null}
       </p>
-      {piece.image ? <img className="folio-flyer" src={piece.image} alt={`Afiche de ${piece.title}`} /> : null}
+      {agenda ? (
+        <EventBill when={piece.when} place={piece.place} image={piece.image} title={piece.title} frame="folio" />
+      ) : piece.image ? (
+        <img className="folio-flyer" src={piece.image} alt={`Afiche de ${piece.title}`} />
+      ) : null}
       <PieceFigures
         publicationId={piece.id}
         visitors={tally?.visitors ?? 0}

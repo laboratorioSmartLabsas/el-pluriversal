@@ -5,6 +5,7 @@ import { cookies } from "next/headers";
 import { Suspense } from "react";
 import { AuthorLink, AuthorThumb } from "@/components/author-link";
 import { Debate } from "@/components/debate";
+import { EventBill } from "@/components/event-bill";
 import { Geometry } from "@/components/geometry";
 import { PieceFigures } from "@/components/piece-figures";
 import { PieceTools } from "@/components/piece-tools";
@@ -78,9 +79,15 @@ async function Piece({ params }: { params: Promise<{ id: string }> }) {
       <p className="piece-meta">
         {author ? <AuthorThumb name={piece.authorName} slug={piece.authorSlug} photo={author.photo} /> : null}
         <AuthorLink name={piece.authorName} slug={piece.authorSlug} />
-        {piece.when && !piece.when.startsWith("Escrito en") ? ` · ${piece.when}` : ""}
-        {piece.place ? ` · ${piece.place}` : ""}
-        {piece.section === "agenda" ? "" : ` · ${clock.format(piece.createdAt)}`}
+        {piece.section === "agenda" ? (
+          ""
+        ) : (
+          <>
+            {piece.when && !piece.when.startsWith("Escrito en") ? ` · ${piece.when}` : ""}
+            {piece.place ? ` · ${piece.place}` : ""}
+            {` · ${clock.format(piece.createdAt)}`}
+          </>
+        )}
       </p>
       <PieceFigures
         publicationId={piece.id}
@@ -88,7 +95,11 @@ async function Piece({ params }: { params: Promise<{ id: string }> }) {
         favorites={tally?.favorites ?? null}
         shares={tally?.shares ?? null}
       />
-      {piece.image ? <img className="piece-flyer" src={piece.image} alt={`Afiche de ${piece.title}`} /> : null}
+      {piece.section === "agenda" ? (
+        <EventBill when={piece.when} place={piece.place} image={piece.image} title={piece.title} frame="piece" />
+      ) : piece.image ? (
+        <img className="piece-flyer" src={piece.image} alt={`Afiche de ${piece.title}`} />
+      ) : null}
       <div className="piece-body">{piece.body}</div>
       {piece.when.startsWith("Escrito en") ? <p className="piece-written">{piece.when}</p> : null}
       {piece.source ? (
