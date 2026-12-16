@@ -8,6 +8,7 @@ import { favoritesOf, findReader, openReader, readerCookie } from "@/lib/comunid
 export const metadata: Metadata = {
   title: "Perfil",
   robots: { index: false, follow: false },
+  alternates: { canonical: "/perfil" },
 };
 
 export default function ProfilePage() {

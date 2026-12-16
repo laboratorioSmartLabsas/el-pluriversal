@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { SectionFeed } from "@/components/section-feed";
 import { subsectionBySlug } from "@/lib/paper";
+import { publicPage } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -10,7 +11,9 @@ export async function generateMetadata({
   params: Promise<{ nota: string }>;
 }): Promise<Metadata> {
   const { nota } = await params;
-  return { title: subsectionBySlug(nota)?.title ?? "El Pluriversal" };
+  const item = subsectionBySlug(nota);
+  if (!item) return { title: "El Pluriversal" };
+  return publicPage(`/el-pluriversal/${item.slug}`, item.title);
 }
 
 export default function SubsectionPage({ params }: { params: Promise<{ nota: string }> }) {

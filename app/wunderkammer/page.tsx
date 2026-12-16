@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { SectionFeed } from "@/components/section-feed";
+import { publicPage } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Wunderkammer",
-};
+export const metadata: Metadata = publicPage("/wunderkammer", "Wunderkammer");
 
 export default function WunderkammerPage({
   searchParams,

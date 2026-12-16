@@ -10,7 +10,9 @@ import { PieceFigures } from "@/components/piece-figures";
 import { PieceTools } from "@/components/piece-tools";
 import { SeePiece } from "@/components/see-piece";
 import { authorByName, authorBySlug } from "@/lib/autores";
+import { JsonLd } from "@/components/json-ld";
 import { LOGO_IMAGE, openingFragment, paperTitle, shareMetadata } from "@/lib/compartir";
+import { articleNode } from "@/lib/seo";
 import { pieceTallies } from "@/lib/cifras";
 import { debateOf, favored, openReader, pieceById, readerCookie } from "@/lib/comunidad";
 import { SECTIONS, shelfOf } from "@/lib/paper";
@@ -38,6 +40,7 @@ export async function generateMetadata({
       path: `/p/${piece.id}`,
       image: author?.photo || LOGO_IMAGE,
       imageAlt: author?.name || piece.authorName,
+      type: "article",
     }),
   };
 }
@@ -66,6 +69,7 @@ async function Piece({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <article className="piece">
+      <JsonLd data={articleNode(piece)} />
       <SeePiece publicationId={piece.id} />
       <p className="eyebrow">{note ? `${section?.label ?? "El Pluriversal"} · ${note.title}` : (section?.label ?? "Publicación")}</p>
       <Geometry seed={piece.id} />

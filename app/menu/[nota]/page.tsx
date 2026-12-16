@@ -13,6 +13,7 @@ import { blockHref, blockSlice } from "@/lib/bloque";
 import { piecesIn } from "@/lib/comunidad";
 import { openSession, sessionCookie } from "@/lib/maestro";
 import { libraryBySlug } from "@/lib/paper";
+import { publicPage } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -20,7 +21,9 @@ export async function generateMetadata({
   params: Promise<{ nota: string }>;
 }): Promise<Metadata> {
   const { nota } = await params;
-  return { title: libraryBySlug(nota)?.title ?? "Biblioteca" };
+  const item = libraryBySlug(nota);
+  if (!item) return { title: "Biblioteca" };
+  return publicPage(`/menu/${item.slug}`, item.title);
 }
 
 export default function LibraryPage({

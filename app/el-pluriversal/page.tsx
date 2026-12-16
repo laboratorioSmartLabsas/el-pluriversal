@@ -8,11 +8,10 @@ import { PieceStack } from "@/components/piece-sheet";
 import { StickyNotes } from "@/components/sticky-notes";
 import { loosePieces } from "@/lib/comunidad";
 import { SUBSECTIONS } from "@/lib/paper";
+import { publicPage } from "@/lib/seo";
 import { openSession, sessionCookie } from "@/lib/maestro";
 
-export const metadata: Metadata = {
-  title: "El Pluriversal",
-};
+export const metadata: Metadata = publicPage("/el-pluriversal", "El Pluriversal");
 
 export default function ElPluriversalPage() {
   return (

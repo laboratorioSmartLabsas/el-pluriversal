@@ -9,10 +9,9 @@ import { StickyNotes } from "@/components/sticky-notes";
 import { loosePieces } from "@/lib/comunidad";
 import { openSession, sessionCookie } from "@/lib/maestro";
 import { LIBRARY } from "@/lib/paper";
+import { publicPage } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Biblioteca",
-};
+export const metadata: Metadata = publicPage("/menu", "Biblioteca");
 
 export default function MenuPage() {
   return (

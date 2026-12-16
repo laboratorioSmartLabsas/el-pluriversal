@@ -5,6 +5,7 @@ import { MaestroDesk } from "@/components/maestro-desk";
 export const metadata: Metadata = {
   title: "Maestro",
   robots: { index: false, follow: false },
+  alternates: { canonical: "/maestro" },
 };
 
 export default function MaestroPage() {

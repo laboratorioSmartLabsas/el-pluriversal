@@ -34,17 +34,22 @@ export function shareMetadata(input: {
   imageAlt: string;
   width?: number;
   height?: number;
+  type?: "website" | "article";
 }): Metadata {
   const image = absoluteAsset(input.image);
   return {
     description: input.description,
+    alternates: {
+      canonical: input.path,
+      types: { "text/plain": "/llms.txt" },
+    },
     openGraph: {
       title: input.headline,
       description: input.description,
       url: `${SITE_ORIGIN}${input.path}`,
       siteName: "El Pluriversal",
       locale: "es_CO",
-      type: "website",
+      type: input.type ?? "website",
       images: [
         {
           url: image,

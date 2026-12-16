@@ -8,6 +8,7 @@ import { mailbox, openReader, readerCookie } from "@/lib/comunidad";
 export const metadata: Metadata = {
   title: "Mensajes",
   robots: { index: false, follow: false },
+  alternates: { canonical: "/mensajes" },
 };
 
 const clock = new Intl.DateTimeFormat("es-CO", {

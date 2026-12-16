@@ -3,10 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { AuthorShare } from "@/components/author-share";
+import { JsonLd } from "@/components/json-ld";
 import { PieceStack } from "@/components/piece-sheet";
 import { authorBySlug, bioParagraphs } from "@/lib/autores";
 import { openingFragment, paperTitle, shareMetadata } from "@/lib/compartir";
 import { piecesByAuthor } from "@/lib/comunidad";
+import { personNode } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -45,6 +47,7 @@ async function Author({ params }: { params: Promise<{ slug: string }> }) {
 
   return (
     <article className="hold author-page">
+      <JsonLd data={personNode(author)} />
       <p className="eyebrow">Biblioteca de autores</p>
       <img src={author.photo} alt="" />
       <div className="author-heading">
