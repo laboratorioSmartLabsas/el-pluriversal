@@ -2003,7 +2003,7 @@ button.energy-button:hover {
   display: grid;
   grid-template-columns: minmax(7.2rem, 0.92fr) minmax(0, 1.15fr);
   gap: 0.7rem 1rem;
-  align-items: center;
+  align-items: start;
   width: 100%;
   min-width: 0;
   margin: 0.15rem 0 0.35rem;
@@ -2072,6 +2072,53 @@ button.energy-button:hover {
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: 0;
+}
+
+.event-share {
+  display: grid;
+  justify-items: stretch;
+  gap: 0.4rem;
+  width: 100%;
+  min-width: 0;
+  margin-top: 0.15rem;
+}
+
+.event-share > button {
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid var(--ink);
+  background: var(--blood);
+  color: var(--cream);
+  font-family: var(--font-plex), monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: normal;
+  padding: 0.55rem 0.7rem;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.event-share > button:hover {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.event-share .share-panel {
+  width: 100%;
+  min-width: 0;
+}
+
+.event-share .share-panel button {
+  max-width: 100%;
+  white-space: normal;
+}
+
+.event-share span {
+  font-family: var(--font-plex), monospace;
+  font-size: 0.68rem;
 }
 
 .piece-written {
@@ -2503,6 +2550,7 @@ button.energy-button:hover {
   .account-bar,
   .piece-tools,
   .author-share,
+  .event-share,
   .debate,
   .composer {
     display: none;

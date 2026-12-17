@@ -51,7 +51,14 @@ export function PieceSheet({
         {!agenda && piece.place ? <span>{piece.place}</span> : null}
       </p>
       {agenda ? (
-        <EventBill when={piece.when} place={piece.place} image={piece.image} title={piece.title} frame="folio" />
+        <EventBill
+          when={piece.when}
+          place={piece.place}
+          image={piece.image}
+          title={piece.title}
+          frame="folio"
+          shareId={piece.id}
+        />
       ) : piece.image ? (
         <img className="folio-flyer" src={piece.image} alt={`Afiche de ${piece.title}`} />
       ) : null}

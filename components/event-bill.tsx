@@ -1,3 +1,5 @@
+import { EventShare } from "@/components/event-share";
+
 function splitWhen(when: string) {
   const match = when.trim().match(/^(.*?)(?:,\s+)(\d{1,2}:\d{2}\s*(?:a\.\s*m\.|p\.\s*m\.|am|pm))\s*$/i);
   if (!match) return { date: when.trim(), time: "" };
@@ -10,12 +12,14 @@ export function EventBill({
   image,
   title,
   frame,
+  shareId = "",
 }: {
   when: string;
   place: string;
   image?: string;
   title: string;
   frame: "folio" | "piece";
+  shareId?: string;
 }) {
   const { date, time } = splitWhen(when);
   if (!date && !time && !place && !image) return null;
@@ -44,6 +48,11 @@ export function EventBill({
               {place}
             </p>
           ) : null}
+          {shareId ? <EventShare publicationId={shareId} title={title} /> : null}
+        </div>
+      ) : shareId ? (
+        <div className="event-facts">
+          <EventShare publicationId={shareId} title={title} />
         </div>
       ) : null}
     </div>
