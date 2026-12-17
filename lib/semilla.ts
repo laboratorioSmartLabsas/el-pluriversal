@@ -44,7 +44,7 @@ Informado por: El pluriversal`,
   {
     id: "poema-anominal-mirada",
     section: "biblioteca",
-    title: "Poema Anominal",
+    title: "Anominal",
     body: `Cada mirada más roja
 inclina
 a quien padece de hermosura.`,
@@ -59,7 +59,7 @@ a quien padece de hermosura.`,
   {
     id: "poema-anominal-ayer",
     section: "biblioteca",
-    title: "Poema Anominal",
+    title: "Anominal",
     body: `Arranca de mi ayer
 el presente
 que vive atrapado
