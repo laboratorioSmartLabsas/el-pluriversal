@@ -1092,7 +1092,7 @@ button.energy-button:hover {
 
 .author-heading {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem 1rem;
   margin: 0 0 0.8rem;
@@ -2506,8 +2506,8 @@ button.energy-button:hover {
 
 .author-page > img {
   width: min(16rem, 100%);
-  aspect-ratio: 1;
-  object-fit: cover;
+  height: auto;
+  margin: 0 0 1rem;
   border: 2px solid var(--ink);
   box-shadow: 6px 6px 0 var(--blood);
 }
@@ -2537,6 +2537,10 @@ button.energy-button:hover {
   .latest-window,
   .author-shelf article {
     grid-template-columns: 1fr;
+  }
+
+  .author-heading {
+    flex-wrap: wrap;
   }
 
   .author-shelf img {

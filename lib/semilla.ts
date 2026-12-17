@@ -201,6 +201,42 @@ Leen Carlos Ortiz, Filio Carmona, Adriana Aguirre, Marbin Barros, Natalia Gómez
     createdAt: Date.UTC(2026, 11, 16, 20, 13, 0),
     updatedAt: Date.UTC(2026, 11, 16, 20, 13, 0),
   },
+  {
+    id: "anominal-pupitre",
+    section: "wunderkammer",
+    title: "Anominal",
+    body: `y con lo que voy tamizando, voy tapizando  mi pupitre...
+A media luna por sembrar en estecrudo año;  y los hilos por seguir, elucubrando entre decires del SIR cruzando tamices, y ojalá los que oyen, entiendan el oír con y HOÝR ..
+y que los arcos producidos ocurran en voz más allá de los arcos iris,; entonces vendremos los ocurrentes a cautivar
+se va diciembre queda su media luna por servirnos y así la cosecha aumentará en este año del niño crudo encontrándonos con lo que está por llegar;
+hoy seremos con voz, hoy cerremos con vos, y no es el porvenir,  sino el POR LLEGAR, por legar lo legal a los Legos también; y los de lejos VENDRÁN hilos ya no nos conducirán... SIEMBRO esta semilla si te gusta ... échale aguita por favor... y una gracia te será concedida…`,
+    authorName: "Hector Hernan Hurtado Botero",
+    authorSlug: "hector-hernan-hurtado-botero",
+    when: "",
+    place: "",
+    subsection: "",
+    createdAt: Date.UTC(2026, 11, 17, 16, 39, 0),
+    updatedAt: Date.UTC(2026, 11, 17, 16, 39, 0),
+  },
+  {
+    id: "anominal-mediodia",
+    section: "wunderkammer",
+    title: "Anominal",
+    body: `Mediodía nace la tarde a partir de ahora las sombras para el otro lado van haciendo mi risa aún no se desboca quiero adquirir la velocidad del vocante o desbocadora la risa es un triunfo y es también la distancia que hay entre lo mental y lo corre racional destemplar el ritmo existencial que traía el Oriente regidor ahora externaré mis emociones vaciándolas a presión variable lo que embolsando tenía ganas de ganarle al miedo ya no tarda más la tarde soñada le quito la tilde o virguliña la ñ y lago sonada sonada ya da lo que tienes no lo guardes más…
+Al arma grita el vigía, cuando viene la chusma; y suena encendida en ambulancias, repletas de ansias.
+No se sí esto es cursi o algún sabiondo lo leerá, sabiendo romper la distancia entre voz propia y letra propia, pero pía aún.
+Hay otros mundos, pero todos están en este, dijo tocándose la testa como si fuera ese cabezal del hacer~nacer al ser que quiere entender que es sopla mar, para estar.
+En qué hora eres, cuando recuerdas a era con H, H~ERA y sin sinceRarse lo suficiente tu unidad crecerá y lo que Hera fue, es tan cerca de Zeus y nuestros deseos.
+Quedé que está creando creía que quede en mi letra favorita y la desnude naciéndola voz otra vez, otra voz volviendo a salir de ese silo vas repleta al~lado de signos convertidos en la letra muda que también la llamaron  comodín..
+El habla pasó por  babel y Abel  el ave él que habla cuántas serán sus voces necesarias para encontrar y dar frutos diarios cuando encontró una múcura para cargar sus aguas desde cabecera del río donde aún corre limpia.`,
+    authorName: "Hector Hernan Hurtado Botero",
+    authorSlug: "hector-hernan-hurtado-botero",
+    when: "",
+    place: "",
+    subsection: "",
+    createdAt: Date.UTC(2026, 11, 17, 16, 40, 0),
+    updatedAt: Date.UTC(2026, 11, 17, 16, 40, 0),
+  },
 ] as const;
 
 export function firstWords(text: string, count = 16) {

@@ -56,6 +56,15 @@ No es una historia terminada. Es una conciencia en permanente transformación…
     bio: "Yo no soy el que se queda, soy el que está cuando está y cuando parte se va. Soy centauro y némesis de todos los Atilas, donde poso mi pie crecen flores. Anfitrión terrestre de El Pluriversal. Autor de: Guía de bolsillo para viajar en el tiempo y el espacio 2025.",
     createdAt: Date.UTC(2026, 11, 13, 23, 45, 0),
   },
+  {
+    slug: "hector-hernan-hurtado-botero",
+    name: "Hector Hernan Hurtado Botero",
+    photo: "/autores/hector-hernan-hurtado-botero.png",
+    bio: `Puedo ser poeta. Buscando al H oral y siendo uno conectar con d´os.
+
+Y re~sucitar voces ricas, hoý. Urgen tanques de Paz para conquistar la lengua que escriba hable y demuestre que no soy menos de lo que parezco`,
+    createdAt: Date.UTC(2026, 11, 17, 16, 38, 0),
+  },
 ] as const;
 
 export type Author = (typeof AUTHORS)[number];
