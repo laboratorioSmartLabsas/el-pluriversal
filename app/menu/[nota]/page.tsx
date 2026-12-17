@@ -67,7 +67,10 @@ async function Library({
 async function AuthorLibrary({ page }: { page?: string }) {
   const maestro = await openSession((await cookies()).get(sessionCookie.name)?.value);
   const pieces = await piecesIn("biblioteca", "biblioteca-de-autores");
-  const authors = blockSlice([...AUTHORS], page);
+  const authors = blockSlice(
+    [...AUTHORS].sort((a, b) => b.createdAt - a.createdAt),
+    page,
+  );
   const path = "/menu/biblioteca-de-autores";
   return (
     <article className="hold">

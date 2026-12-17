@@ -15,7 +15,7 @@ function kindOf(piece: Publication) {
 }
 
 export function ClassifiedBoard({ pieces }: { pieces: Publication[] }) {
-  const ordered = [...pieces].sort((a, b) => a.createdAt - b.createdAt);
+  const ordered = [...pieces].sort((a, b) => b.createdAt - a.createdAt);
   return (
     <ul className="classifieds">
       {ordered.map((piece) => {
