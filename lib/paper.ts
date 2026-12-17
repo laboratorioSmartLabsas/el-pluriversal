@@ -13,7 +13,7 @@ export const SECTIONS = [
 ] as const;
 
 export const SUBSECTIONS = [
-  { slug: "diario", title: "Diario" },
+  { slug: "clasificados", title: "Clasificados" },
   { slug: "documentos-desclasificados", title: "Documentos desclasificados" },
   { slug: "el-evangelio-segun-yo", title: "El evangelio según yo" },
   { slug: "informes-desde-el-frente", title: "Informes desde el frente" },

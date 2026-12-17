@@ -7,7 +7,9 @@ export async function POST(request: Request) {
   if (!sameOrigin(request)) return NextResponse.json({ ok: false }, { status: 403 });
   if (!(await maestroFrom(request))) return NextResponse.json({ ok: false }, { status: 401 });
   const raw = await request.text();
-  if (raw.length > 20000) return NextResponse.json({ ok: false }, { status: 413 });
+  if (raw.length > 1_600_000) {
+    return NextResponse.json({ ok: false, error: "La imagen es demasiado pesada." }, { status: 413 });
+  }
   let body: {
     section?: unknown;
     title?: unknown;
@@ -17,6 +19,7 @@ export async function POST(request: Request) {
     when?: unknown;
     place?: unknown;
     subsection?: unknown;
+    image?: unknown;
   };
   try {
     body = JSON.parse(raw) as typeof body;
@@ -33,9 +36,13 @@ export async function POST(request: Request) {
       when: String(body.when ?? ""),
       place: String(body.place ?? ""),
       subsection: String(body.subsection ?? ""),
+      image: String(body.image ?? ""),
     });
     return NextResponse.json({ ok: true, id: piece.id });
   } catch {
-    return NextResponse.json({ ok: false, error: "Falta el título, el texto, el autor o la nota." }, { status: 400 });
+    return NextResponse.json(
+      { ok: false, error: "Falta el título, el texto o la imagen, el autor o la nota." },
+      { status: 400 },
+    );
   }
 }

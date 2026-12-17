@@ -9,8 +9,8 @@ export const PAPER_SUMMARY =
 
 const PAGES: Record<string, string> = {
   "/el-pluriversal":
-    "La sección del periódico: diario, documentos desclasificados, el evangelio según yo e informes desde el frente.",
-  "/el-pluriversal/diario": "Diario de El Pluriversal.",
+    "La sección del periódico: clasificados, documentos desclasificados, el evangelio según yo e informes desde el frente.",
+  "/el-pluriversal/clasificados": "Clasificados de El Pluriversal.",
   "/el-pluriversal/documentos-desclasificados": "Documentos desclasificados del periódico.",
   "/el-pluriversal/el-evangelio-segun-yo": "El evangelio según yo.",
   "/el-pluriversal/informes-desde-el-frente": "Informes desde el frente.",

@@ -202,6 +202,14 @@ function cleanText(value: unknown, max: number) {
   return value.replace(/\u0000/g, "").trim().slice(0, max);
 }
 
+function cleanNoticeImage(value: unknown) {
+  if (typeof value !== "string" || value.trim() === "") return "";
+  const image = value.replace(/\s/g, "");
+  if (image.length > 1_400_000) return null;
+  if (!/^data:image\/(jpeg|png|webp);base64,[a-z0-9+/=]+$/i.test(image)) return null;
+  return image;
+}
+
 function cleanPhoto(value: unknown) {
   if (typeof value !== "string" || value === "") return "";
   if (value.length > 60000) return null;
@@ -412,17 +420,22 @@ export function publishPiece(input: {
   when: string;
   place: string;
   subsection: string;
+  image?: string;
 }) {
   const section = sectionKey(input.section);
   const title = cleanText(input.title, 140);
   const body = cleanText(input.body, 8000);
+  const image = cleanNoticeImage(input.image);
   const subsection =
     section === "el-pluriversal"
       ? (subsectionBySlug(input.subsection)?.slug ?? "")
       : section === "biblioteca"
         ? (libraryBySlug(input.subsection)?.slug ?? "")
         : "";
-  if (!section || !title || !body) return Promise.reject(new Error("pieza"));
+  if (image === null || !section || !title) return Promise.reject(new Error("pieza"));
+  if (!body && !(section === "el-pluriversal" && subsection === "clasificados" && image)) {
+    return Promise.reject(new Error("pieza"));
+  }
   const author = authorBySlug(input.authorSlug) ?? authorByName(input.authorName);
   if ((section === "el-pluriversal" || section === "biblioteca") && !subsection) {
     return Promise.reject(new Error("pieza"));
@@ -440,6 +453,7 @@ export function publishPiece(input: {
       authorSlug: author.slug,
       when: section === "agenda" ? cleanText(input.when, 80) : "",
       place: section === "agenda" ? cleanText(input.place, 120) : "",
+      ...(subsection === "clasificados" && image ? { image } : {}),
       subsection,
       createdAt: now,
       updatedAt: now,

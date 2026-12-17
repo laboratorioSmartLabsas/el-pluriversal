@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { cookies } from "next/headers";
+import { ClassifiedBoard } from "@/components/classified-board";
 import { Composer } from "@/components/composer";
 import { EnergyGate } from "@/components/energy-gate";
 import { PieceStack } from "@/components/piece-sheet";
@@ -29,20 +30,25 @@ export async function SectionFeed({
   const block = paged ? blockSlice(all, page) : { page: 1, pages: 1, items: all };
   const pieces = block.items;
   const agenda = section === "agenda";
+  const classified = subsection === "clasificados";
   const note = subsection ? shelfOf(subsection) : null;
 
   return (
-    <article className="hold">
+    <article className={classified ? "hold classified-page" : "hold"}>
       <p className="eyebrow">{note ? note.parentLabel : agenda ? "Agenda" : "Sección"}</p>
       <h1 className={title.includes(" ") ? undefined : "one-line"}>{title}</h1>
       {pieces.length === 0 ? (
         <p>
-          {note
-            ? note.empty
-            : agenda
-              ? "Todavía no hay eventos. Cuando se cree uno, quienes tengan usuario reciben el aviso."
-              : "Esta sección todavía no circula. Por ahora el periódico abre en el manifiesto. Estamos juntando la energía."}
+          {classified
+            ? "Todavía no hay avisos. Cuando se publique una imagen, un texto, o las dos cosas, el aviso entra en esta página."
+            : note
+              ? note.empty
+              : agenda
+                ? "Todavía no hay eventos. Cuando se cree uno, quienes tengan usuario reciben el aviso."
+                : "Esta sección todavía no circula. Por ahora el periódico abre en el manifiesto. Estamos juntando la energía."}
         </p>
+      ) : classified ? (
+        <ClassifiedBoard pieces={pieces} />
       ) : (
         <div id="bloque">
           <PieceStack pieces={pieces} />
