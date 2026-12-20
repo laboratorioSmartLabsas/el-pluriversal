@@ -136,7 +136,12 @@ export function Composer({
       ) : null}
       <label>
         Autor
-        <select name="authorSlug" required defaultValue={AUTHORS[0].slug}>
+        <select
+          name="authorSlug"
+          required
+          key={classified ? "aviso" : "texto"}
+          defaultValue={classified ? "pluriversal" : AUTHORS[0].slug}
+        >
           {AUTHORS.map((author) => (
             <option key={author.slug} value={author.slug}>
               {author.name}

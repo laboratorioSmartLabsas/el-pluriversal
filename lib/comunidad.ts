@@ -436,7 +436,11 @@ export function publishPiece(input: {
   if (!body && !(section === "el-pluriversal" && subsection === "clasificados" && image)) {
     return Promise.reject(new Error("pieza"));
   }
-  const author = authorBySlug(input.authorSlug) ?? authorByName(input.authorName);
+  const classified = section === "el-pluriversal" && subsection === "clasificados";
+  const author =
+    authorBySlug(input.authorSlug) ??
+    authorByName(input.authorName) ??
+    (classified ? authorBySlug("pluriversal") : null);
   if ((section === "el-pluriversal" || section === "biblioteca") && !subsection) {
     return Promise.reject(new Error("pieza"));
   }

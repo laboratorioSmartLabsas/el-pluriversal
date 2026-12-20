@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { AUTHORS } from "@/lib/autores";
 import { enrolledReaders, everyPiece } from "@/lib/comunidad";
 import { readStats } from "@/lib/visitas";
 
@@ -37,26 +38,12 @@ function CountRow({
   );
 }
 
-function activeAuthors(pieces: { authorSlug?: string; authorName: string }[]) {
-  const ids = new Set<string>();
-  for (const piece of pieces) {
-    const slug = piece.authorSlug?.trim();
-    if (slug) {
-      ids.add(slug);
-      continue;
-    }
-    const name = piece.authorName.trim().toLocaleLowerCase("es");
-    if (name) ids.add(`nombre:${name}`);
-  }
-  return ids.size;
-}
-
 async function LiveCounts() {
   try {
     const [pieces, stats, readers] = await Promise.all([everyPiece(), readStats(), enrolledReaders()]);
     return (
       <CountRow
-        authors={number.format(activeAuthors(pieces))}
+        authors={number.format(AUTHORS.length)}
         visitors={number.format(stats.visitors)}
         pieces={number.format(pieces.length)}
         subscribers={number.format(readers.length)}
