@@ -279,6 +279,20 @@ El habla pasó por  babel y Abel  el ave él que habla cuántas serán sus voces
     createdAt: Date.UTC(2026, 11, 17, 17, 9, 0),
     updatedAt: Date.UTC(2026, 11, 17, 17, 9, 0),
   },
+  {
+    id: "bien-venidos-es-pero-pues",
+    section: "el-pluriversal",
+    title: "Bien venid@s ¡es.pero pues!",
+    body: "",
+    authorName: "Pluriversal",
+    authorSlug: "pluriversal",
+    when: "",
+    place: "",
+    image: "/clasificados/bien-venidos-es-pero-pues.jpg",
+    subsection: "clasificados",
+    createdAt: Date.UTC(2026, 11, 20, 6, 36, 0),
+    updatedAt: Date.UTC(2026, 11, 20, 6, 36, 0),
+  },
 ] as const;
 
 export function firstWords(text: string, count = 16) {
