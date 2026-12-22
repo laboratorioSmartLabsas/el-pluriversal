@@ -293,6 +293,20 @@ El habla pasó por  babel y Abel  el ave él que habla cuántas serán sus voces
     createdAt: Date.UTC(2026, 11, 20, 6, 36, 0),
     updatedAt: Date.UTC(2026, 11, 20, 6, 36, 0),
   },
+  {
+    id: "erijan-bien-por-sabor-a-dos",
+    section: "el-pluriversal",
+    title: "¡Erijan bien por sabor a dos!",
+    body: "",
+    authorName: "Pluriversal",
+    authorSlug: "pluriversal",
+    when: "",
+    place: "",
+    image: "/clasificados/erijan-bien-por-sabor-a-dos.jpg",
+    subsection: "clasificados",
+    createdAt: Date.UTC(2026, 11, 22, 14, 41, 0),
+    updatedAt: Date.UTC(2026, 11, 22, 14, 41, 0),
+  },
 ] as const;
 
 export function firstWords(text: string, count = 16) {
