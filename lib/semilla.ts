@@ -307,6 +307,20 @@ El habla pasó por  babel y Abel  el ave él que habla cuántas serán sus voces
     createdAt: Date.UTC(2026, 11, 22, 14, 41, 0),
     updatedAt: Date.UTC(2026, 11, 22, 14, 41, 0),
   },
+  {
+    id: "lo-dice-ella-con-su-propia-vos",
+    section: "el-pluriversal",
+    title: "Lo dice ella con su propia vos",
+    body: "",
+    authorName: "Inocencio Chinca",
+    authorSlug: "inocencio-chinca",
+    when: "",
+    place: "",
+    image: "/clasificados/lo-dice-ella-con-su-propia-vos.jpg",
+    subsection: "clasificados",
+    createdAt: Date.UTC(2026, 11, 22, 15, 13, 0),
+    updatedAt: Date.UTC(2026, 11, 22, 15, 13, 0),
+  },
 ] as const;
 
 export function firstWords(text: string, count = 16) {
