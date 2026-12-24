@@ -321,6 +321,23 @@ El habla pasó por  babel y Abel  el ave él que habla cuántas serán sus voces
     createdAt: Date.UTC(2026, 11, 22, 15, 13, 0),
     updatedAt: Date.UTC(2026, 11, 22, 15, 13, 0),
   },
+  {
+    id: "prologo-coprologico-sin-cuerpo-logico",
+    section: "wunderkammer",
+    title: "Prólogo coproLógico sin cuerpo lógico",
+    body: `…IA continuación: Amán era de COP ancestranal no tengo horario. y amén era de punk.
+ Lectoescritura oral para ser lecto escuchada orejavisual mente y celos damos en: And dress dos, uno: ¡tiempo!
+Así empieza este preparado producto parado por pura paja o por pala voraz que cava palabras pájaras que vuelan en voz, para ver si por fin NO damos arroz al que no raja ni presta el hacha. les amo mucho muchachas y muchachos no machos que estoy seguro que son muchos, Mú, Chao beso…`,
+    authorName: "Mad Dha",
+    authorSlug: "mad-dha",
+    when: "",
+    place: "",
+    subsection: "",
+    source: "Insisto, esto no es poesía",
+    sourceYear: "2027",
+    createdAt: Date.UTC(2026, 11, 24, 9, 26, 0),
+    updatedAt: Date.UTC(2026, 11, 24, 9, 26, 0),
+  },
 ] as const;
 
 export function firstWords(text: string, count = 16) {
