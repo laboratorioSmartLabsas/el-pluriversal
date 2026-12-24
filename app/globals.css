@@ -2668,6 +2668,14 @@ button.energy-button:hover {
   margin-top: 0.45rem;
 }
 
+.author-shelf .author-bio p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 7;
+  overflow: hidden;
+  white-space: pre-line;
+}
+
 .folio-continues {
   white-space: nowrap;
 }

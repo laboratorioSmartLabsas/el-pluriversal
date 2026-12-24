@@ -8,7 +8,7 @@ import { EnergyGate } from "@/components/energy-gate";
 import { PieceStack } from "@/components/piece-sheet";
 import { SectionFeed } from "@/components/section-feed";
 import { BlockPager } from "@/components/block-pager";
-import { AUTHORS, bioPreview } from "@/lib/autores";
+import { AUTHORS } from "@/lib/autores";
 import { blockHref, blockSlice } from "@/lib/bloque";
 import { piecesIn } from "@/lib/comunidad";
 import { openSession, sessionCookie } from "@/lib/maestro";
@@ -88,9 +88,7 @@ async function AuthorLibrary({ page }: { page?: string }) {
                   <Link href={`/autor/${author.slug}`}>{author.name}</Link>
                 </h2>
                 <div className="author-bio">
-                  {bioPreview(author.bio).map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                  ))}
+                  <p>{author.bio}</p>
                 </div>
                 <Link href={`/autor/${author.slug}`} className="folio-more">
                   ver más

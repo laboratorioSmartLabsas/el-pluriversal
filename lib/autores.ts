@@ -123,15 +123,3 @@ export function bioParagraphs(bio: string) {
     .map((paragraph) => paragraph.trim())
     .filter(Boolean);
 }
-
-export function bioPreview(bio: string) {
-  const paragraphs = bioParagraphs(bio);
-  const shown: string[] = [];
-  let length = 0;
-  for (const paragraph of paragraphs) {
-    if (shown.length > 0 && length + paragraph.length > 280) break;
-    shown.push(paragraph);
-    length += paragraph.length;
-  }
-  return shown;
-}
