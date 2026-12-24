@@ -2653,6 +2653,7 @@ button.energy-button:hover {
 
 .author-bio p {
   margin: 0;
+  white-space: pre-line;
 }
 
 .author-bio p + p {

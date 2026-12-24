@@ -65,6 +65,45 @@ No es una historia terminada. Es una conciencia en permanente transformación…
 Y re~sucitar voces ricas, hoý. Urgen tanques de Paz para conquistar la lengua que escriba hable y demuestre que no soy menos de lo que parezco`,
     createdAt: Date.UTC(2026, 11, 17, 16, 38, 0),
   },
+  {
+    slug: "mad-dha",
+    name: "Mad Dha",
+    photo: "/autores/mad-dha.jpg",
+    bio: `Soy el loco Da,
+por que el loco DA
+da sin mediDA,
+o estoy Mad.
+para que se oriente mejor,
+soy sur,
+y nomine a perder
+si usted no vino a prender
+no maga perder el tiemplo de MI,
+Él me DA para que yo recite,
+me volví Maddah para que en mi se re cite
+la vieja palabra, una nueva horma,
+sin forma ni norma, pero,
+que suene nor.MAL
+(o por lo menos eso intiento)
+aprieto el intestino
+llevo el meddhahí
+por que el pique de la vida me dá,
+ají, así, ahí… caí
+justo en la agalla llagaDÁ
+para que yo re suscite
+las viejas lenguas
+deslenguadas, alejadas, escondidas como bandidas.
+no estoy seguro si existo pero insisto en hacerlo,
+¡por eso iNSiXTO!
+¡aunque sea sólo en parábolas!
+por rezo Pará bolas:
+yo enloquecí pero si me mantengo cuerdo
+es por que me acuerdo a que vine,
+re cuerdo
+que lo que ha hecho mí por YO es mucho,
+de acuerdo con eso les extiendo mi loco
+que es tal vez el menos cuerdo que recuerdo.`,
+    createdAt: Date.UTC(2026, 11, 24, 9, 13, 0),
+  },
 ] as const;
 
 export type Author = (typeof AUTHORS)[number];
