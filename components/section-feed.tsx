@@ -6,6 +6,7 @@ import { EnergyGate } from "@/components/energy-gate";
 import { PieceStack } from "@/components/piece-sheet";
 import { BlockPager } from "@/components/block-pager";
 import { blockHref, blockSlice } from "@/lib/bloque";
+import { piecesByPoints } from "@/lib/cifras";
 import { piecesIn } from "@/lib/comunidad";
 import { openSession, sessionCookie } from "@/lib/maestro";
 import { shelfOf, type SectionKey } from "@/lib/paper";
@@ -26,8 +27,10 @@ export async function SectionFeed({
   path?: string;
 }) {
   const maestro = await openSession((await cookies()).get(sessionCookie.name)?.value);
-  const all = await piecesIn(section, subsection);
-  const block = paged ? blockSlice(all, page) : { page: 1, pages: 1, items: all };
+  const listed = await piecesIn(section, subsection);
+  const ranked =
+    section === "wunderkammer" || subsection === "biblioteca-general" ? await piecesByPoints(listed) : listed;
+  const block = paged ? blockSlice(ranked, page) : { page: 1, pages: 1, items: ranked };
   const pieces = block.items;
   const agenda = section === "agenda";
   const classified = subsection === "clasificados";

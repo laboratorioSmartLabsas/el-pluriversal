@@ -9,6 +9,22 @@ export type PieceTally = {
 
 const empty = (): PieceTally => ({ visitors: null, favorites: null, shares: null });
 
+export function pieceScore(tally: PieceTally | undefined) {
+  const visitors = tally?.visitors ?? 0;
+  const favorites = tally?.favorites ?? 0;
+  const shares = tally?.shares ?? 0;
+  return visitors + favorites * 3 + shares * 3;
+}
+
+export async function piecesByPoints<T extends { id: string; createdAt: number }>(pieces: T[]) {
+  const tallies = await pieceTallies(pieces.map((piece) => piece.id));
+  return [...pieces].sort((a, b) => {
+    const diff = pieceScore(tallies.get(b.id)) - pieceScore(tallies.get(a.id));
+    if (diff !== 0) return diff;
+    return b.createdAt - a.createdAt;
+  });
+}
+
 export async function pieceTallies(ids: string[]) {
   const wanted = [...new Set(ids)];
   const tallies = new Map<string, PieceTally>();
