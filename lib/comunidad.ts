@@ -35,6 +35,7 @@ export type Publication = {
   subsection: string;
   source?: string;
   sourceYear?: string;
+  credit?: string;
   createdAt: number;
   updatedAt: number;
 };

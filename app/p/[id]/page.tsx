@@ -109,6 +109,7 @@ async function Piece({ params }: { params: Promise<{ id: string }> }) {
       ) : null}
       <PieceBody body={piece.body} />
       {piece.when.startsWith("Escrito en") ? <p className="piece-written">{piece.when}</p> : null}
+      {piece.credit ? <p className="piece-source">{piece.credit}</p> : null}
       {piece.source ? (
         <p className="piece-source">
           Tomado del libro <cite>{piece.source}</cite>

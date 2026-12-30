@@ -95,6 +95,7 @@ export function PieceSheet({
         )}
       </p>
       {writtenOn(piece.when) ? <p className="piece-written">{piece.when}</p> : null}
+      {piece.credit ? <p className="piece-source">{piece.credit}</p> : null}
       {plain ? figures : null}
     </article>
   );
