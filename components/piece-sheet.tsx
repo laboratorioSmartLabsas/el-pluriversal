@@ -52,7 +52,7 @@ export function PieceSheet({
   );
   return (
     <article className={plain ? "folio-sheet folio-plain" : "folio-sheet"}>
-      <ScoreMark value={pieceScore(tally)} />
+      <ScoreMark value={pieceScore(tally)} publicationId={piece.id} shares={tally?.shares ?? 0} />
       {plain ? null : <Geometry seed={piece.id} />}
       <h2>
         <Link href={`/p/${piece.id}`}>{piece.title}</Link>

@@ -78,7 +78,7 @@ async function Piece({ params }: { params: Promise<{ id: string }> }) {
     <article className="piece">
       <JsonLd data={articleNode(piece)} />
       <SeePiece publicationId={piece.id} />
-      <ScoreMark value={pieceScore(tally)} />
+      <ScoreMark value={pieceScore(tally)} publicationId={piece.id} shares={tally?.shares ?? 0} />
       <p className="eyebrow">{note ? `${section?.label ?? "El Pluriversal"} · ${note.title}` : (section?.label ?? "Publicación")}</p>
       <Geometry seed={piece.id} />
       <PieceTools publicationId={piece.id} title={piece.title} favored={saved} loggedIn={Boolean(userId)} />

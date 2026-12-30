@@ -94,6 +94,13 @@ export type ShareTally = {
   updatedAt: number;
 };
 
+export type ShareMark = {
+  id: string;
+  publicationId: string;
+  actorId: string;
+  createdAt: number;
+};
+
 type Doc = {
   users: Reader[];
   publications: Publication[];
@@ -103,6 +110,7 @@ type Doc = {
   favorites: Favorite[];
   resets?: PasswordReset[];
   shares?: ShareTally[];
+  shareMarks?: ShareMark[];
 };
 
 const empty = (): Doc => ({
@@ -114,6 +122,7 @@ const empty = (): Doc => ({
   favorites: [],
   resets: [],
   shares: [],
+  shareMarks: [],
 });
 
 function isDoc(value: unknown): value is Doc {
@@ -147,6 +156,23 @@ function mergeShares(left: ShareTally[] = [], right: ShareTally[] = []) {
   return [...map.values()];
 }
 
+function mergeShareMarks(left: ShareMark[] = [], right: ShareMark[] = []) {
+  const map = new Map<string, ShareMark>();
+  for (const item of [...left, ...right]) {
+    if (!item || typeof item.publicationId !== "string" || typeof item.actorId !== "string") continue;
+    const publicationId = item.publicationId.slice(0, 80);
+    const actorId = item.actorId.slice(0, 80);
+    if (!publicationId || !actorId) continue;
+    const id = `${publicationId}:${actorId}`;
+    const createdAt = typeof item.createdAt === "number" ? item.createdAt : 0;
+    const previous = map.get(id);
+    if (!previous || createdAt < previous.createdAt) {
+      map.set(id, { id, publicationId, actorId, createdAt });
+    }
+  }
+  return [...map.values()];
+}
+
 function newer<T extends { id: string; updatedAt: number }>(items: T[]) {
   const map = new Map<string, T>();
   for (const item of items) {
@@ -171,6 +197,7 @@ const archivo = createArchivo<Doc>({
     favorites: newer([...remote.favorites, ...local.favorites]),
     resets: newer([...(remote.resets ?? []), ...(local.resets ?? [])]),
     shares: mergeShares(remote.shares, local.shares),
+    shareMarks: mergeShareMarks(remote.shareMarks, local.shareMarks),
   }),
 });
 
@@ -741,22 +768,29 @@ export async function unreadMessages(userId: string) {
   return doc.messages.filter((message) => message.to === userId && !message.readAt).length;
 }
 
-export function recordShare(publicationId: string) {
+export function recordShare(publicationId: string, actorId: string) {
   const id = cleanText(publicationId, 80);
-  if (!id) return Promise.reject(new Error("ausente"));
+  const actor = cleanText(actorId, 80);
+  if (!id || !actor) return Promise.reject(new Error("ausente"));
   return withLock(async () => {
     const doc = await archivo.load();
     if (!withSeeds(doc.publications).some((piece) => piece.id === id)) throw new Error("ausente");
     const shares = doc.shares ?? [];
-    const now = Date.now();
+    const marks = doc.shareMarks ?? [];
+    const markId = `${id}:${actor}`;
+    const already = marks.some((item) => item.id === markId);
     const current = shares.find((item) => item.id === id);
+    if (already) return current?.count ?? 0;
+    const now = Date.now();
     if (current) {
       current.count += 1;
       current.updatedAt = now;
     } else {
       shares.push({ id, count: 1, updatedAt: now });
     }
+    marks.push({ id: markId, publicationId: id, actorId: actor, createdAt: now });
     doc.shares = shares;
+    doc.shareMarks = marks;
     await archivo.save(doc);
     return shares.find((item) => item.id === id)?.count ?? 1;
   });
