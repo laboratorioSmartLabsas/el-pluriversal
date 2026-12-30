@@ -1,17 +1,21 @@
 import Link from "next/link";
-import { LIBRARY, SUBSECTIONS } from "@/lib/paper";
 
 const stamps = [
-  ...SUBSECTIONS.map((item) => ({
-    href: `/el-pluriversal/${item.slug}`,
-    parent: "El Pluriversal",
-    title: item.title,
-  })),
-  ...LIBRARY.map((item) => ({
-    href: `/menu/${item.slug}`,
+  {
+    href: "/menu/biblioteca-de-autores",
     parent: "Biblioteca",
-    title: item.title,
-  })),
+    title: "Biblioteca de autores",
+  },
+  {
+    href: "/el-pluriversal",
+    parent: "Sección",
+    title: "El Pluriversal",
+  },
+  {
+    href: "/menu/biblioteca-general",
+    parent: "Biblioteca",
+    title: "Biblioteca general",
+  },
 ];
 
 export function SectionStamps() {
