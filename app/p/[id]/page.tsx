@@ -10,12 +10,13 @@ import { Geometry } from "@/components/geometry";
 import { PieceBody } from "@/components/piece-body";
 import { PieceFigures } from "@/components/piece-figures";
 import { PieceTools } from "@/components/piece-tools";
+import { ScoreMark } from "@/components/score-mark";
 import { SeePiece } from "@/components/see-piece";
 import { authorByName, authorBySlug } from "@/lib/autores";
 import { JsonLd } from "@/components/json-ld";
 import { LOGO_IMAGE, openingFragment, paperTitle, shareMetadata } from "@/lib/compartir";
 import { articleNode } from "@/lib/seo";
-import { pieceTallies } from "@/lib/cifras";
+import { pieceScore, pieceTallies } from "@/lib/cifras";
 import { debateOf, favored, openReader, pieceById, readerCookie } from "@/lib/comunidad";
 import { SECTIONS, shelfOf } from "@/lib/paper";
 
@@ -77,6 +78,7 @@ async function Piece({ params }: { params: Promise<{ id: string }> }) {
     <article className="piece">
       <JsonLd data={articleNode(piece)} />
       <SeePiece publicationId={piece.id} />
+      <ScoreMark value={pieceScore(tally)} />
       <p className="eyebrow">{note ? `${section?.label ?? "El Pluriversal"} · ${note.title}` : (section?.label ?? "Publicación")}</p>
       <Geometry seed={piece.id} />
       <PieceTools publicationId={piece.id} title={piece.title} favored={saved} loggedIn={Boolean(userId)} />

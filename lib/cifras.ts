@@ -25,7 +25,7 @@ export async function piecesByPoints<T extends { id: string; createdAt: number }
   });
 }
 
-export async function authorsByPoints<T extends { slug: string; name: string; createdAt: number }>(authors: T[]) {
+export async function authorScoreMap(authors: readonly { slug: string; name: string }[]) {
   const [general, wunder] = await Promise.all([
     piecesIn("biblioteca", "biblioteca-general"),
     piecesIn("wunderkammer"),
@@ -33,6 +33,7 @@ export async function authorsByPoints<T extends { slug: string; name: string; cr
   const pieces = [...general, ...wunder];
   const tallies = await pieceTallies(pieces.map((piece) => piece.id));
   const scores = new Map<string, number>();
+  for (const author of authors) scores.set(author.slug, 0);
   for (const piece of pieces) {
     const author = authors.find(
       (item) => item.slug === piece.authorSlug || (!piece.authorSlug && item.name === piece.authorName),
@@ -40,6 +41,11 @@ export async function authorsByPoints<T extends { slug: string; name: string; cr
     if (!author) continue;
     scores.set(author.slug, (scores.get(author.slug) ?? 0) + pieceScore(tallies.get(piece.id)));
   }
+  return scores;
+}
+
+export async function authorsByPoints<T extends { slug: string; name: string; createdAt: number }>(authors: T[]) {
+  const scores = await authorScoreMap(authors);
   return [...authors].sort((a, b) => {
     const diff = (scores.get(b.slug) ?? 0) - (scores.get(a.slug) ?? 0);
     if (diff !== 0) return diff;

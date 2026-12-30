@@ -3,8 +3,9 @@ import { AuthorLink, AuthorThumb } from "@/components/author-link";
 import { EventBill } from "@/components/event-bill";
 import { Geometry } from "@/components/geometry";
 import { PieceFigures } from "@/components/piece-figures";
+import { ScoreMark } from "@/components/score-mark";
 import { authorByName, authorBySlug } from "@/lib/autores";
-import { pieceTallies } from "@/lib/cifras";
+import { pieceScore, pieceTallies } from "@/lib/cifras";
 import type { Publication } from "@/lib/comunidad";
 import { firstWords } from "@/lib/semilla";
 
@@ -51,6 +52,7 @@ export function PieceSheet({
   );
   return (
     <article className={plain ? "folio-sheet folio-plain" : "folio-sheet"}>
+      <ScoreMark value={pieceScore(tally)} />
       {plain ? null : <Geometry seed={piece.id} />}
       <h2>
         <Link href={`/p/${piece.id}`}>{piece.title}</Link>

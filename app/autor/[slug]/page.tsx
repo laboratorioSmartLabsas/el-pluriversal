@@ -5,8 +5,10 @@ import { Suspense } from "react";
 import { AuthorShare } from "@/components/author-share";
 import { JsonLd } from "@/components/json-ld";
 import { PieceStack } from "@/components/piece-sheet";
+import { ScoreMark } from "@/components/score-mark";
 import { authorBySlug, bioParagraphs } from "@/lib/autores";
 import { openingFragment, paperTitle, shareMetadata } from "@/lib/compartir";
+import { authorScoreMap } from "@/lib/cifras";
 import { piecesByAuthor } from "@/lib/comunidad";
 import { personNode } from "@/lib/seo";
 
@@ -44,10 +46,12 @@ async function Author({ params }: { params: Promise<{ slug: string }> }) {
   const author = authorBySlug(slug);
   if (!author) notFound();
   const pieces = await piecesByAuthor(author.slug);
+  const scores = await authorScoreMap([author]);
 
   return (
     <article className="hold author-page">
       <JsonLd data={personNode(author)} />
+      <ScoreMark value={scores.get(author.slug) ?? 0} />
       <p className="eyebrow">Biblioteca de autores</p>
       <img src={author.photo} alt="" />
       <div className="author-heading">

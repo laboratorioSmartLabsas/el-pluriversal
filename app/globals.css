@@ -1081,6 +1081,7 @@ button.energy-button:hover {
 }
 
 .piece {
+  position: relative;
   padding: 2.4rem 0 4rem;
 }
 
@@ -2619,12 +2620,42 @@ button.energy-button:hover {
 }
 
 .folio-sheet {
+  position: relative;
   display: grid;
   gap: 0.55rem;
   border: 1px solid var(--ink);
   background: #fff6e8c7;
   box-shadow: 5px 5px 0 var(--blood);
   padding: 0.75rem 0.8rem 0.95rem;
+}
+
+.folio-sheet h2,
+.author-shelf h2,
+.author-page h1,
+.piece h1 {
+  padding-right: 3.1rem;
+}
+
+.score-mark {
+  position: absolute;
+  top: 0.42rem;
+  right: 0.42rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.15rem;
+  min-height: 1.7rem;
+  padding: 0.12rem 0.42rem 0.04rem;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 2px 2px 0 var(--blood);
+  color: var(--blood);
+  font-family: var(--font-bodoni), serif;
+  font-size: 1.12rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
 }
 
 .folio-sheet h2,
@@ -2679,6 +2710,10 @@ button.energy-button:hover {
 
 .author-bio p + p {
   margin-top: 0.85rem;
+}
+
+.author-page {
+  position: relative;
 }
 
 .author-page .author-bio {
@@ -2777,6 +2812,7 @@ button.energy-button:hover {
 }
 
 .author-shelf article {
+  position: relative;
   display: grid;
   grid-template-columns: 7.5rem 1fr;
   gap: 0.9rem;
