@@ -71,6 +71,10 @@ Y ella, de alguna manera, parece seguir escribiéndose.
 
 No es una historia terminada. Es una conciencia en permanente transformación….`,
     createdAt: Date.UTC(2026, 11, 13, 23, 43, 0),
+    link: {
+      kind: "facebook",
+      href: "https://www.facebook.com/share/1ARt7kmX8F/?mibextid=wwXIfr",
+    },
   },
   {
     slug: "andres-ocampo",
