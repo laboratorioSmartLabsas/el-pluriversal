@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PLURIVERSAL_INSTAGRAM } from "@/lib/paper";
 
 export function SiteFooter() {
 
@@ -9,7 +10,7 @@ export function SiteFooter() {
         Producido, dirigido y actuado por:{" "}
         <a
           className="footer-name"
-          href="https://www.instagram.com/pluriversal?dmpr=MXE5NDhyN3hsdzNpMA%3D%3D&utm_source=qr"
+          href={PLURIVERSAL_INSTAGRAM}
           target="_blank"
           rel="noopener noreferrer"
         >

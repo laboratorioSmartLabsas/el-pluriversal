@@ -3,6 +3,7 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { AuthorLinkMark } from "@/components/author-link-mark";
 import { Composer } from "@/components/composer";
 import { EnergyGate } from "@/components/energy-gate";
 import { PieceStack } from "@/components/piece-sheet";
@@ -91,6 +92,7 @@ async function AuthorLibrary({ page }: { page?: string }) {
               <div>
                 <h2>
                   <Link href={`/autor/${author.slug}`}>{author.name}</Link>
+                  <AuthorLinkMark author={author} />
                 </h2>
                 <div className="author-bio author-bio-clip">
                   <p>{author.bio}</p>

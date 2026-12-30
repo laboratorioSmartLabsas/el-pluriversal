@@ -1,10 +1,32 @@
-export const AUTHORS = [
+import { PLURIVERSAL_INSTAGRAM } from "@/lib/paper";
+
+export type AuthorLink = {
+  kind: "instagram" | "facebook" | "web";
+  href: string;
+};
+
+export type Author = {
+  slug: string;
+  name: string;
+  photo: string;
+  bio: string;
+  createdAt: number;
+  link?: AuthorLink;
+};
+
+const pluriversalInstagram: AuthorLink = {
+  kind: "instagram",
+  href: PLURIVERSAL_INSTAGRAM,
+};
+
+export const AUTHORS: Author[] = [
   {
     slug: "inocencio-chinca",
     name: "Inocencio Chinca",
     photo: "/autores/inocencio-chinca.jpg",
     bio: "Nacido y muerto en cada batalla de la historia, gato cuántico de piel Sikuani que no está ni vivo ni muerto pero es infinito a nivel sub atómico, héroe nivel sapere aude y maestro de la digna rabia. Máximo exponente del animal que hace al hombre.",
     createdAt: Date.UTC(2026, 11, 13, 14, 20, 0),
+    link: pluriversalInstagram,
   },
   {
     slug: "pluriversal",
@@ -12,6 +34,7 @@ export const AUTHORS = [
     photo: "/autores/pluriversal.jpg",
     bio: "Un ser que somos todos y de diferentes naturalezas, contenedor del multiverso entero, padre adoptivo de toda la descendencia de los primeros hombres. Artesano, Artista, Hombre animal, Psiconauta, guerrero e investigador nivel: Retroceder nunca, rendirse jamás. Amante y soñador de tiempo completo.",
     createdAt: Date.UTC(2026, 11, 13, 14, 21, 0),
+    link: pluriversalInstagram,
   },
   {
     slug: "florencia-ocampo",
@@ -103,6 +126,7 @@ que lo que ha hecho mí por YO es mucho,
 de acuerdo con eso les extiendo mi loco
 que es tal vez el menos cuerdo que recuerdo.`,
     createdAt: Date.UTC(2026, 11, 24, 9, 13, 0),
+    link: pluriversalInstagram,
   },
   {
     slug: "janneth-rico-preciado",
@@ -113,9 +137,7 @@ que es tal vez el menos cuerdo que recuerdo.`,
 Su trabajo narrativo apareció por primera vez en el libro: Pisadas en la niebla: Antología de nuevos cuentistas boyacenses (Común Presencia, Bogotá, 2010). Publicó el poemario: El refugio de los dioses (Abisinia Ed; Buenos Aires, 2023) y, con su poema Cartografía secreta de Sísifo, obtuvo el Premio Centenario de Albert Camus, organizado por la Alianza Francesa de Olavarría, Argentina.`,
     createdAt: Date.UTC(2026, 11, 30, 5, 4, 0),
   },
-] as const;
-
-export type Author = (typeof AUTHORS)[number];
+];
 
 export function authorBySlug(slug: string) {
   return AUTHORS.find((author) => author.slug === slug) ?? null;

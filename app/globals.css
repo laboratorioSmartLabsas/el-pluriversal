@@ -2865,12 +2865,62 @@ button.energy-button:hover {
   background: var(--paper);
 }
 
-.author-page > img {
+.author-portrait {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 1rem;
+}
+
+.author-page .author-portrait img {
   width: min(16rem, 100%);
   height: auto;
-  margin: 0 0 1rem;
+  margin: 0;
   border: 2px solid var(--ink);
   box-shadow: 6px 6px 0 var(--blood);
+}
+
+.author-link-mark {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  border: 1px solid var(--ink);
+  background: var(--cream);
+  box-shadow: 3px 3px 0 var(--blood);
+  color: var(--ink);
+}
+
+.author-link-mark svg {
+  width: 1.55rem;
+  height: 1.55rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.author-link-mark .author-link-dot,
+.author-link-mark .author-link-fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+.author-shelf h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.author-shelf h2 .author-link-mark {
+  width: 2.15rem;
+  height: 2.15rem;
+}
+
+.author-shelf h2 .author-link-mark svg {
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
 .author-shelf {

@@ -3,6 +3,9 @@ export const PAYMENT_URL = "https://checkout.nequi.wompi.co/l/mPyPmw";
 export const INSTAGRAM_URL =
   "https://www.instagram.com/pluriversal?gwpx=MXE5NDhyN3hsdzNpMA%3D%3D&utm_source=qr";
 
+export const PLURIVERSAL_INSTAGRAM =
+  "https://www.instagram.com/pluriversal?dmpr=MXE5NDhyN3hsdzNpMA%3D%3D&utm_source=qr";
+
 export const INSTAGRAM_HANDLE = "@pluriversal";
 
 export const SECTIONS = [

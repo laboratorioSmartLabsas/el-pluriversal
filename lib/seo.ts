@@ -150,6 +150,7 @@ export function personNode(author: (typeof AUTHORS)[number]) {
     image: absoluteAsset(author.photo),
     url: `${SITE_ORIGIN}/autor/${author.slug}`,
     affiliation: publisherNode(),
+    ...(author.link ? { sameAs: [author.link.href] } : {}),
   };
 }
 

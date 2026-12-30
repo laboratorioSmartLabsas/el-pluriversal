@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { AuthorLinkMark } from "@/components/author-link-mark";
 import { AuthorShare } from "@/components/author-share";
 import { JsonLd } from "@/components/json-ld";
 import { PieceStack } from "@/components/piece-sheet";
@@ -53,7 +54,10 @@ async function Author({ params }: { params: Promise<{ slug: string }> }) {
       <JsonLd data={personNode(author)} />
       <ScoreMark value={scores.get(author.slug) ?? 0} />
       <p className="eyebrow">Biblioteca de autores</p>
-      <img src={author.photo} alt="" />
+      <div className="author-portrait">
+        <img src={author.photo} alt="" />
+        <AuthorLinkMark author={author} />
+      </div>
       <div className="author-heading">
         <h1>{author.name}</h1>
         <AuthorShare name={author.name} slug={author.slug} />
