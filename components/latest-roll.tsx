@@ -16,7 +16,7 @@ export type RollCard = {
 export function LatestRoll({ items }: { items: RollCard[] }) {
   const [index, setIndex] = useState(0);
   if (items.length === 0) return null;
-  const windowSize = Math.min(3, items.length);
+  const windowSize = Math.min(6, items.length);
   const shown = Array.from({ length: windowSize }, (_, offset) => items[(index + offset) % items.length]);
   const turn = (step: number) => setIndex((current) => (current + step + items.length) % items.length);
 

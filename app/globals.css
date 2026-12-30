@@ -2578,29 +2578,35 @@ button.energy-button:hover {
 .latest-window {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.9rem;
+  gap: 0.7rem;
   margin: 0;
-  padding: 0;
+  padding: 0.15rem 0.2rem 0.55rem 0.1rem;
   list-style: none;
+  overflow: visible;
 }
 
 .latest-note {
   display: flex;
-  min-height: 11rem;
+  min-height: 0;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 0.55rem;
+  justify-content: flex-start;
+  gap: 0.28rem;
   border: 1px solid var(--ink);
   background: var(--cream);
   box-shadow: 5px 6px 0 var(--blood);
-  padding: 1rem 0.85rem 0.8rem;
+  padding: 0.55rem 0.7rem 0.45rem;
 }
 
-.latest-window li:nth-child(2) .latest-note {
+.latest-note strong,
+.latest-note strong a {
+  line-height: 1.08;
+}
+
+.latest-window li:nth-child(even) .latest-note {
   transform: rotate(1.2deg);
 }
 
-.latest-window li:nth-child(3) .latest-note {
+.latest-window li:nth-child(odd) .latest-note {
   transform: rotate(-1.1deg);
 }
 
@@ -2788,7 +2794,16 @@ button.energy-button:hover {
 }
 
 @media (max-width: 720px) {
-  .latest-window,
+  .latest-window {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .latest-note strong,
+  .latest-note strong a {
+    font-size: 1.05rem;
+    line-height: 1.12;
+  }
+
   .author-shelf article {
     grid-template-columns: 1fr;
   }
