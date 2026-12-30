@@ -1173,10 +1173,12 @@ button.energy-button:hover {
 
 .author-share {
   display: flex;
-  flex: 0 0 auto;
+  flex: 1 1 12rem;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.45rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .author-share span {
@@ -2031,6 +2033,8 @@ button.energy-button:hover {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .piece h1 {
@@ -2962,6 +2966,24 @@ button.energy-button:hover {
 
   .author-heading {
     flex-wrap: wrap;
+  }
+
+  .author-share {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .author-share .share-panel {
+    flex: 1 1 100%;
+    width: 100%;
+    scroll-margin-bottom: 8.5rem;
+  }
+
+  .author-share .share-panel button {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 100%;
+    white-space: normal;
   }
 
   .author-shelf img {

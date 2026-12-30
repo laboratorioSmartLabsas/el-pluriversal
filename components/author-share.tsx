@@ -1,10 +1,21 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export function AuthorShare({ name, slug }: { name: string; slug: string }) {
   const [open, setOpen] = useState(false);
   const [note, setNote] = useState("");
+  const panel = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open || !panel.current) return;
+    const box = panel.current.getBoundingClientRect();
+    const clearance = 132;
+    const limit = window.innerHeight - clearance;
+    if (box.bottom > limit) {
+      window.scrollBy({ top: box.bottom - limit, behavior: "instant" });
+    }
+  }, [open]);
 
   function page() {
     return `${window.location.origin}/autor/${slug}`;
@@ -34,7 +45,7 @@ export function AuthorShare({ name, slug }: { name: string; slug: string }) {
         Compartir este autor
       </button>
       {open ? (
-        <div className="share-panel">
+        <div className="share-panel" ref={panel}>
           <button type="button" onClick={whatsapp}>
             Enviar por WhatsApp
           </button>
