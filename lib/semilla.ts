@@ -338,6 +338,114 @@ Así empieza este preparado producto parado por pura paja o por pala voraz que c
     createdAt: Date.UTC(2026, 11, 24, 9, 26, 0),
     updatedAt: Date.UTC(2026, 11, 24, 9, 26, 0),
   },
+  {
+    id: "pequena-espina-en-el-dedo-indice-de-dios",
+    section: "wunderkammer",
+    title: "PEQUEÑA ESPINA EN EL DEDO ÍNDICE DE DIOS",
+    body: `I
+Pulverizar la roca del nacimiento
+sin el milagro del pan
+enferma el espíritu.
+Sin la palabra del origen
+el rito que danza es espejo,
+armonía oculta,
+cuchillo que se aferra a la herida,
+silencio inaugural.
+II
+Entregada al rito
+arrullo al tiempo como un niño recién nacido,
+lo alimento, evitando la muerte súbita
+giro sobre el vacío.
+El tiempo en la roca es lenguaje transparente,
+respira, esqueleto de luz,
+un dios no tiene comienzo ni final.`,
+    authorName: "Janneth Rico Preciado",
+    authorSlug: "janneth-rico-preciado",
+    when: "",
+    place: "",
+    subsection: "",
+    createdAt: Date.UTC(2026, 11, 30, 5, 5, 0),
+    updatedAt: Date.UTC(2026, 11, 30, 5, 5, 0),
+  },
+  {
+    id: "una-danza-en-circulos",
+    section: "wunderkammer",
+    title: "UNA DANZA EN CÍRCULOS",
+    body: `No soy yo, un enigma canta alrededor de mis músculos.
+ Intento un verso blanco. Escribo con la punta de los huesos. 
+El rito se pronuncia a sí mismo. En la vigilia de 
+las horas se escuchan alacranes en la carne. Es allí donde 
+anidan los más temibles ardores, el más ruidoso escándalo 
+del silencio. 
+Naufraga el suicida que recita las palabras del abismo. 
+¿Es el eco el que replica el sonido de la máscara? 
+Hay una voz que transita en la noche para no perderse de sí misma en la desolación del olvido. 
+Hay una danza en círculos que busca la salida en las 
+   manos prodigiosas. 
+Arder es nombrarse con palabras jamás pronunciadas. 
+Soy la música.`,
+    authorName: "Janneth Rico Preciado",
+    authorSlug: "janneth-rico-preciado",
+    when: "",
+    place: "",
+    subsection: "",
+    createdAt: Date.UTC(2026, 11, 30, 5, 6, 0),
+    updatedAt: Date.UTC(2026, 11, 30, 5, 6, 0),
+  },
+  {
+    id: "invocacion-de-la-ceniza",
+    section: "biblioteca",
+    title: "INVOCACIÓN DE LA CENIZA",
+    body: `Refundaré la casa de mi nacimiento,
+pondré los ojos en la planta de mis pies
+para escuchar el silencio de las rocas.
+Seré serpiente que muda la piel,
+cadencia vertiginosa,
+soliloquio del delirio.
+Intuyo con mis manos el olor de la lluvia.
+Solo quien ha parido escorpiones
+ puede entender la sed del desterrado:
+                                                   he heredado el desierto.`,
+    authorName: "Janneth Rico Preciado",
+    authorSlug: "janneth-rico-preciado",
+    when: "",
+    place: "",
+    subsection: "biblioteca-general",
+    createdAt: Date.UTC(2026, 11, 30, 5, 7, 0),
+    updatedAt: Date.UTC(2026, 11, 30, 5, 7, 0),
+  },
+  {
+    id: "plegaria-desnuda",
+    section: "biblioteca",
+    title: "PLEGARIA DESNUDA",
+    body: `
+A José Herrera, in memoriam. 
+           Líder social asesinado en Colombia. 
+Dios no ha encontrado 
+el verbo de los hombres 
+ave que olvida su canto 
+piel descalza. 
+La vigilia de los santos 
+busca en la ceniza 
+la pregunta correcta. 
+Sílaba 
+grito primordial 
+alma recién nacida. 
+Detrás de las ánimas 
+infamia, destierro, 
+ciega luz de la sangre. 
+Aquí en esta tierra 
+donde todo arde 
+se calcinan los labios, 
+mientras tu nombre.`,
+    authorName: "Janneth Rico Preciado",
+    authorSlug: "janneth-rico-preciado",
+    when: "",
+    place: "",
+    subsection: "biblioteca-general",
+    createdAt: Date.UTC(2026, 11, 30, 5, 8, 0),
+    updatedAt: Date.UTC(2026, 11, 30, 5, 8, 0),
+  },
 ] as const;
 
 export function firstWords(text: string, count = 16) {

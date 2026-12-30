@@ -7,6 +7,7 @@ import { AuthorLink, AuthorThumb } from "@/components/author-link";
 import { Debate } from "@/components/debate";
 import { EventBill } from "@/components/event-bill";
 import { Geometry } from "@/components/geometry";
+import { PieceBody } from "@/components/piece-body";
 import { PieceFigures } from "@/components/piece-figures";
 import { PieceTools } from "@/components/piece-tools";
 import { SeePiece } from "@/components/see-piece";
@@ -100,7 +101,7 @@ async function Piece({ params }: { params: Promise<{ id: string }> }) {
       ) : piece.image ? (
         <img className="piece-flyer" src={piece.image} alt={`Afiche de ${piece.title}`} />
       ) : null}
-      <div className="piece-body">{piece.body}</div>
+      <PieceBody body={piece.body} />
       {piece.when.startsWith("Escrito en") ? <p className="piece-written">{piece.when}</p> : null}
       {piece.source ? (
         <p className="piece-source">

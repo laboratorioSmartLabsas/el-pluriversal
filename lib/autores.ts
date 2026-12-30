@@ -104,6 +104,15 @@ de acuerdo con eso les extiendo mi loco
 que es tal vez el menos cuerdo que recuerdo.`,
     createdAt: Date.UTC(2026, 11, 24, 9, 13, 0),
   },
+  {
+    slug: "janneth-rico-preciado",
+    name: "Janneth Rico Preciado",
+    photo: "/autores/janneth-rico-preciado.jpg",
+    bio: `Poeta, maestra en creación escénica en curso, filósofa y Magíster en escritura creativa de la Universidad Internacional de La Rioja. Egresada del Taller de Escritores de la Universidad Central de Bogotá (TEUC). Su trabajo como narradora y actriz ha sido presentado en festivales internacionales en Ecuador, Perú, Paraguay, Chile, Uruguay, Argentina y Colombia.
+ Fue jurado del Premio Nacional de Poesía Eduardo Carranza. Textos suyos aparecen en la antología: El libro del polen (Abisinia Ed., Bogotá, 2022). Morir es un país que amabas (Abisinia Ed., Bogotá, 2024) y en distintos espacios de creación literaria destacando La Rio Grande Review, publicación bilingüe de literatura y arte contemporáneo del Departamento de Escritura Creativa de la Universidad de Texas. 
+Su trabajo narrativo apareció por primera vez en el libro: Pisadas en la niebla: Antología de nuevos cuentistas boyacenses (Común Presencia, Bogotá, 2010). Publicó el poemario: El refugio de los dioses (Abisinia Ed; Buenos Aires, 2023) y, con su poema Cartografía secreta de Sísifo, obtuvo el Premio Centenario de Albert Camus, organizado por la Alianza Francesa de Olavarría, Argentina.`,
+    createdAt: Date.UTC(2026, 11, 30, 5, 4, 0),
+  },
 ] as const;
 
 export type Author = (typeof AUTHORS)[number];

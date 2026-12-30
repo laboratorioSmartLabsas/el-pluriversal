@@ -1984,6 +1984,10 @@ button.energy-button:hover {
   white-space: pre-wrap;
 }
 
+.piece-line {
+  white-space: pre-wrap;
+}
+
 .piece-flyer,
 .folio-flyer {
   display: block;
