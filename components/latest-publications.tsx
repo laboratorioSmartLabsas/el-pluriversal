@@ -13,7 +13,7 @@ export function LatestPublications() {
 }
 
 async function LatestList() {
-  const pieces = await everyPiece();
+  const pieces = (await everyPiece()).filter((piece) => piece.subsection !== "clasificados");
   const texts: (RollCard & { createdAt: number })[] = pieces.map((piece) => ({
     id: piece.id,
     kicker: placeOf(piece),
