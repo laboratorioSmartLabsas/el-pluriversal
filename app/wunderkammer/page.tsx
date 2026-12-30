@@ -20,6 +20,13 @@ export default function WunderkammerPage({
 async function Wunderkammer({ searchParams }: { searchParams: Promise<{ p?: string }> }) {
   const { p } = await searchParams;
   return (
-    <SectionFeed section="wunderkammer" title="Wunderkammer" paged page={p} path="/wunderkammer" />
+    <SectionFeed
+      section="wunderkammer"
+      title="Wunderkammer"
+      paged
+      page={p}
+      path="/wunderkammer"
+      pageSize={7}
+    />
   );
 }
