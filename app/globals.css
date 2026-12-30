@@ -2853,32 +2853,45 @@ button.energy-button:hover {
   display: flex;
   justify-content: center;
   width: 78%;
-  min-height: 22rem;
+  min-height: 24rem;
   margin-top: -1px;
-  padding: 1.35rem 0.35rem 1.6rem;
-  border: 2px solid var(--ink);
-  border-top: 0;
-  background:
-    linear-gradient(var(--blood), var(--blood)) 0.45rem 0.55rem / 1px calc(100% - 1.1rem) no-repeat,
-    linear-gradient(var(--blood), var(--blood)) calc(100% - 0.45rem) 0.55rem / 1px calc(100% - 1.1rem) no-repeat,
-    var(--cream);
-  box-shadow: 5px 7px 0 rgba(20, 9, 12, 0.16);
+  padding: 2px;
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2.7rem), 50% 100%, 0 calc(100% - 2.7rem));
+  filter: drop-shadow(4px 6px 0 rgba(20, 9, 12, 0.18));
 }
 
-.castle-banner strong {
+.banner-cloth strong {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  width: 100%;
+  padding: 0.55rem 0.2rem 2.5rem;
+  background:
+    linear-gradient(var(--blood), var(--blood)) 0.4rem 0.5rem / 1px calc(100% - 3.1rem) no-repeat,
+    linear-gradient(var(--blood), var(--blood)) calc(100% - 0.4rem) 0.5rem / 1px calc(100% - 3.1rem) no-repeat,
+    var(--cream);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2.55rem), 50% 100%, 0 calc(100% - 2.55rem));
   font-family: var(--font-bodoni), serif;
-  font-size: clamp(1.05rem, 3.4vw, 2rem);
   font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.castle-banner strong span {
+  display: block;
+  font-size: clamp(1.85rem, 7.2vw, 3.15rem);
+  line-height: 0.82;
+  letter-spacing: -0.04em;
   text-align: center;
 }
 
-.castle-banner:hover .banner-cloth,
-.castle-banner:focus-visible .banner-cloth {
+.castle-banner:hover .banner-cloth strong,
+.castle-banner:focus-visible .banner-cloth strong {
   background:
-    linear-gradient(var(--blood), var(--blood)) 0.45rem 0.55rem / 1px calc(100% - 1.1rem) no-repeat,
-    linear-gradient(var(--blood), var(--blood)) calc(100% - 0.45rem) 0.55rem / 1px calc(100% - 1.1rem) no-repeat,
+    linear-gradient(var(--blood), var(--blood)) 0.4rem 0.5rem / 1px calc(100% - 3.1rem) no-repeat,
+    linear-gradient(var(--blood), var(--blood)) calc(100% - 0.4rem) 0.5rem / 1px calc(100% - 3.1rem) no-repeat,
     #fffaf1;
 }
 
@@ -2898,13 +2911,18 @@ button.energy-button:hover {
   }
 
   .banner-cloth {
-    width: 84%;
-    min-height: 16.5rem;
-    padding-top: 1rem;
+    width: 86%;
+    min-height: 18.5rem;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.9rem), 50% 100%, 0 calc(100% - 1.9rem));
   }
 
-  .castle-banner strong {
-    font-size: clamp(0.92rem, 4.6vw, 1.25rem);
+  .banner-cloth strong {
+    padding-bottom: 1.8rem;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.78rem), 50% 100%, 0 calc(100% - 1.78rem));
+  }
+
+  .castle-banner strong span {
+    font-size: clamp(1.35rem, 7.4vw, 1.85rem);
   }
 }
 
