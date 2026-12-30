@@ -28,7 +28,7 @@ function pageName(path: string) {
   if (path === "/menu" || path.startsWith("/menu/")) return "Biblioteca";
   if (path.startsWith("/autor/")) return "Autor";
   if (path === "/wunderkammer") return "Wunderkammer";
-  if (path === "/agenda") return "Agenda cultural";
+  if (path === "/agenda" || path.startsWith("/agenda/")) return "Agenda cultural";
   if (path.startsWith("/p/")) return "Publicación";
   return path;
 }

@@ -65,8 +65,12 @@ async function Piece({ params }: { params: Promise<{ id: string }> }) {
   const tally = (await pieceTallies([piece.id])).get(piece.id);
   const section = SECTIONS.find((item) => item.key === piece.section);
   const note = piece.subsection ? shelfOf(piece.subsection) : null;
-  const backHref = note ? `${note.parent}/${note.slug}` : (section?.href ?? "/");
-  const backLabel = note?.title ?? section?.label ?? "la sección";
+  const backHref = note
+    ? `${note.parent}/${note.slug}`
+    : piece.section === "agenda"
+      ? "/agenda/eventos"
+      : (section?.href ?? "/");
+  const backLabel = note?.title ?? (piece.section === "agenda" ? "Eventos" : (section?.label ?? "la sección"));
   const author = (piece.authorSlug && authorBySlug(piece.authorSlug)) || authorByName(piece.authorName);
 
   return (

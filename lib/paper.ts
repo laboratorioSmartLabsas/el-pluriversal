@@ -24,6 +24,12 @@ export const LIBRARY = [
   { slug: "biblioteca-general", title: "Biblioteca general" },
 ] as const;
 
+export const AGENDA_BANNERS = [
+  { slug: "eventos", title: "Eventos" },
+  { slug: "aliados", title: "Aliados" },
+  { slug: "lugares", title: "Lugares" },
+] as const;
+
 export type SubsectionSlug = (typeof SUBSECTIONS)[number]["slug"];
 
 export function subsectionBySlug(slug: string) {

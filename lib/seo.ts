@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { AUTHORS } from "@/lib/autores";
 import { absoluteAsset, LOGO_IMAGE, openingFragment, PAPER_NAME, paperTitle, shareMetadata, SITE_ORIGIN } from "@/lib/compartir";
 import type { Publication } from "@/lib/comunidad";
-import { INSTAGRAM_HANDLE, LIBRARY, SECTIONS, SUBSECTIONS } from "@/lib/paper";
+import { AGENDA_BANNERS, INSTAGRAM_HANDLE, LIBRARY, SECTIONS, SUBSECTIONS } from "@/lib/paper";
 
 export const PAPER_SUMMARY =
   "Periódico digital de Medellín, planeta Tierra. Manifiesto Pluriversal del 03/12/2026. Poesía, documentos, autores y agenda cultural.";
@@ -18,7 +18,10 @@ const PAGES: Record<string, string> = {
   "/menu/biblioteca-de-autores": "Autores de El Pluriversal, con su biografía y sus publicaciones.",
   "/menu/biblioteca-general": "Textos de la biblioteca general.",
   "/wunderkammer": "Wunderkammer, la cámara de maravillas del periódico.",
-  "/agenda": "Agenda cultural de El Pluriversal.",
+  "/agenda": "Agenda cultural de El Pluriversal: eventos, aliados y lugares.",
+  "/agenda/eventos": "Eventos de la agenda cultural de El Pluriversal.",
+  "/agenda/aliados": "Aliados de la agenda cultural de El Pluriversal.",
+  "/agenda/lugares": "Lugares de la agenda cultural de El Pluriversal.",
 };
 
 export function publicPage(path: string, title: string): Metadata {
@@ -165,6 +168,10 @@ export function llmsText(pieces: Publication[]) {
     ),
     ...LIBRARY.map(
       (note) => `- [${note.title}](${SITE_ORIGIN}/menu/${note.slug}): ${PAGES[`/menu/${note.slug}`]}`,
+    ),
+    ...AGENDA_BANNERS.map(
+      (banner) =>
+        `- [${banner.title}](${SITE_ORIGIN}/agenda/${banner.slug}): ${PAGES[`/agenda/${banner.slug}`]}`,
     ),
     "",
     "## Autores",

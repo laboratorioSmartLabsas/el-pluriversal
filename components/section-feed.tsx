@@ -35,8 +35,12 @@ export async function SectionFeed({
 
   return (
     <article className={classified ? "hold classified-page" : "hold"}>
-      <p className="eyebrow">{note ? note.parentLabel : agenda ? "Agenda" : "Sección"}</p>
-      <h1 className={title.includes(" ") ? undefined : "one-line"}>{title}</h1>
+      {agenda ? null : (
+        <>
+          <p className="eyebrow">{note ? note.parentLabel : "Sección"}</p>
+          <h1 className={title.includes(" ") ? undefined : "one-line"}>{title}</h1>
+        </>
+      )}
       {pieces.length === 0 ? (
         <p>
           {classified
@@ -62,8 +66,8 @@ export async function SectionFeed({
       ) : null}
       {maestro ? <Composer section={section} agenda={agenda} subsection={subsection} /> : null}
       <EnergyGate />
-      <Link href={note ? note.parent : "/"} className="hold-back">
-        {note ? `Volver a ${note.parentLabel}` : "Volver al inicio"}
+      <Link href={note ? note.parent : agenda ? "/agenda" : "/"} className="hold-back">
+        {note ? `Volver a ${note.parentLabel}` : agenda ? "Volver a la agenda" : "Volver al inicio"}
       </Link>
     </article>
   );

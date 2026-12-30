@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { AUTHORS } from "@/lib/autores";
 import { SITE_ORIGIN } from "@/lib/compartir";
 import { everyPiece } from "@/lib/comunidad";
-import { LIBRARY, SECTIONS, SUBSECTIONS } from "@/lib/paper";
+import { AGENDA_BANNERS, LIBRARY, SECTIONS, SUBSECTIONS } from "@/lib/paper";
 
 const manifesto = new Date(Date.UTC(2026, 11, 3));
 
@@ -26,6 +26,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...LIBRARY.map((note) => ({
       url: `${SITE_ORIGIN}/menu/${note.slug}`,
+      lastModified: new Date(newest),
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    })),
+    ...AGENDA_BANNERS.map((banner) => ({
+      url: `${SITE_ORIGIN}/agenda/${banner.slug}`,
       lastModified: new Date(newest),
       changeFrequency: "weekly" as const,
       priority: 0.7,
