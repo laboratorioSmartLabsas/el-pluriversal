@@ -18,6 +18,7 @@ export async function SectionFeed({
   paged = false,
   page,
   path,
+  pageSize,
 }: {
   section: SectionKey;
   title: string;
@@ -25,12 +26,13 @@ export async function SectionFeed({
   paged?: boolean;
   page?: string;
   path?: string;
+  pageSize?: number;
 }) {
   const maestro = await openSession((await cookies()).get(sessionCookie.name)?.value);
   const listed = await piecesIn(section, subsection);
   const ranked =
     section === "wunderkammer" || subsection === "biblioteca-general" ? await piecesByPoints(listed) : listed;
-  const block = paged ? blockSlice(ranked, page) : { page: 1, pages: 1, items: ranked };
+  const block = paged ? blockSlice(ranked, page, pageSize) : { page: 1, pages: 1, items: ranked };
   const pieces = block.items;
   const agenda = section === "agenda";
   const classified = subsection === "clasificados";

@@ -60,6 +60,7 @@ async function Library({
       paged={item.slug === "biblioteca-general"}
       page={p}
       path={`/menu/${item.slug}`}
+      pageSize={item.slug === "biblioteca-general" ? 10 : undefined}
     />
   );
 }
