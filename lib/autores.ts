@@ -91,6 +91,10 @@ No es una historia terminada. Es una conciencia en permanente transformación…
 
 Y re~sucitar voces ricas, hoý. Urgen tanques de Paz para conquistar la lengua que escriba hable y demuestre que no soy menos de lo que parezco`,
     createdAt: Date.UTC(2026, 11, 17, 16, 38, 0),
+    link: {
+      kind: "facebook",
+      href: "https://www.facebook.com/share/19CSBfyY8n/?mibextid=wwXIfr",
+    },
   },
   {
     slug: "mad-dha",
