@@ -36,8 +36,9 @@ export function ScoreMark({
   }, [publicationId]);
 
   return (
-    <span className="score-mark" aria-label={`Puntaje ${number.format(score)}`}>
-      {number.format(score)}
+    <span className="score-mark" aria-label={`Khí, konteo historial de interacciones: ${number.format(score)}`}>
+      <span>Khí</span>
+      <strong>{number.format(score)}</strong>
     </span>
   );
 }
