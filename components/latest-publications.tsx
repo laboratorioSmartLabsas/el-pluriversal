@@ -13,7 +13,13 @@ export function LatestPublications() {
 }
 
 async function LatestList() {
-  const pieces = (await everyPiece()).filter((piece) => piece.subsection !== "clasificados");
+  const hiddenFromRoll = new Set([
+    "mi-reino-no-es-de-este-mundo",
+    "pero-si-lo-es",
+    "libertate",
+    "usamos-parafrasis",
+  ]);
+  const pieces = (await everyPiece()).filter((piece) => !hiddenFromRoll.has(piece.id));
   const texts: (RollCard & { createdAt: number })[] = pieces.map((piece) => ({
     id: piece.id,
     kicker: placeOf(piece),

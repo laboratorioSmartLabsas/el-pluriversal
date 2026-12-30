@@ -502,6 +502,20 @@ mientras tu nombre.`,
     createdAt: Date.UTC(2026, 11, 30, 5, 58, 0),
     updatedAt: Date.UTC(2026, 11, 30, 5, 58, 0),
   },
+  {
+    id: "no-calcules-tu-sal-ario",
+    section: "el-pluriversal",
+    title: "No calcules tu SAL.ario",
+    body: "",
+    authorName: "Pluriversal",
+    authorSlug: "pluriversal",
+    when: "",
+    place: "",
+    image: "/clasificados/no-calcules-tu-sal-ario.jpg",
+    subsection: "clasificados",
+    createdAt: Date.UTC(2026, 11, 30, 6, 15, 0),
+    updatedAt: Date.UTC(2026, 11, 30, 6, 15, 0),
+  },
 ] as const;
 
 export function firstWords(text: string, count = 16) {
