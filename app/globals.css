@@ -2520,6 +2520,11 @@ button.energy-button:hover {
   text-decoration: none;
 }
 
+.postal strong.is-long {
+  font-size: 1.02rem;
+  letter-spacing: -0.015em;
+}
+
 .postal:hover strong,
 .latest-note a:hover,
 .folio-sheet h2 a:hover,

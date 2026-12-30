@@ -16,6 +16,11 @@ const stamps = [
     parent: "Biblioteca",
     title: "Biblioteca general",
   },
+  {
+    href: "/wunderkammer",
+    parent: "Sección",
+    title: "Wunderkammer",
+  },
 ];
 
 export function SectionStamps() {
@@ -25,7 +30,7 @@ export function SectionStamps() {
         <li key={stamp.href}>
           <Link href={stamp.href} className="postal">
             <span>{stamp.parent}</span>
-            <strong>{stamp.title}</strong>
+            <strong className={stamp.title.includes(" ") ? undefined : "is-long"}>{stamp.title}</strong>
             <em>ver más</em>
           </Link>
         </li>
