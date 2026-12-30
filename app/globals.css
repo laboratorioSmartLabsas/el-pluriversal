@@ -857,6 +857,26 @@ button.energy-button:hover {
   color: var(--cream);
 }
 
+@media (max-width: 640px) {
+  .pitch-float {
+    right: 0.65rem;
+    bottom: 0.65rem;
+    max-width: 10.4rem;
+    padding: 0.4rem 0.48rem;
+    box-shadow: 3px 3px 0 var(--ink);
+    font-size: 0.72rem;
+    line-height: 1.15;
+  }
+
+  .pitch-float span {
+    white-space: normal;
+  }
+
+  .site-footer {
+    padding-bottom: 6.4rem;
+  }
+}
+
 .pitch-dialog {
   width: min(28rem, calc(100% - 1.5rem));
   max-width: none;
@@ -1059,6 +1079,13 @@ button.energy-button:hover {
   font-size: clamp(1.05rem, 2.2vw, 1.55rem);
   font-weight: 700;
   text-wrap: balance;
+}
+
+.footer-name {
+  color: #ff2a1a;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
 }
 
 .footer-map {
