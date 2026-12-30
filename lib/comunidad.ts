@@ -509,7 +509,11 @@ export async function piecesByAuthor(slug: string) {
   if (!author) return [];
   const pieces = await everyPiece();
   return pieces
-    .filter((piece) => piece.authorSlug === slug || (!piece.authorSlug && piece.authorName === author.name))
+    .filter(
+      (piece) =>
+        piece.subsection !== "clasificados" &&
+        (piece.authorSlug === slug || (!piece.authorSlug && piece.authorName === author.name)),
+    )
     .sort((a, b) => b.createdAt - a.createdAt);
 }
 
