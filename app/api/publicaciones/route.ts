@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { publishPiece } from "@/lib/comunidad";
+import { notifyIndexNow } from "@/lib/indice";
+import { SITE_ORIGIN } from "@/lib/compartir";
 import { maestroFrom } from "@/lib/lector-request";
 import { sameOrigin } from "@/lib/same-origin";
 
@@ -38,6 +40,13 @@ export async function POST(request: Request) {
       subsection: String(body.subsection ?? ""),
       image: String(body.image ?? ""),
     });
+    void notifyIndexNow([
+      SITE_ORIGIN,
+      `${SITE_ORIGIN}/mapa`,
+      `${SITE_ORIGIN}/sitemap.xml`,
+      `${SITE_ORIGIN}/p/${piece.id}`,
+      ...(piece.authorSlug ? [`${SITE_ORIGIN}/autor/${piece.authorSlug}`] : []),
+    ]);
     return NextResponse.json({ ok: true, id: piece.id });
   } catch {
     return NextResponse.json(

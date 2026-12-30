@@ -1053,12 +1053,41 @@ button.energy-button:hover {
   color: #ff2a1a;
 }
 
-.site-footer p:last-child {
+.site-footer p:nth-of-type(2) {
   margin: 0;
   font-family: var(--font-bodoni), serif;
   font-size: clamp(1.05rem, 2.2vw, 1.55rem);
   font-weight: 700;
   text-wrap: balance;
+}
+
+.footer-map {
+  margin: 0.7rem 0 0;
+}
+
+.footer-map a {
+  display: inline-block;
+  padding: 0.45rem 0.2rem;
+  color: var(--cream);
+  font-family: var(--font-plex), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.site-map ul {
+  margin: 0.4rem 0 1.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.site-map li {
+  margin: 0.28rem 0;
+  overflow-wrap: anywhere;
+}
+
+.site-map a {
+  color: var(--blood);
 }
 
 .hold,

@@ -22,6 +22,7 @@ const PAGES: Record<string, string> = {
   "/agenda/eventos": "Eventos de la agenda cultural de El Pluriversal.",
   "/agenda/aliados": "Aliados de la agenda cultural de El Pluriversal.",
   "/agenda/lugares": "Lugares de la agenda cultural de El Pluriversal.",
+  "/mapa": "Mapa del sitio de El Pluriversal: secciones, autores y publicaciones.",
 };
 
 export function publicPage(path: string, title: string): Metadata {
@@ -159,6 +160,8 @@ export function llmsText(pieces: Publication[]) {
     `> ${PAPER_SUMMARY}`,
     "",
     "Periódico de libre lectura, publicado en Medellín. Los textos están en español. Cada publicación tiene su propia dirección, su autor y el fragmento con el que abre.",
+    `Mapa del sitio: ${SITE_ORIGIN}/mapa`,
+    `Sitemap: ${SITE_ORIGIN}/sitemap.xml`,
     "",
     "## Secciones",
     `- [Inicio](${SITE_ORIGIN}/): manifiesto del 03/12/2026.`,

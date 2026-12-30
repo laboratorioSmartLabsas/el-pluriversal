@@ -92,6 +92,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <VisitTracker />
         </Suspense>
         <PitchFloat />
+        <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
         <JsonLd data={websiteNode()} />
       </body>
     </html>
