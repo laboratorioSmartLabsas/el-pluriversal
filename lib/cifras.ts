@@ -1,4 +1,4 @@
-import { favoriteCounts, piecesIn, shareCounts } from "@/lib/comunidad";
+import { everyPiece, favoriteCounts, shareCounts } from "@/lib/comunidad";
 import { visitorCounts } from "@/lib/visitas";
 
 export type PieceTally = {
@@ -26,11 +26,7 @@ export async function piecesByPoints<T extends { id: string; createdAt: number }
 }
 
 export async function authorScoreMap(authors: readonly { slug: string; name: string }[]) {
-  const [general, wunder] = await Promise.all([
-    piecesIn("biblioteca", "biblioteca-general"),
-    piecesIn("wunderkammer"),
-  ]);
-  const pieces = [...general, ...wunder];
+  const pieces = (await everyPiece()).filter((piece) => piece.subsection !== "clasificados");
   const tallies = await pieceTallies(pieces.map((piece) => piece.id));
   const scores = new Map<string, number>();
   for (const author of authors) scores.set(author.slug, 0);
