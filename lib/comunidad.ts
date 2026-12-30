@@ -479,24 +479,29 @@ export function publishPiece(input: {
   });
 }
 
+const bogotaDay = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/Bogota",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+function eventDateHasPassed(piece: Publication, now: number) {
+  if (piece.section !== "agenda" || !piece.startsAt) return false;
+  return bogotaDay.format(new Date(piece.startsAt)) < bogotaDay.format(new Date(now));
+}
+
 export async function everyPiece() {
   const doc = await archivo.load();
-  return withSeeds(doc.publications);
+  const now = Date.now();
+  return withSeeds(doc.publications).filter((piece) => !eventDateHasPassed(piece, now));
 }
 
 export async function piecesIn(section: SectionKey, subsection?: string) {
   const pieces = await everyPiece();
   const list = pieces.filter((piece) => piece.section === section && (!subsection || piece.subsection === subsection));
   if (section !== "agenda") return list.sort((a, b) => b.createdAt - a.createdAt);
-  const now = Date.now();
-  return list.sort((a, b) => {
-    const aTime = a.startsAt ?? a.createdAt;
-    const bTime = b.startsAt ?? b.createdAt;
-    const aAhead = aTime >= now;
-    const bAhead = bTime >= now;
-    if (aAhead !== bAhead) return aAhead ? -1 : 1;
-    return aAhead ? aTime - bTime : bTime - aTime;
-  });
+  return list.sort((a, b) => (a.startsAt ?? a.createdAt) - (b.startsAt ?? b.createdAt));
 }
 
 export async function piecesByAuthor(slug: string) {

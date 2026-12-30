@@ -44,7 +44,7 @@ export async function SectionFeed({
             : note
               ? note.empty
               : agenda
-                ? "Todavía no hay eventos. Cuando se cree uno, quienes tengan usuario reciben el aviso."
+                ? "En este momento no hay próximos eventos publicados."
                 : "Esta sección todavía no circula. Por ahora el periódico abre en el manifiesto. Estamos juntando la energía."}
         </p>
       ) : classified ? (
