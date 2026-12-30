@@ -1,4 +1,4 @@
-import { favoriteCounts, shareCounts } from "@/lib/comunidad";
+import { favoriteCounts, piecesIn, shareCounts } from "@/lib/comunidad";
 import { visitorCounts } from "@/lib/visitas";
 
 export type PieceTally = {
@@ -20,6 +20,28 @@ export async function piecesByPoints<T extends { id: string; createdAt: number }
   const tallies = await pieceTallies(pieces.map((piece) => piece.id));
   return [...pieces].sort((a, b) => {
     const diff = pieceScore(tallies.get(b.id)) - pieceScore(tallies.get(a.id));
+    if (diff !== 0) return diff;
+    return b.createdAt - a.createdAt;
+  });
+}
+
+export async function authorsByPoints<T extends { slug: string; name: string; createdAt: number }>(authors: T[]) {
+  const [general, wunder] = await Promise.all([
+    piecesIn("biblioteca", "biblioteca-general"),
+    piecesIn("wunderkammer"),
+  ]);
+  const pieces = [...general, ...wunder];
+  const tallies = await pieceTallies(pieces.map((piece) => piece.id));
+  const scores = new Map<string, number>();
+  for (const piece of pieces) {
+    const author = authors.find(
+      (item) => item.slug === piece.authorSlug || (!piece.authorSlug && item.name === piece.authorName),
+    );
+    if (!author) continue;
+    scores.set(author.slug, (scores.get(author.slug) ?? 0) + pieceScore(tallies.get(piece.id)));
+  }
+  return [...authors].sort((a, b) => {
+    const diff = (scores.get(b.slug) ?? 0) - (scores.get(a.slug) ?? 0);
     if (diff !== 0) return diff;
     return b.createdAt - a.createdAt;
   });

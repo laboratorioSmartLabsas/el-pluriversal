@@ -9,6 +9,7 @@ import { PieceStack } from "@/components/piece-sheet";
 import { SectionFeed } from "@/components/section-feed";
 import { AUTHORS } from "@/lib/autores";
 import { blockHref, blockSlice } from "@/lib/bloque";
+import { authorsByPoints } from "@/lib/cifras";
 import { piecesIn } from "@/lib/comunidad";
 import { openSession, sessionCookie } from "@/lib/maestro";
 import { libraryBySlug } from "@/lib/paper";
@@ -66,11 +67,7 @@ async function Library({
 async function AuthorLibrary({ page }: { page?: string }) {
   const maestro = await openSession((await cookies()).get(sessionCookie.name)?.value);
   const pieces = await piecesIn("biblioteca", "biblioteca-de-autores");
-  const authors = blockSlice(
-    [...AUTHORS].sort((a, b) => b.createdAt - a.createdAt),
-    page,
-    10,
-  );
+  const authors = blockSlice(await authorsByPoints([...AUTHORS]), page, 10);
   const path = "/menu/biblioteca-de-autores";
   const previous = authors.page > 1 ? blockHref(path, authors.page - 1) : null;
   const next = authors.page < authors.pages ? blockHref(path, authors.page + 1) : null;
