@@ -38,9 +38,20 @@ export function PieceSheet({
   const preview = firstWords(piece.body);
   const continues = words.length > 16;
   const agenda = piece.section === "agenda";
+  const plain =
+    piece.section === "wunderkammer" ||
+    (piece.section === "biblioteca" && piece.subsection === "biblioteca-general");
+  const figures = (
+    <PieceFigures
+      publicationId={piece.id}
+      visitors={tally?.visitors ?? 0}
+      favorites={tally?.favorites ?? 0}
+      shares={tally?.shares ?? 0}
+    />
+  );
   return (
-    <article className="folio-sheet">
-      <Geometry seed={piece.id} />
+    <article className={plain ? "folio-sheet folio-plain" : "folio-sheet"}>
+      {plain ? null : <Geometry seed={piece.id} />}
       <h2>
         <Link href={`/p/${piece.id}`}>{piece.title}</Link>
       </h2>
@@ -62,12 +73,7 @@ export function PieceSheet({
       ) : piece.image ? (
         <img className="folio-flyer" src={piece.image} alt={`Afiche de ${piece.title}`} />
       ) : null}
-      <PieceFigures
-        publicationId={piece.id}
-        visitors={tally?.visitors ?? 0}
-        favorites={tally?.favorites ?? 0}
-        shares={tally?.shares ?? 0}
-      />
+      {plain ? null : figures}
       <p className="folio-lead">
         {preview}
         {continues ? (
@@ -87,6 +93,7 @@ export function PieceSheet({
         )}
       </p>
       {writtenOn(piece.when) ? <p className="piece-written">{piece.when}</p> : null}
+      {plain ? figures : null}
     </article>
   );
 }
