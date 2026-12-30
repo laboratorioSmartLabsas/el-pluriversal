@@ -2672,12 +2672,68 @@ button.energy-button:hover {
   margin-top: 0.45rem;
 }
 
+.author-shelf .author-bio-clip {
+  position: relative;
+}
+
 .author-shelf .author-bio p {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 7;
-  overflow: hidden;
+  margin: 0;
   white-space: pre-line;
+  line-height: 1.35;
+  max-height: calc(1.35em * 3);
+  overflow: hidden;
+}
+
+.author-bio-cut {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  width: 50%;
+  height: 1.35em;
+  padding-left: 0.3rem;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.author-more {
+  display: inline-block;
+  border: 1px solid var(--ink);
+  background: var(--cream);
+  box-shadow: 2px 2px 0 var(--blood);
+  padding: 0.08rem 0.32rem;
+  color: var(--ink);
+  font-family: var(--font-plex), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.author-pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0.4rem 0 0.8rem;
+}
+
+.author-pager a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.4rem;
+  min-height: 2.4rem;
+  border: 1px solid var(--ink);
+  background: var(--cream);
+  box-shadow: 3px 3px 0 var(--blood);
+  color: var(--ink);
+  font-size: 1.2rem;
+  line-height: 1;
+  text-decoration: none;
 }
 
 .folio-continues {

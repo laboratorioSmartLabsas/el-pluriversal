@@ -7,7 +7,6 @@ import { Composer } from "@/components/composer";
 import { EnergyGate } from "@/components/energy-gate";
 import { PieceStack } from "@/components/piece-sheet";
 import { SectionFeed } from "@/components/section-feed";
-import { BlockPager } from "@/components/block-pager";
 import { AUTHORS } from "@/lib/autores";
 import { blockHref, blockSlice } from "@/lib/bloque";
 import { piecesIn } from "@/lib/comunidad";
@@ -70,12 +69,16 @@ async function AuthorLibrary({ page }: { page?: string }) {
   const authors = blockSlice(
     [...AUTHORS].sort((a, b) => b.createdAt - a.createdAt),
     page,
+    10,
   );
   const path = "/menu/biblioteca-de-autores";
+  const previous = authors.page > 1 ? blockHref(path, authors.page - 1) : null;
+  const next = authors.page < authors.pages ? blockHref(path, authors.page + 1) : null;
   return (
     <article className="hold">
       <p className="eyebrow">Biblioteca</p>
       <h1>Biblioteca de autores</h1>
+      <AuthorPager previous={previous} next={next} />
       <ul className="author-shelf" id="bloque">
         {authors.items.map((author) => (
           <li key={author.slug}>
@@ -87,21 +90,21 @@ async function AuthorLibrary({ page }: { page?: string }) {
                 <h2>
                   <Link href={`/autor/${author.slug}`}>{author.name}</Link>
                 </h2>
-                <div className="author-bio">
+                <div className="author-bio author-bio-clip">
                   <p>{author.bio}</p>
+                  <span className="author-bio-cut">
+                    <span aria-hidden="true">...</span>
+                    <Link href={`/autor/${author.slug}`} className="author-more">
+                      ver más
+                    </Link>
+                  </span>
                 </div>
-                <Link href={`/autor/${author.slug}`} className="folio-more">
-                  ver más
-                </Link>
               </div>
             </article>
           </li>
         ))}
       </ul>
-      <BlockPager
-        previous={authors.page > 1 ? blockHref(path, authors.page - 1) : null}
-        next={authors.page < authors.pages ? blockHref(path, authors.page + 1) : null}
-      />
+      <AuthorPager previous={previous} next={next} />
       <PieceStack pieces={pieces} />
       {maestro ? <Composer section="biblioteca" agenda={false} subsection="biblioteca-de-autores" /> : null}
       <EnergyGate />
@@ -109,5 +112,25 @@ async function AuthorLibrary({ page }: { page?: string }) {
         Volver a Biblioteca
       </Link>
     </article>
+  );
+}
+
+function AuthorPager({ previous, next }: { previous: string | null; next: string | null }) {
+  if (!previous && !next) return null;
+  return (
+    <nav className="author-pager" aria-label="Listas de autores">
+      {previous ? (
+        <Link href={previous} rel="prev" aria-label="Autores anteriores">
+          ↑
+        </Link>
+      ) : (
+        <span />
+      )}
+      {next ? (
+        <Link href={next} rel="next" aria-label="Autores siguientes">
+          ↓
+        </Link>
+      ) : null}
+    </nav>
   );
 }
