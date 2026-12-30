@@ -78,6 +78,10 @@ No es una historia terminada. Es una conciencia en permanente transformación…
     photo: "/autores/andres-ocampo.jpg",
     bio: "Yo no soy el que se queda, soy el que está cuando está y cuando parte se va. Soy centauro y némesis de todos los Atilas, donde poso mi pie crecen flores. Anfitrión terrestre de El Pluriversal. Autor de: Guía de bolsillo para viajar en el tiempo y el espacio 2025.",
     createdAt: Date.UTC(2026, 11, 13, 23, 45, 0),
+    link: {
+      kind: "instagram",
+      href: "https://www.instagram.com/andreselfeliz?knvt=MWVhOW13dWNiNWZ3ag==",
+    },
   },
   {
     slug: "hector-hernan-hurtado-botero",
