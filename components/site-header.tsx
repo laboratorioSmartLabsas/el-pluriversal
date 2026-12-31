@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AccountBar } from "@/components/account-bar";
+import { BackMark } from "@/components/back-mark";
 import { Mark } from "@/components/mark";
 import { SECTIONS } from "@/lib/paper";
 
@@ -11,13 +12,16 @@ export function SiteHeader() {
 
   return (
     <header className="site-header">
-      <Link href="/" className="brand" aria-label="Inicio, Periódico El Pluriversal">
-        <Mark />
-        <span className="brand-name">
-          <span>Periódico</span>
-          El Pluriversal
-        </span>
-      </Link>
+      <div className="brand-row">
+        <BackMark />
+        <Link href="/" className="brand" aria-label="Inicio, Periódico El Pluriversal">
+          <Mark />
+          <span className="brand-name">
+            <span>Periódico</span>
+            El Pluriversal
+          </span>
+        </Link>
+      </div>
       <div className="header-side">
         <AccountBar />
         <nav className="site-nav" aria-label="Secciones">
@@ -43,13 +47,15 @@ export function SiteHeader() {
 export function SiteHeaderFallback() {
   return (
     <header className="site-header">
-      <Link href="/" className="brand" aria-label="Inicio, Periódico El Pluriversal">
-        <Mark />
-        <span className="brand-name">
-          <span>Periódico</span>
-          El Pluriversal
-        </span>
-      </Link>
+      <div className="brand-row">
+        <Link href="/" className="brand" aria-label="Inicio, Periódico El Pluriversal">
+          <Mark />
+          <span className="brand-name">
+            <span>Periódico</span>
+            El Pluriversal
+          </span>
+        </Link>
+      </div>
       <div className="header-side">
         <nav className="site-nav" aria-label="Secciones">
           {SECTIONS.map((section) => (
